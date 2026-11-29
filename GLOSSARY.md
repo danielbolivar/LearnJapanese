@@ -24,6 +24,11 @@ _Evitar_: palabra aprendida, palabra dominada.
 
 ## Hábito
 
-**Racha**: días seguidos en los que el usuario cumplió su día.
+**Sesión**: una tanda corta de escucha que el usuario empieza y completa. Completar una sesión cumple el día.
 
-**Freeze**: protector que mantiene la racha viva un día en que el usuario no cumplió. Máximo 3 guardados.
+**Racha**: días seguidos en los que el usuario completó al menos una sesión.
+
+**Freeze**: día sin sesión que no rompe la racha. Es automático: no se gana, no se gasta, no se compra. Se toleran hasta 3 días seguidos sin sesión; el cuarto día seguido rompe la racha. La racha motiva, no castiga.
+_Evitar_: protector, vida.
+
+**Camino**: la ruta de progreso por bloques de la lista de frecuencia, donde cada parada es una sesión. Sin candados.
