@@ -1,24 +1,26 @@
 # LearnJapanese
 
-App open source (MIT) para entender japonés hablado: audio primero, vocabulario por frecuencia, frases i+1, repaso espaciado invisible y modo podcast. Ver `README.md`.
+Open source (MIT) Android app for understanding spoken Japanese: audio first, frequency-ordered vocabulary, i+1 sentences, invisible spaced repetition and a podcast mode. See `README.md`.
 
-## Cómo trabajamos
+## How we work
 
-- El dueño del proyecto escribe en español. Responde en español; código, nombres e identificadores en inglés.
-- La UI debe ser estúpidamente simple y predecible (Material 3 Expressive). Ante la duda, quita, no agregues.
-- Usa el vocabulario de `GLOSSARY.md` y respeta las decisiones de `docs/adr/`.
-- Antes de un cambio grande, alinea con `/grill-with-docs`.
+- Everything in the repo is in English: code, docs, ADRs, glossary, commits. The app itself ships in Spanish and English.
+- The project owner chats in Spanish; answer him in Spanish.
+- Fully local: no server, no accounts, no external AI models or APIs at runtime.
+- The UI must be dead simple and predictable (Material 3 Expressive). When in doubt, remove rather than add.
+- Use the vocabulary in `GLOSSARY.md` and respect the decisions in `docs/adr/`.
+- Before a big change, align with `/grill-with-docs`.
 
 ## Agent skills
 
 ### Issue tracker
 
-Los issues viven en GitHub Issues de `danielbolivar/LearnJapanese`. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues for `danielbolivar/LearnJapanese`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Etiquetas por defecto: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+Default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context: un `GLOSSARY.md` y `docs/adr/` en la raíz. See `docs/agents/domain.md`.
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.

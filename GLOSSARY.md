@@ -1,34 +1,37 @@
-# Glosario
+# Glossary
 
-Vocabulario del dominio de LearnJapanese. Sin detalles de implementación.
+Domain language for LearnJapanese. No implementation details.
 
-## Aprendizaje
+## Learning
 
-**Palabra**: una entrada de la lista de frecuencia (lema), con su lectura y significado.
-_Evitar_: tarjeta, ítem.
+**Word**: an entry in the frequency list (a lemma), with its reading and meaning.
+_Avoid_: card, item.
 
-**Lista de frecuencia**: las ~2.000 palabras más usadas del japonés **hablado**, en orden de frecuencia.
+**Frequency list**: the ~2,000 most used words of **spoken** Japanese, in frequency order.
 
-**Palabra conocida**: una palabra que el usuario ha entendido en varias frases distintas, a lo largo de días distintos.
-_Evitar_: palabra aprendida, palabra dominada.
+**Known word**: a word the learner has understood in several different sentences, on different days.
+_Avoid_: learned word, mastered word.
 
-**Palabra nueva**: la única palabra no conocida de una frase i+1.
+**New word**: the single word in an i+1 sentence that the learner doesn't know yet.
 
-**Frase i+1**: frase corta en japonés en la que el usuario conoce todas las palabras menos una (la palabra nueva). Se escucha primero y se revela después.
+**i+1 sentence**: a short Japanese sentence in which the learner knows every word except one (the new word). It is heard first and revealed afterwards.
 
-**Revelar**: mostrar el texto y el significado de una frase después de escucharla.
+**Reveal**: showing the text and meaning of a sentence after hearing it.
 
-**Cobertura**: porcentaje del japonés hablado cotidiano que cubren las palabras conocidas, según la lista de frecuencia.
+**Coverage**: the percentage of everyday spoken Japanese covered by the learner's known words, according to the frequency list.
 
-**Prueba de ubicación**: prueba de audio de unos 2 minutos, al empezar, que marca como conocidas las palabras que el usuario ya entiende. No cambia el camino: solo decide dónde empieza.
+**Placement test**: an audio test of about 2 minutes, at the start, that marks as known the words the learner already understands. It doesn't change the path, it only decides where the learner starts.
 
-## Hábito
+## Structure
 
-**Sesión**: una tanda corta de escucha que el usuario empieza y completa. Completar una sesión cumple el día.
+**Lesson**: one unit of listening the learner starts and finishes. Its length depends on its content.
+_Avoid_: session (when talking about content).
 
-**Racha**: días seguidos en los que el usuario completó al menos una sesión.
+**Path**: the progress route through blocks of the frequency list, where each stop is a lesson. Nothing is locked.
 
-**Freeze**: día sin sesión que no rompe la racha. Es automático: no se gana, no se gasta, no se compra. Se toleran hasta 3 días seguidos sin sesión; el cuarto día seguido rompe la racha. La racha motiva, no castiga.
-_Evitar_: protector, vida.
+## Habit
 
-**Camino**: la ruta de progreso por bloques de la lista de frecuencia, donde cada parada es una sesión. Sin candados.
+**Streak**: consecutive days on which the learner finished at least one lesson.
+
+**Freeze**: a day without a lesson that doesn't break the streak. It is automatic: never earned, spent or bought. Up to 3 consecutive days without a lesson are frozen; the 4th consecutive day breaks the streak. The streak motivates, it never punishes.
+_Avoid_: shield, life.

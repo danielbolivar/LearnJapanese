@@ -1,33 +1,34 @@
 # LearnJapanese
 
-Una app open source para **entender japonés hablado**, aprendiendo primero las palabras más frecuentes del idioma, sin que se sienta como estudiar con flashcards.
+An open source Android app for **understanding spoken Japanese**, learning the most frequent words first, without it feeling like studying flashcards.
 
-> Abro la app, escucho, entiendo cada vez más, y casi no me doy cuenta de que estoy estudiando.
+> I open the app, I listen, I understand more every day, and I barely notice I'm studying.
 
-## La idea
+## The idea
 
-- **Vocabulario por frecuencia.** Sigue las ~2.000 palabras más usadas del japonés, en orden, y lleva la cuenta de cuáles ya conoces. Pocas palabras cubren la mayoría de lo que se dice.
-- **Frases i+1.** Escuchas frases cortas donde conoces todas las palabras menos una. Intentas entender y luego revelas el significado. Cada frase enseña una sola palabra nueva, en contexto.
-- **Repaso espaciado invisible.** Un sistema de repaso espaciado decide qué repasar y cuándo, pero no ves tarjetas: vives un feed de audio.
-- **Modo podcast.** Historias y diálogos cortos hechos a tu medida, con el vocabulario que ya conoces (más alguna palabra nueva), narrados en voz.
-- **Diccionario integrado.** Toca cualquier palabra para ver su lectura y significado.
-- **Progreso.** Cuántas palabras conoces y qué porcentaje del japonés cotidiano ya cubres.
-- **Rachas.** Racha diaria con hasta 3 protectores (freezes) para no perderla por un día malo.
+- **Frequency-first vocabulary.** Follows the ~2,000 most used words of *spoken* Japanese, in order, and tracks which ones you already know. A few words cover most of what people say.
+- **i+1 sentences.** You hear short sentences where you know every word but one. You try to understand, then reveal the meaning. Each sentence teaches exactly one new word, in context.
+- **Invisible spaced repetition.** A spaced repetition system decides what to review and when, but you never see cards: it feels like an audio feed.
+- **Podcast mode.** Short stories and dialogues built from words you already know (plus a new one here and there), narrated, to listen to straight through.
+- **Built-in dictionary.** Tap any word to see its reading and meaning.
+- **Progress.** How many words you know and how much of everyday spoken Japanese you already cover.
+- **Streaks.** Finish one session a day to keep your streak. Up to 3 missed days in a row are frozen automatically; the streak is there to motivate, not to punish.
 
-Todo es gratis y sin límites: no hay energía, vidas ni nada que te frene para seguir escuchando.
+Everything is free and unlimited: no energy, no lives, nothing stopping you from listening more.
 
-Pensada para quien ya lee hiragana y katakana, y como complemento a apps como Duolingo.
+Made for people who already read hiragana and katakana, as a companion to apps like Duolingo. The app is available in Spanish and English.
 
-## Principios de diseño
+## Principles
 
+- Audio first.
 - Material 3 Expressive.
-- UI estúpidamente simple y predecible.
-- Audio primero.
+- Dead-simple, predictable UI.
+- Fully local: no accounts, no server, no external AI. Everything lives on your phone.
 
-## Estado
+## Status
 
-Fase de diseño. Las decisiones del proyecto se registran en `docs/adr/` y el vocabulario del dominio en `GLOSSARY.md`.
+Design phase. Decisions are recorded in [`docs/adr/`](docs/adr) and domain language in [`GLOSSARY.md`](GLOSSARY.md).
 
-## Licencia
+## License
 
-[MIT](LICENSE). Úsalo como quieras.
+[MIT](LICENSE). Use it however you want.
