@@ -22,7 +22,7 @@ _Avoid_: learned word, mastered word.
 
 **Placement test**: an audio test of about 2 minutes, at the start, that marks as known the words the learner already understands. It doesn't change the path, it only decides where the learner starts.
 
-**Repeat**: saying a sentence out loud after hearing it; the app checks how close it was. Practice, never a gate.
+**Repeat**: saying a sentence out loud after hearing it; the app checks how close it was. Practice, never a gate: if the learner can't speak right now, Repeat items are swapped for other kinds of practice for the rest of the lesson.
 _Avoid_: pronunciation test.
 
 ## Structure
@@ -31,6 +31,8 @@ _Avoid_: pronunciation test.
 _Avoid_: session (when talking about content).
 
 **Path**: the progress route through blocks of the frequency list, where each stop is a lesson. Nothing is locked.
+
+**Episode**: a podcast-mode story or dialogue of a few minutes, built from known words plus a few new ones. Episodes unlock as coverage grows. Finishing an episode counts as finishing a lesson.
 
 ## Habit
 
