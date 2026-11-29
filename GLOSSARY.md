@@ -22,6 +22,9 @@ _Avoid_: learned word, mastered word.
 
 **Placement test**: an audio test of about 2 minutes, at the start, that marks as known the words the learner already understands. It doesn't change the path, it only decides where the learner starts.
 
+**Repeat**: saying a sentence out loud after hearing it; the app checks how close it was. Practice, never a gate.
+_Avoid_: pronunciation test.
+
 ## Structure
 
 **Lesson**: one unit of listening the learner starts and finishes. Its length depends on its content.

@@ -6,7 +6,8 @@ Open source (MIT) Android app for understanding spoken Japanese: audio first, fr
 
 - Everything in the repo is in English: code, docs, ADRs, glossary, commits. The app itself ships in Spanish and English.
 - The project owner chats in Spanish; answer him in Spanish.
-- Fully local: no server, no accounts, no external AI models or APIs at runtime.
+- Fully local at runtime: no server, no accounts, no external AI models or APIs. AI is fine at build time to produce content (ADR 0002, 0003).
+- APKs are built and published by GitHub Actions (free for this public repo); never require the owner's computer for builds.
 - The UI must be dead simple and predictable (Material 3 Expressive). When in doubt, remove rather than add.
 - Use the vocabulary in `GLOSSARY.md` and respect the decisions in `docs/adr/`.
 - Before a big change, align with `/grill-with-docs`.
