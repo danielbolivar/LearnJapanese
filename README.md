@@ -11,7 +11,10 @@ Una app open source para **entender japonés hablado**, aprendiendo primero las 
 - **Repaso espaciado invisible.** Un sistema de repaso espaciado decide qué repasar y cuándo, pero no ves tarjetas: vives un feed de audio.
 - **Modo podcast.** Historias y diálogos cortos hechos a tu medida, con el vocabulario que ya conoces (más alguna palabra nueva), narrados en voz.
 - **Diccionario integrado.** Toca cualquier palabra para ver su lectura y significado.
-- **Progreso y rachas.** Cuántas palabras conoces y qué porcentaje del japonés cotidiano ya cubres.
+- **Progreso.** Cuántas palabras conoces y qué porcentaje del japonés cotidiano ya cubres.
+- **Rachas.** Racha diaria con hasta 3 protectores (freezes) para no perderla por un día malo.
+
+Todo es gratis y sin límites: no hay energía, vidas ni nada que te frene para seguir escuchando.
 
 Pensada para quien ya lee hiragana y katakana, y como complemento a apps como Duolingo.
 
