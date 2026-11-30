@@ -1,0 +1,17 @@
+package io.github.danielbolivar.learnjapanese.engine
+
+import java.time.Instant
+
+enum class Answer { Understood, NotUnderstood }
+
+data class AnswerRecord(
+    val sentenceId: SentenceId,
+    val answer: Answer,
+    val at: Instant,
+)
+
+/** Port to the learner's history stored on the device. The answer log is the source of truth. */
+interface LearnerStore {
+    fun answers(): List<AnswerRecord>
+    fun append(record: AnswerRecord)
+}
