@@ -27,7 +27,7 @@ Made for people who already read hiragana and katakana, as a companion to apps l
 
 ## Status
 
-Design phase. Decisions are recorded in [`docs/adr/`](docs/adr) and domain language in [`GLOSSARY.md`](GLOSSARY.md).
+v1 specified in [`docs/spec/v1.md`](docs/spec/v1.md) (issue #1). Decisions are recorded in [`docs/adr/`](docs/adr) and domain language in [`GLOSSARY.md`](GLOSSARY.md).
 
 ## License
 
