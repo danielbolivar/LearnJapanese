@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LearnJapanese</string>
+    <string name="home_tagline">Listen. Understand a little more every day.</string>
+    <string name="action_continue">Continue</string>
+    <string name="home_all_done">You have heard every sentence available for now.</string>
+    <string name="lesson_listen_prompt">Listen and try to understand</string>
+    <string name="action_replay">Play again</string>
+    <string name="action_reveal">Reveal</string>
+    <string name="action_understood">Understood</string>
+    <string name="action_not_understood">Didn\'t understand</string>
+    <string name="lesson_new_word">New word</string>
+    <string name="lesson_progress">Sentence %1$d of %2$d</string>
+    <string name="action_close_lesson">Close lesson</string>
+    <string name="lesson_done_title">Lesson complete</string>
+    <string name="lesson_done_body">You heard %1$d new words.</string>
+    <string name="action_back_home">Back to home</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A simple sound wave: five rounded bars. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M31,48a3,3 0,0 1,6 0v12a3,3 0,0 1,-6 0z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M41,40a3,3 0,0 1,6 0v28a3,3 0,0 1,-6 0z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M51,34a3,3 0,0 1,6 0v40a3,3 0,0 1,-6 0z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M61,42a3,3 0,0 1,6 0v24a3,3 0,0 1,-6 0z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M71,50a3,3 0,0 1,6 0v8a3,3 0,0 1,-6 0z" />
+</vector>

@@ -1,0 +1,39 @@
+{
+  "words": [
+    {"id": "はい", "rank": 1, "lemma": "はい", "reading": "はい", "en": "yes", "es": "sí"},
+    {"id": "これ", "rank": 2, "lemma": "これ", "reading": "これ", "en": "this", "es": "esto"},
+    {"id": "は", "rank": 3, "lemma": "は", "reading": "わ", "en": "(topic marker)", "es": "(marca el tema)"},
+    {"id": "何", "rank": 4, "lemma": "何", "reading": "なに", "en": "what", "es": "qué"},
+    {"id": "です", "rank": 5, "lemma": "です", "reading": "です", "en": "is (polite)", "es": "es (cortés)"},
+    {"id": "か", "rank": 6, "lemma": "か", "reading": "か", "en": "(question marker)", "es": "(marca de pregunta)"},
+    {"id": "水", "rank": 7, "lemma": "水", "reading": "みず", "en": "water", "es": "agua"},
+    {"id": "私", "rank": 8, "lemma": "私", "reading": "わたし", "en": "I, me", "es": "yo"},
+    {"id": "の", "rank": 9, "lemma": "の", "reading": "の", "en": "'s, of", "es": "de"},
+    {"id": "本", "rank": 10, "lemma": "本", "reading": "ほん", "en": "book", "es": "libro"}
+  ],
+  "sentences": [
+    {"id": "hai", "en": "Yes.", "es": "Sí.",
+     "tokens": [["はい", "はい", "はい"], ["。", "", null]]},
+    {"id": "kore", "en": "This one?", "es": "¿Este?",
+     "tokens": [["これ", "これ", "これ"], ["？", "", null]]},
+    {"id": "kore-wa", "en": "What about this one?", "es": "¿Y este?",
+     "tokens": [["これ", "これ", "これ"], ["は", "わ", "は"], ["？", "", null]]},
+    {"id": "nani", "en": "What?", "es": "¿Qué?",
+     "tokens": [["何", "なに", "何"], ["？", "", null]]},
+    {"id": "nan-desu", "en": "What is it?", "es": "¿Qué es?",
+     "tokens": [["何", "なん", "何"], ["です", "です", "です"], ["？", "", null]]},
+    {"id": "nan-desu-ka", "en": "What is it?", "es": "¿Qué es?",
+     "tokens": [["何", "なん", "何"], ["です", "です", "です"], ["か", "か", "か"], ["？", "", null]]},
+    {"id": "mizu-desu", "en": "It's water.", "es": "Es agua.",
+     "tokens": [["水", "みず", "水"], ["です", "です", "です"], ["。", "", null]]},
+    {"id": "watashi-desu", "en": "It's me.", "es": "Soy yo.",
+     "tokens": [["私", "わたし", "私"], ["です", "です", "です"], ["。", "", null]]},
+    {"id": "watashi-no-mizu", "en": "It's my water.", "es": "Es mi agua.",
+     "tokens": [["私", "わたし", "私"], ["の", "の", "の"], ["水", "みず", "水"], ["です", "です", "です"], ["。", "", null]]},
+    {"id": "kore-wa-watashi-no-hon", "en": "Is this my book?", "es": "¿Este es mi libro?",
+     "tokens": [["これ", "これ", "これ"], ["は", "わ", "は"], ["私", "わたし", "私"], ["の", "の", "の"], ["本", "ほん", "本"], ["です", "です", "です"], ["か", "か", "か"], ["？", "", null]]}
+  ],
+  "credits": [
+    {"subject": "Fixture sentence audio", "credit": "Synthesized with Open JTalk (pyopenjtalk) using the HTS voice \"Mei\" by the Nagoya Institute of Technology", "license": "Open JTalk: Modified BSD; Mei voice: CC BY 3.0"}
+  ]
+}

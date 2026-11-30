@@ -1,0 +1,31 @@
+package io.github.danielbolivar.learnjapanese.engine
+
+/** A tiny hand-made content source: words in frequency order and sentences built from them. */
+class FixtureContent(
+    private val words: List<Word>,
+    private val sentences: List<Sentence>,
+) : ContentSource {
+    override fun words(): List<Word> = words
+    override fun sentences(): List<Sentence> = sentences
+}
+
+fun word(rank: Int, lemma: String, reading: String = lemma) =
+    Word(id = WordId(lemma), rank = rank, lemma = lemma, reading = reading, meanings = mapOf("en" to lemma))
+
+/** A sentence whose tokens are the given lemmas; `null` marks a token outside the frequency list. */
+fun sentence(id: String, vararg lemmas: String?) = Sentence(
+    id = SentenceId(id),
+    japanese = lemmas.joinToString("") { it ?: "…" },
+    tokens = lemmas.map { Token(surface = it ?: "…", reading = it ?: "…", wordId = it?.let(::WordId)) },
+    translations = mapOf("en" to id, "es" to id),
+    audio = "$id.opus",
+)
+
+/** Learner history kept in memory, standing in for the on-device store. */
+class InMemoryLearnerStore : LearnerStore {
+    private val answers = mutableListOf<AnswerRecord>()
+    override fun answers(): List<AnswerRecord> = answers.toList()
+    override fun append(record: AnswerRecord) {
+        answers += record
+    }
+}
