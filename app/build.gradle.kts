@@ -8,6 +8,8 @@ plugins {
 android {
     namespace = "io.github.danielbolivar.learnjapanese"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    // Compose 1.13 needs Android API 37.1 or later.
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "io.github.danielbolivar.learnjapanese"
