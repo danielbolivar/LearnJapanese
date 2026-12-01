@@ -1,11 +1,15 @@
 name: Content bundle
 
-# Builds the real content bundle (text + VOICEVOX audio), runs the verifier, and uploads it as the
-# `content-bundle` artifact. The bundle is then committed to app/src/main/assets/content/ in a PR.
+# Builds the real content bundle (text + VOICEVOX audio) and runs the verifier. On a pull request
+# from this repository it commits the bundle to app/src/main/assets/content/ on the PR branch, so
+# the app always ships what the course source says. (Pushes made with GITHUB_TOKEN start no new runs.)
 on:
   workflow_dispatch:
   pull_request:
     paths: ["content/course/**", "content/pipeline/**", ".github/workflows/content-bundle.yml"]
+
+permissions:
+  contents: write
 
 jobs:
   bundle:
@@ -20,6 +24,8 @@ jobs:
         working-directory: content/pipeline
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -30,6 +36,17 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && exit 0; sleep 5; done
           echo "VOICEVOX engine did not start" >&2; exit 1
       - run: python -m learnjapanese_content.build --out "$GITHUB_WORKSPACE/build/content"
+      - name: Commit the bundle to the PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        working-directory: .
+        run: |
+          rm -rf app/src/main/assets/content
+          cp -r build/content app/src/main/assets/content
+          git add -A app/src/main/assets/content
+          if git diff --cached --quiet; then echo "Bundle unchanged"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Rebuild content bundle from the course source"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: content-bundle
