@@ -1,0 +1,52 @@
+id: ep03
+title: {en: "Old Photos", es: "Fotos viejas"}
+lines:
+  - {speaker: N, ja: 今日は、朝から雨です。, en: "It's been raining since morning today.", es: "Hoy llueve desde la mañana."}
+  - {speaker: N, ja: 鈴木さんと木村くんは、部屋でゆっくりしています。, en: "Suzuki and Kimura are relaxing in their room.", es: "Suzuki y Kimura están descansando en su cuarto."}
+  - {speaker: A, ja: 外、すごいね。, en: "It's really coming down outside.", es: "Afuera está tremendo."}
+  - {speaker: B, ja: うん。今日は、どこにも行けないな。, en: "Yeah. We can't go anywhere today.", es: "Sí. Hoy no podemos ir a ningún lado."}
+  - {speaker: A, ja: じゃあ、何する？, en: "So what should we do?", es: "Entonces, ¿qué hacemos?"}
+  - {speaker: B, ja: そうだな。あ、そうだ。これ見る？, en: "Let's see. Oh, I know. Want to look at this?", es: "A ver. Ah, ya sé. ¿Quieres ver esto?"}
+  - {speaker: A, ja: 何、それ？, en: "What's that?", es: "¿Qué es eso?"}
+  - {speaker: B, ja: 昔の写真。この前、見つけたんだ。, en: "Old photos. I found them the other day.", es: "Fotos viejas. Las encontré el otro día."}
+  - {speaker: A, ja: え、見たい！見せて。, en: "Oh, I want to see! Show me.", es: "¡Ay, quiero verlas! Enséñamelas."}
+  - {speaker: B, ja: これは、僕が子供の頃の写真。, en: "This is a photo from when I was a kid.", es: "Esta es una foto de cuando era niño."}
+  - {speaker: A, ja: 本当に？可愛い！今と全然違うね。, en: "Really? So cute! You look totally different now.", es: "¿En serio? ¡Qué lindo! Te ves totalmente distinto ahora."}
+  - {speaker: B, ja: そうかな。, en: "You think so?", es: "¿Tú crees?"}
+  - {speaker: A, ja: うん。この人は誰？, en: "Yeah. Who's this person?", es: "Sí. ¿Quién es esta persona?"}
+  - {speaker: B, ja: その人は、学校の先生。, en: "That's a teacher from my school.", es: "Es un maestro de mi escuela."}
+  - {speaker: B, ja: すごくいい先生で、僕は好きだったんだ。, en: "He was a really kind teacher, and I loved him.", es: "Era un maestro muy amable, y yo lo quería mucho."}
+  - {speaker: A, ja: そうなんだ。何を教えてくれたの？, en: "Really? What did he teach you?", es: "¿Ah, sí? ¿Qué te enseñaba?"}
+  - {speaker: B, ja: 色々。でも、一番覚えてるのは、山の話かな。, en: "All sorts of things. But what I remember most is his stories about the mountains.", es: "De todo. Pero lo que más recuerdo son sus historias de la montaña."}
+  - {speaker: A, ja: 山？, en: "The mountains?", es: "¿La montaña?"}
+  - {speaker: B, ja: うん。先生は、山が好きで、よく一人で行ってたんだ。, en: "Yeah. He loved the mountains and often went alone.", es: "Sí. Le encantaba la montaña y seguido iba solo."}
+  - {speaker: B, ja: 写真も、たくさん見せてくれた。, en: "He showed us lots of photos, too.", es: "También nos enseñaba muchas fotos."}
+  - {speaker: A, ja: 先生は、どんな山が好きだったの？, en: "What kind of mountains did he like?", es: "¿Qué tipo de montañas le gustaban?"}
+  - {speaker: B, ja: 大きくて、高い山。上から見ると、世界がすごく奇麗なんだって。, en: "Big, tall ones. He said the world looks really beautiful from the top.", es: "Grandes y altas. Decía que desde arriba el mundo se ve hermoso."}
+  - {speaker: A, ja: いい先生だね。, en: "He sounds like a good teacher.", es: "Suena a que era un buen maestro."}
+  - {speaker: B, ja: うん。僕も、いつか行きたいと思ってた。, en: "Yeah. I always thought I'd like to go someday too.", es: "Sí. Yo también siempre pensé que algún día quería ir."}
+  - {speaker: A, ja: それで、行ったの？, en: "So, did you go?", es: "¿Y fuiste?"}
+  - {speaker: B, ja: いや、まだ。なかなか時間がなくて。, en: "No, not yet. I never really have the time.", es: "No, todavía no. Nunca tengo tiempo."}
+  - {speaker: A, ja: そっか。, en: "I see.", es: "Ya veo."}
+  - {speaker: A, ja: これは？この写真、私も知ってる場所だ。, en: "What about this one? I know this place too.", es: "¿Y esta? Yo también conozco este lugar."}
+  - {speaker: B, ja: ああ、それは駅の近くの店だよ。, en: "Oh, that's the shop near the station.", es: "Ah, esa es la tienda cerca de la estación."}
+  - {speaker: A, ja: やっぱり！昔からあるんだね。, en: "I knew it! It's been there a long time, huh.", es: "¡Lo sabía! Ha estado ahí desde hace mucho, ¿verdad?"}
+  - {speaker: B, ja: うん。あの店は、昔と同じだね。, en: "Yeah. That shop hasn't changed at all.", es: "Sí. Esa tienda sigue igual que antes."}
+  - {speaker: A, ja: 私、あの店に初めて行った時のこと、今でも覚えてるよ。, en: "I still remember the first time I went to that shop.", es: "Todavía me acuerdo de la primera vez que fui a esa tienda."}
+  - {speaker: B, ja: 本当？何を買ったの？, en: "Really? What did you buy?", es: "¿En serio? ¿Qué compraste?"}
+  - {speaker: A, ja: 何も。高くて、何も買えなかった。, en: "Nothing. It was expensive, so I couldn't buy anything.", es: "Nada. Era caro y no pude comprar nada."}
+  - {speaker: B, ja: 僕と同じだ。, en: "Same as me.", es: "Igual que yo."}
+  - {speaker: A, ja: 写真って、面白いね。, en: "Photos are fun, aren't they?", es: "Las fotos son interesantes, ¿no?"}
+  - {speaker: B, ja: そうだね。見ると、昔のことが色々見えてくる。, en: "They are. When I look at them, all kinds of old memories come back.", es: "Sí. Cuando las veo, me acuerdo de muchas cosas."}
+  - {speaker: N, ja: 二人は、色々な写真を見ていきました。, en: "The two of them went through all kinds of photos.", es: "Los dos fueron viendo todo tipo de fotos."}
+  - {speaker: A, ja: 木村くん。, en: "Kimura.", es: "Kimura."}
+  - {speaker: B, ja: 何？, en: "What?", es: "¿Qué?"}
+  - {speaker: A, ja: 今度、一緒に山に行かない？, en: "Why don't we go to the mountains together sometime?", es: "¿Por qué no vamos juntos a la montaña algún día?"}
+  - {speaker: B, ja: え、本当に？, en: "Huh, really?", es: "¿Eh, en serio?"}
+  - {speaker: A, ja: うん。先生が好きだった山、私も見てみたい。, en: "Yeah. I want to see the mountains your teacher loved too.", es: "Sí. Yo también quiero ver la montaña que le gustaba a tu maestro."}
+  - {speaker: B, ja: いいね。じゃあ、雨が終わったら、すぐ行こう。, en: "Sounds good. Then as soon as the rain is over, let's go.", es: "Me parece bien. Entonces, en cuanto se acabe la lluvia, vamos."}
+  - {speaker: A, ja: うん、楽しみ！, en: "Yeah, I can't wait!", es: "¡Sí, qué emoción!"}
+  - {speaker: B, ja: その時は、僕たちも写真を撮ろう。, en: "When we go, let's take some photos of our own.", es: "Cuando vayamos, tomemos fotos nosotros también."}
+  - {speaker: A, ja: そうだね。たくさん撮ろう。, en: "Yeah. Let's take lots.", es: "Sí. Tomemos muchas."}
+  - {speaker: N, ja: 外では、まだ雨が続いています。, en: "Outside, the rain is still going on.", es: "Afuera, la lluvia sigue."}
+  - {speaker: N, ja: でも、部屋の中は、少し明るくなりました。, en: "But inside the room, things feel a little brighter.", es: "Pero dentro del cuarto, todo se siente un poco más luminoso."}

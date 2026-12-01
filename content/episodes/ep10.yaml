@@ -1,0 +1,58 @@
+id: ep10
+title: {en: "Snow at the station", es: "Nieve en la estación"}
+lines:
+  - {speaker: N, ja: 冬の朝です。外は雪です。, en: "It's a winter morning. Outside, it's snowing.", es: "Es una mañana de invierno. Afuera está nevando."}
+  - {speaker: N, ja: 駅には人がたくさんいます。, en: "There are a lot of people at the station.", es: "Hay mucha gente en la estación."}
+  - {speaker: A, ja: すみません、電車はまだ来ませんか？, en: "Excuse me, hasn't the train come yet?", es: "Disculpe, ¿todavía no viene el tren?"}
+  - {speaker: B, ja: まだですね。雪で止まっているみたいです。, en: "Not yet. It looks like it stopped because of the snow.", es: "Todavía no. Parece que se detuvo por la nieve."}
+  - {speaker: A, ja: え、本当ですか。困ったな。, en: "Oh, really? That's a problem.", es: "Ay, ¿en serio? Qué problema."}
+  - {speaker: B, ja: 今日は会議ですか？, en: "Do you have a meeting today?", es: "¿Tiene una reunión hoy?"}
+  - {speaker: A, ja: はい、朝から大事な会議があるんです。, en: "Yes, I have an important meeting first thing in the morning.", es: "Sí, tengo una reunión importante temprano."}
+  - {speaker: B, ja: 私もです。社長も来るんですよ。, en: "Me too. Even the company president is coming.", es: "Yo también. Hasta el presidente de la empresa viene."}
+  - {speaker: A, ja: それは大変ですね。, en: "That's rough.", es: "Qué complicado."}
+  - {speaker: N, ja: 駅の音声が流れます。, en: "An announcement plays in the station.", es: "Suena un anuncio en la estación."}
+  - {speaker: N, ja: 電車が動くまで、まだ時間がかかるそうです。, en: "They say it'll still be a while before the train moves.", es: "Dicen que todavía falta un rato para que el tren se mueva."}
+  - {speaker: A, ja: まだかかるのか。寒いですね。, en: "Still a while, huh. It's cold.", es: "Todavía falta. Qué frío hace."}
+  - {speaker: B, ja: 本当に。手がもう痛いです。, en: "Really. My hands already hurt from the cold.", es: "De verdad. Ya me duelen las manos del frío."}
+  - {speaker: A, ja: あそこのカフェで温かいものを飲みませんか？, en: "Why don't we drink something warm at that café over there?", es: "¿Y si tomamos algo caliente en ese café de allá?"}
+  - {speaker: B, ja: いいですね。行きましょう。, en: "Sounds good. Let's go.", es: "Buena idea. Vamos."}
+  - {speaker: N, ja: 二人はカフェに入ります。, en: "The two of them go into the café.", es: "Los dos entran al café."}
+  - {speaker: N, ja: 中は暖かくて、静かです。, en: "Inside, it's warm and quiet.", es: "Adentro hace calor y está tranquilo."}
+  - {speaker: A, ja: 私はコーヒーにします。, en: "I'll have coffee.", es: "Yo voy a pedir un café."}
+  - {speaker: B, ja: 私は温かいスープを注文します。朝、何も食べていないので。, en: "I'll order a hot soup. I haven't had breakfast yet.", es: "Yo voy a pedir una sopa caliente. Todavía no he desayunado."}
+  - {speaker: A, ja: 毎日この電車ですか？, en: "Do you take this train every day?", es: "¿Toma este tren todos los días?"}
+  - {speaker: B, ja: はい。でも雪が降ると、毎回こうなんです。, en: "Yes. But whenever it snows, it's like this every time.", es: "Sí. Pero cada vez que nieva pasa lo mismo."}
+  - {speaker: B, ja: 失礼ですけど、仕事は何をしているんですか？, en: "If you don't mind my asking, what do you do for work?", es: "Disculpe la pregunta, ¿a qué se dedica?"}
+  - {speaker: A, ja: 機械を作る会社で働いています。, en: "I work at a company that makes machines.", es: "Trabajo en una empresa que fabrica máquinas."}
+  - {speaker: B, ja: へえ、すごいですね。私は駅の前の銀行で働いています。, en: "Wow, that's great. I work at the bank in front of the station.", es: "Vaya, qué interesante. Yo trabajo en el banco frente a la estación."}
+  - {speaker: A, ja: 実は、今日の会議でちょっと緊張しているんです。, en: "Actually, I'm a little nervous about today's meeting.", es: "La verdad, estoy un poco nerviosa por la reunión de hoy."}
+  - {speaker: A, ja: 新しい企画を社長の前で話すので。, en: "Because I'm presenting a new project in front of the president.", es: "Porque voy a presentar un proyecto nuevo frente al presidente."}
+  - {speaker: B, ja: 大丈夫ですよ。自信を持ってください。, en: "You'll be fine. Be confident.", es: "Va a estar bien. Tenga confianza."}
+  - {speaker: A, ja: ありがとうございます。少し楽になりました。, en: "Thank you. I feel a little better.", es: "Gracias. Ya me siento un poco mejor."}
+  - {speaker: A, ja: 私はこの町に来たばかりで、初めての冬なんです。, en: "I just moved to this town. It's my first winter here.", es: "Acabo de llegar a esta ciudad. Es mi primer invierno aquí."}
+  - {speaker: B, ja: そうなんですか。前はどこに住んでいたんですか？, en: "Is that so? Where did you live before?", es: "¿Ah, sí? ¿Dónde vivía antes?"}
+  - {speaker: A, ja: 南の方です。雪はほとんど降りません。, en: "In the south. It hardly ever snows there.", es: "En el sur. Allá casi nunca nieva."}
+  - {speaker: B, ja: じゃあ、雪は珍しいでしょう。, en: "Then snow must be unusual for you.", es: "Entonces la nieve debe ser algo raro para usted."}
+  - {speaker: A, ja: はい。最初はきれいだと思いました。, en: "Yes. At first I thought it was beautiful.", es: "Sí. Al principio me pareció bonita."}
+  - {speaker: A, ja: でも毎日だと、ちょっと疲れますね。, en: "But every day, it gets a bit tiring.", es: "Pero todos los días cansa un poco."}
+  - {speaker: B, ja: 分かります。靴も大事ですよ。, en: "I understand. Your shoes matter too.", es: "Lo entiendo. Los zapatos también importan."}
+  - {speaker: A, ja: そうなんです。昨日、駅の階段から落ちました。, en: "That's right. Yesterday I fell down the station stairs.", es: "Así es. Ayer me caí por las escaleras de la estación."}
+  - {speaker: B, ja: え、大丈夫でしたか？, en: "Oh no, were you okay?", es: "Ay, ¿estuvo bien?"}
+  - {speaker: A, ja: 膝が少し痛いですけど、大丈夫です。, en: "My knee hurts a little, but I'm fine.", es: "Me duele un poco la rodilla, pero estoy bien."}
+  - {speaker: B, ja: 今週末、一緒に靴を見に行きませんか？いい店を知っています。, en: "Want to go look at shoes together this weekend? I know a good shop.", es: "¿Quiere ir a ver zapatos juntos este fin de semana? Conozco una buena tienda."}
+  - {speaker: A, ja: 本当ですか？助かります。, en: "Really? That would help a lot.", es: "¿De verdad? Me ayudaría mucho."}
+  - {speaker: N, ja: その時、また音声が流れます。, en: "Just then, another announcement plays.", es: "En ese momento suena otro anuncio."}
+  - {speaker: B, ja: あ、電車がもうすぐ来るそうです。, en: "Oh, they say the train is coming soon.", es: "Ah, dicen que el tren ya viene."}
+  - {speaker: A, ja: じゃあ、カップを返して急ぎましょう。, en: "Then let's return our cups and hurry.", es: "Entonces devolvamos las tazas y apurémonos."}
+  - {speaker: B, ja: 走らないでくださいね。階段に気をつけて。, en: "Don't run, okay? Watch out on the stairs.", es: "No corra, ¿eh? Cuidado con las escaleras."}
+  - {speaker: N, ja: 電車は人でいっぱいです。でも中は暖かいです。, en: "The train is packed with people. But inside it's warm.", es: "El tren está lleno de gente. Pero adentro hace calor."}
+  - {speaker: B, ja: 狭いですね。荷物は大丈夫ですか？, en: "It's cramped, isn't it? Is your bag okay?", es: "Qué apretado, ¿no? ¿Sus cosas están bien?"}
+  - {speaker: A, ja: はい、無事です。膝もまだ大丈夫です。, en: "Yes, it's all safe. My knee is still fine too.", es: "Sí, todo bien. La rodilla también sigue bien."}
+  - {speaker: B, ja: ニュースでは、天気はもうすぐ良くなるそうですよ。, en: "The news says the weather will get better soon.", es: "En las noticias dicen que el clima va a mejorar pronto."}
+  - {speaker: A, ja: 会議には遅くなりますけど、仕方がないですね。, en: "I'll be late for the meeting, but it can't be helped.", es: "Voy a llegar tarde a la reunión, pero qué se le va a hacer."}
+  - {speaker: B, ja: 社長も今、どこかの駅で待っていますよ。, en: "The president is probably waiting at some station right now too.", es: "El presidente seguro también está esperando en alguna estación ahora."}
+  - {speaker: A, ja: そうですね。あ、私は雪村といいます。, en: "True. Oh, my name is Yukimura.", es: "Es cierto. Ah, me llamo Yukimura."}
+  - {speaker: B, ja: 雪村さん？雪の朝にいい名前ですね。, en: "Yukimura? Yuki means snow. That's a nice name for a snowy morning.", es: "¿Yukimura? Yuki significa nieve. Es un buen nombre para una mañana de nieve."}
+  - {speaker: A, ja: 皆、そう言います。, en: "Everyone says that.", es: "Todos me dicen eso."}
+  - {speaker: B, ja: 私は中村です。じゃあ、また今週末に。, en: "I'm Nakamura. See you this weekend, then.", es: "Yo soy Nakamura. Entonces, nos vemos el fin de semana."}
+  - {speaker: N, ja: 外はまだ雪です。でも電車の中で、雪村さんは少し笑顔になりました。, en: "Outside it's still snowing. But on the train, Ms. Yukimura has started to smile a little.", es: "Afuera sigue nevando. Pero en el tren, la señora Yukimura ya sonríe un poco."}

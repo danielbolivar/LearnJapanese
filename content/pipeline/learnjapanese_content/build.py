@@ -29,10 +29,14 @@ import yaml
 from .bundle import Bundle, BundleEntry, BundleSentence, Credit, write_bundle
 from .course import course_files, load_course
 from .dictionary import JMDICT_CREDIT, Jmdict, course_entries
+from .episodes import BundleEpisode, episode_files, load_episodes
 from .frequency import load_frequency
 from .verifier import check_sentences, verify
 
 COURSE = Path(__file__).resolve().parents[2] / "course"
+EPISODES = Path(__file__).resolve().parents[2] / "episodes"
+# Episode voices by speaker, as indexes into voicevox.VOICES: A and B talk, N narrates.
+SPEAKER_VOICE = {"A": 0, "B": 1, "N": 2}
 
 TEXT_CREDITS = [
     Credit("Word frequencies", "TUBELEX-JA, Adam Nohejl (https://github.com/naist-nlp/tubelex)", "BSD-3-Clause"),
@@ -52,12 +56,16 @@ def entry_audio(entry: BundleEntry) -> str:
 
 
 def reusable(previous: Path | None) -> tuple[dict[str, str], dict[str, tuple[str, str]]]:
-    """An earlier bundle's sentence id -> Japanese, and entry id -> (reading, audio file)."""
+    """An earlier bundle's sentence and episode line ids -> Japanese, and entry id -> (reading, audio file)."""
     if previous is None or not (previous / "content.db").is_file():
         return {}, {}
     db = sqlite3.connect(previous / "content.db")
     try:
         sentences = dict(db.execute("SELECT id, japanese FROM sentence"))
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'episode_line'").fetchone():
+            # A line's audio file is named by its id, and its voice by its speaker.
+            sentences |= {audio[:-5] + "/" + speaker: ja for audio, speaker, ja in
+                          db.execute("SELECT audio, speaker, japanese FROM episode_line")}
         entries = {}
         if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'entry'").fetchone():
             entries = {i: (r, a) for i, r, a in db.execute("SELECT id, reading, audio FROM entry") if a}
@@ -66,10 +74,14 @@ def reusable(previous: Path | None) -> tuple[dict[str, str], dict[str, tuple[str
         db.close()
 
 
+def episode_lines(episodes: list[BundleEpisode]) -> list[tuple[BundleSentence, str]]:
+    return [(line, speaker) for e in episodes for line, speaker in zip(e.lines, e.speakers)]
+
+
 def synthesize(sentences: list[BundleSentence], entries: list[BundleEntry], speech: dict[str, str], audio: Path,
-               url: str, previous: Path | None) -> int:
-    """Writes both audio files of every sentence and the audio of every entry into `audio`; returns how
-    many were synthesized anew."""
+               url: str, previous: Path | None, lines: list[tuple[BundleSentence, str]] = ()) -> int:
+    """Writes both audio files of every sentence, the audio of every entry and of every episode line into
+    `audio`; returns how many were synthesized anew."""
     from .voicevox import VOICES, Engine, write_opus
 
     old_sentences, old_entries = reusable(previous)
@@ -96,6 +108,14 @@ def synthesize(sentences: list[BundleSentence], entries: list[BundleEntry], spee
         made += 1
         if made % 50 == 1:
             print(f"audio {i + 1}/{len(sentences)}", flush=True)
+    for line, speaker in lines:
+        old = previous / "audio" / line.audio if previous else None
+        if old and old_sentences.get(f"{line.id}/{speaker}") == line.japanese and old.is_file():
+            shutil.copyfile(old, audio / line.audio)
+            continue
+        eng, v = voice(SPEAKER_VOICE[speaker])
+        write_opus(eng.wav(speech[line.id], v, slow=False), audio / line.audio)
+        made += 1
     # Each dictionary entry said on its own, by one voice, from its reading (so は is said わ).
     for e in entries:
         name = entry_audio(e)
@@ -109,19 +129,22 @@ def synthesize(sentences: list[BundleSentence], entries: list[BundleEntry], spee
     return made
 
 
-def dictionary(opts, course) -> tuple[list[BundleEntry], list[BundleSentence]]:
-    """Entries for the course and its sentences linked to them, or none without JMdict files."""
+def dictionary(opts, course, episodes: list[BundleEpisode]) -> tuple[list[BundleEntry], list[BundleSentence], list[BundleEpisode]]:
+    """Entries for the course, and its sentences and episodes linked to them; no entries without JMdict files."""
     if not opts.jmdict_eng:
-        return [], course.sentences
+        return [], course.sentences, episodes
     pins = {}
     for path in opts.course or course_files(COURSE):
         source = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         pins |= {w["id"]: str(w["jmdict"]) for w in source.get("words", []) if "jmdict" in w}
-    entries, sentences = course_entries(Jmdict(opts.jmdict_eng, opts.jmdict_spa), course.words, course.sentences, pins)
+    lines = [line for e in episodes for line in e.lines]
+    entries, linked = course_entries(Jmdict(opts.jmdict_eng, opts.jmdict_spa), course.words, course.sentences + lines, pins)
+    sentences, by_id = linked[:len(course.sentences)], {s.id: s for s in linked[len(course.sentences):]}
+    episodes = [replace(e, lines=[by_id[line.id] for line in e.lines]) for e in episodes]
     sources = {e.gloss_es_source for e in entries}
     print(f"{len(entries)} dictionary entries; Spanish from: " +
           ", ".join(f"{src} {sum(e.gloss_es_source == src for e in entries)}" for src in sorted(sources)))
-    return entries, sentences
+    return entries, sentences, episodes
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -135,52 +158,64 @@ def main(argv: list[str] | None = None) -> int:
     args.add_argument("--reuse", type=Path, default=None, help="earlier bundle whose unchanged audio is copied")
     args.add_argument("--jmdict-eng", type=Path, help="jmdict-simplified English JSON")
     args.add_argument("--jmdict-spa", type=Path, help="jmdict-simplified Spanish JSON")
+    args.add_argument("--episodes", type=Path, nargs="*", default=None, help="episode files (default: all in content/episodes)")
     opts = args.parse_args(argv)
 
     sources = opts.course or course_files(COURSE)
     course = load_course(sources, load_frequency(COURSE / "tubelex-ja-top5000.tsv"))
-    problems = course.problems + check_sentences(course.words, course.sentences)
+    episodes, episode_problems, episode_speech = load_episodes(
+        opts.episodes if opts.episodes is not None else episode_files(EPISODES), course.words)
+    problems = course.problems + check_sentences(course.words, course.sentences) + episode_problems
     if problems:
         print("\n".join(problems[:200]), file=sys.stderr)
         return 1
-    entries, sentences = dictionary(opts, course)
+    speech = course.speech | episode_speech
+    entries, sentences, episodes = dictionary(opts, course, episodes)
 
     if opts.shard:
         k, n = (int(x) for x in opts.shard.split("/"))
         opts.out.mkdir(parents=True, exist_ok=True)
-        made = synthesize(sentences[k::n], entries[k::n], course.speech, opts.out, opts.voicevox, opts.reuse)
-        print(f"shard {k}/{n}: {len(sentences[k::n])} sentences, {len(entries[k::n])} entries, {made} synthesized")
+        lines = episode_lines(episodes)[k::n]
+        made = synthesize(sentences[k::n], entries[k::n], speech, opts.out, opts.voicevox, opts.reuse, lines)
+        print(f"shard {k}/{n}: {len(sentences[k::n])} sentences, {len(entries[k::n])} entries, "
+              f"{len(lines)} episode lines, {made} synthesized")
         return 0
 
     from .voicevox import VOICES
 
     credits = list(TEXT_CREDITS) + ([JMDICT_CREDIT] if entries else [])
     version = f"{len(course.words)}-words-{date.today().isoformat()}"
-    write_bundle(Bundle(words=course.words, sentences=sentences, entries=entries, credits=credits, version=version), opts.out)
+    write_bundle(Bundle(words=course.words, sentences=sentences, entries=entries, credits=credits, version=version,
+                        episodes=episodes), opts.out)
     if opts.no_audio:
-        print(f"{len(course.words)} words, {len(sentences)} sentences, {len(entries)} entries; text checks passed")
+        print(f"{len(course.words)} words, {len(sentences)} sentences, {len(entries)} entries, "
+              f"{len(episodes)} episodes; text checks passed")
         return 0
 
     audio = opts.out / "audio"
     if opts.audio_from:
         names = [n for s in sentences for n in (s.audio, s.audio_slow)] + [entry_audio(e) for e in entries]
+        names += [line.audio for line, _ in episode_lines(episodes)]
         for name in names:
             if (opts.audio_from / name).is_file():
                 shutil.copyfile(opts.audio_from / name, audio / name)
     else:
-        synthesize(sentences, entries, course.speech, audio, opts.voicevox, opts.reuse)
+        synthesize(sentences, entries, speech, audio, opts.voicevox, opts.reuse, episode_lines(episodes))
     voiced = [replace(e, audio=entry_audio(e)) for e in entries]
 
-    used = sorted({VOICES[voice_index(s.id, len(VOICES))][0] for s in sentences})
+    used = sorted({VOICES[voice_index(s.id, len(VOICES))][0] for s in sentences}
+                  | {VOICES[SPEAKER_VOICE[sp]][0] for _, sp in episode_lines(episodes)})
     credits += [Credit("Audio", "Generated with VOICEVOX (https://voicevox.hiroshiba.jp/)", AUDIO_TERMS)]
     credits += [Credit("Voice", f"VOICEVOX:{name}", AUDIO_TERMS) for name in used]
-    write_bundle(Bundle(words=course.words, sentences=sentences, entries=voiced, credits=credits, version=version), opts.out)
+    write_bundle(Bundle(words=course.words, sentences=sentences, entries=voiced, credits=credits, version=version,
+                        episodes=episodes), opts.out)
 
     problems = verify(opts.out, require_entries=bool(entries))
     if problems:
         print("\n".join(problems[:200]), file=sys.stderr)
         return 1
-    print(f"{len(course.words)} words, {len(sentences)} sentences, {len(entries)} entries, voices: {', '.join(used)}; verified")
+    print(f"{len(course.words)} words, {len(sentences)} sentences, {len(entries)} entries, {len(episodes)} episodes, "
+          f"voices: {', '.join(used)}; verified")
     return 0
 
 

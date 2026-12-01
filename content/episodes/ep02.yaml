@@ -1,0 +1,44 @@
+id: ep02
+title: {en: "Running Late", es: "Llegando tarde"}
+lines:
+  - {speaker: N, ja: 佐藤くんは、駅の前で田中さんを待っています。, en: "Sato is waiting for Tanaka in front of the station.", es: "Sato está esperando a Tanaka frente a la estación."}
+  - {speaker: N, ja: 田中さんは、まだ来ません。, en: "Tanaka hasn't come yet.", es: "Tanaka todavía no llega."}
+  - {speaker: B, ja: 田中さん、まだかな。どこにいるんだろう。, en: "Still no Tanaka. I wonder where she is.", es: "Tanaka se está tardando. ¿Dónde estará?"}
+  - {speaker: N, ja: その時、田中さんが走って来ました。, en: "Just then, Tanaka came running.", es: "En ese momento, Tanaka llegó corriendo."}
+  - {speaker: A, ja: 佐藤くん！本当にごめんね！, en: "Sato! I'm so sorry!", es: "¡Sato! ¡Perdón, de verdad!"}
+  - {speaker: B, ja: ああ、田中さん。大丈夫？, en: "Oh, Tanaka. Are you okay?", es: "Ah, Tanaka. ¿Estás bien?"}
+  - {speaker: A, ja: うん、大丈夫。ずっと待ってた？, en: "Yeah, I'm fine. Were you waiting long?", es: "Sí, estoy bien. ¿Me esperaste mucho?"}
+  - {speaker: B, ja: いや、ちょっとだけ。, en: "No, just a little.", es: "No, solo un poco."}
+  - {speaker: A, ja: 本当？仕事が、なかなか終わらなくて。, en: "Really? Work just wouldn't end.", es: "¿En serio? El trabajo no se acababa."}
+  - {speaker: B, ja: そうか。最近、仕事は大変なの？, en: "I see. Is work tough lately?", es: "Ya veo. ¿Está pesado el trabajo últimamente?"}
+  - {speaker: A, ja: うん、ちょっとね。新しい人が入ったから。, en: "Yeah, a bit. Because a new person joined.", es: "Sí, un poco. Es que entró una persona nueva."}
+  - {speaker: B, ja: ああ、色々教えるのは大変だよね。, en: "Ah, teaching someone everything is hard, huh.", es: "Ah, enseñarle todo a alguien es difícil, ¿no?"}
+  - {speaker: A, ja: そう。でも、その人はすごくいい人なんだ。, en: "Yeah. But that person is really nice.", es: "Sí. Pero esa persona es muy buena onda."}
+  - {speaker: B, ja: それはよかった。, en: "That's good.", es: "Qué bueno."}
+  - {speaker: A, ja: 佐藤くんは？仕事、どう？, en: "What about you? How's work?", es: "¿Y tú? ¿Qué tal el trabajo?"}
+  - {speaker: B, ja: 僕は、普通かな。いつもと同じだよ。, en: "Me? So-so, I guess. Nothing special.", es: "¿Yo? Más o menos. Normal."}
+  - {speaker: A, ja: そっか。, en: "I see.", es: "Ya veo."}
+  - {speaker: A, ja: でも、それが一番いいのかもね。, en: "But maybe that's the best thing.", es: "Pero tal vez eso es lo mejor."}
+  - {speaker: B, ja: そうだね。大きな問題もないし。, en: "True. There are no big problems, either.", es: "Sí. Tampoco hay grandes problemas."}
+  - {speaker: B, ja: それで、今日はどこに行く？, en: "So, where should we go today?", es: "Bueno, ¿a dónde vamos hoy?"}
+  - {speaker: A, ja: そうだね。何か食べたいな。, en: "Let's see. I want to eat something.", es: "A ver. Quiero comer algo."}
+  - {speaker: B, ja: 僕も。何が食べたい？, en: "Me too. What do you want to eat?", es: "Yo también. ¿Qué quieres comer?"}
+  - {speaker: A, ja: 何でもいいよ。佐藤くんが決めて。, en: "Anything's fine. You decide.", es: "Lo que sea. Decide tú."}
+  - {speaker: B, ja: じゃあ、この前の店はどう？, en: "Then how about the place from last time?", es: "Entonces, ¿qué tal el lugar de la otra vez?"}
+  - {speaker: A, ja: ああ、その店！すごく美味しかったよね。, en: "Oh, that place! It was really good, wasn't it?", es: "¡Ah, ese! Estuvo muy rico, ¿verdad?"}
+  - {speaker: B, ja: うん。ここから、歩いて少しだよ。, en: "Yeah. It's a short walk from here.", es: "Sí. Está a poca distancia caminando."}
+  - {speaker: A, ja: いいね。そこにしよう。, en: "Nice. Let's go there.", es: "Bien. Vamos ahí."}
+  - {speaker: N, ja: 二人は、一緒に歩き始めました。, en: "The two of them started walking together.", es: "Los dos empezaron a caminar juntos."}
+  - {speaker: A, ja: 佐藤くん。, en: "Sato.", es: "Sato."}
+  - {speaker: B, ja: 何？, en: "What?", es: "¿Qué?"}
+  - {speaker: A, ja: 今日は、待っててくれてありがとう。, en: "Thanks for waiting for me today.", es: "Gracias por esperarme hoy."}
+  - {speaker: B, ja: いいよ。田中さんは、いつも頑張ってるから。, en: "It's fine. You always work so hard.", es: "No pasa nada. Tú siempre te esfuerzas mucho."}
+  - {speaker: A, ja: そんなことないよ。, en: "That's not true.", es: "No es para tanto."}
+  - {speaker: B, ja: あるよ。僕は、ちゃんと分かってる。, en: "It is. I know it.", es: "Sí lo es. Yo lo sé bien."}
+  - {speaker: A, ja: ありがとう。なんか、ちょっと気持ちが良くなった。, en: "Thanks. Somehow I feel better.", es: "Gracias. No sé, ya me siento mejor."}
+  - {speaker: B, ja: よかった。じゃあ、今日はいっぱい食べよう。, en: "Good. Then let's eat a lot today.", es: "Qué bien. Entonces hoy comamos mucho."}
+  - {speaker: A, ja: うん！今日は、まだ何も食べてないんだ。, en: "Yeah! I haven't eaten anything yet today.", es: "¡Sí! Hoy todavía no he comido nada."}
+  - {speaker: B, ja: 僕もだよ。ずっと待ってたからね。, en: "Me too. I was waiting the whole time, after all.", es: "Yo también. Es que estuve esperando todo este rato."}
+  - {speaker: A, ja: あ、やっぱり、ずっと待ってたんだ。, en: "Ah, so you were waiting a long time after all.", es: "Ah, entonces sí me esperaste mucho."}
+  - {speaker: B, ja: いや、ちょっとだけ。ちょっとだけだよ。, en: "No, just a little. Only a little.", es: "No, solo un poco. Solo un poquito."}
+  - {speaker: N, ja: 二人は、話しながら店まで歩いて行きました。, en: "The two of them walked on to the restaurant, chatting.", es: "Los dos siguieron caminando hasta el restaurante, platicando."}

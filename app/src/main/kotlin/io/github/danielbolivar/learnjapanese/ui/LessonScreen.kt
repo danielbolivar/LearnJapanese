@@ -47,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
@@ -373,7 +374,13 @@ private fun Char.isKanji() = this in '一'..'鿿' || this in '㐀'..'䶿' || thi
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Furigana(tokens: List<Token>, highlight: (Token) -> Boolean, onTap: (Token) -> Unit = {}, gap: Int = -1) {
+internal fun Furigana(
+    tokens: List<Token>,
+    highlight: (Token) -> Boolean,
+    onTap: (Token) -> Unit = {},
+    gap: Int = -1,
+    fontSize: TextUnit = 34.sp,
+) {
     val colors = MaterialTheme.colorScheme
     val blank = stringResource(R.string.exercise_gap_blank)
     FlowRow(verticalArrangement = Arrangement.Bottom) {
@@ -399,13 +406,13 @@ internal fun Furigana(tokens: List<Token>, highlight: (Token) -> Boolean, onTap:
             ) {
                 Text(
                     if (token.surface.any { it.isKanji() }) token.reading else " ",
-                    fontSize = 12.sp,
+                    fontSize = fontSize * 0.36f,
                     fontWeight = if (highlighted) FontWeight.Bold else FontWeight.Normal,
                     color = if (highlighted) colors.onPrimaryContainer else colors.onSurfaceVariant,
                 )
                 Text(
                     token.surface,
-                    fontSize = 34.sp,
+                    fontSize = fontSize,
                     fontWeight = if (highlighted) FontWeight.Bold else FontWeight.Medium,
                     color = if (highlighted) colors.onPrimaryContainer else colors.onBackground,
                 )

@@ -1,0 +1,53 @@
+id: ep06
+title: {en: "The interview", es: "La entrevista"}
+lines:
+  - {speaker: N, ja: 今日、佐藤くんは、或る店に行きます。, en: "Today Sato is going to a certain restaurant.", es: "Hoy Sato va a cierto restaurante."}
+  - {speaker: N, ja: 新しい仕事を探しているんです。, en: "He's looking for a new job.", es: "Está buscando un trabajo nuevo."}
+  - {speaker: N, ja: 佐藤くんは、少し不安です。, en: "Sato is a little nervous.", es: "Sato está un poco nervioso."}
+  - {speaker: A, ja: 大丈夫。沢山練習したから、大丈夫。, en: "It's fine. I practiced a lot, so it's fine.", es: "Tranquilo. Practiqué mucho, así que todo bien."}
+  - {speaker: B, ja: 佐藤さんですね。どうぞ、入ってください。, en: "You must be Mr. Sato. Please, come in.", es: "Usted es Sato, ¿verdad? Pase, por favor."}
+  - {speaker: A, ja: はい。今日は、ありがとうございます。, en: "Yes. Thank you for today.", es: "Sí. Gracias por recibirme hoy."}
+  - {speaker: B, ja: 田中です。この店で、料理を作っています。, en: "I'm Tanaka. I'm the cook here.", es: "Soy Tanaka. Cocino en este restaurante."}
+  - {speaker: B, ja: では、まず、自分のことを話してください。, en: "So, first, tell me about yourself.", es: "Bueno, primero, hábleme de usted."}
+  - {speaker: A, ja: はい。佐藤です。大学で、英語を勉強しています。, en: "Sure. I'm Sato. I study English at university.", es: "Claro. Soy Sato. Estudio inglés en la universidad."}
+  - {speaker: B, ja: 英語ですか。それはいいですね。, en: "English? That's great.", es: "¿Inglés? Qué bien."}
+  - {speaker: B, ja: この店には、海外の客も、沢山来ますから。, en: "Lots of customers from abroad come to this place.", es: "A este restaurante vienen muchos clientes del extranjero."}
+  - {speaker: A, ja: そうなんですか。英語を使って、働きたいです。, en: "Really? I'd like to work using my English.", es: "¿De verdad? Me gustaría trabajar usando el inglés."}
+  - {speaker: B, ja: どうして、この店を選びましたか。, en: "Why did you choose this restaurant?", es: "¿Por qué eligió este restaurante?"}
+  - {speaker: A, ja: 前に、家族と一緒に、ここで食べました。, en: "I ate here once with my family.", es: "Una vez comí aquí con mi familia."}
+  - {speaker: A, ja: 料理がすごく美味しくて、店の人も優しくて。, en: "The food was delicious, and the staff were so kind.", es: "La comida estaba riquísima y el personal fue muy amable."}
+  - {speaker: A, ja: その時から、ずっとここで働きたいと思っていました。, en: "Ever since then, I've wanted to work here.", es: "Desde entonces, siempre quise trabajar aquí."}
+  - {speaker: B, ja: そうですか。それは嬉しいですね。, en: "I see. That's nice to hear.", es: "Ya veo. Qué gusto oír eso."}
+  - {speaker: B, ja: 店の仕事の経験は、ありますか。, en: "Do you have any restaurant experience?", es: "¿Tiene experiencia trabajando en restaurantes?"}
+  - {speaker: A, ja: すみません……正直に言うと、ありません。, en: "No... to be honest, I don't.", es: "No... para ser sincero, no tengo."}
+  - {speaker: A, ja: でも、すぐ覚えます。頑張ります。, en: "But I learn fast. I'll work hard.", es: "Pero aprendo rápido. Me voy a esforzar."}
+  - {speaker: B, ja: この仕事は、結構厳しいですよ。, en: "This job is pretty tough, you know.", es: "Este trabajo es bastante duro, ¿eh?"}
+  - {speaker: B, ja: 朝から夜まで、ずっと立って働きます。, en: "You're on your feet from morning till night.", es: "Se trabaja de pie desde la mañana hasta la noche."}
+  - {speaker: A, ja: 大丈夫です。若いですし、健康です。, en: "That's fine. I'm young and healthy.", es: "No hay problema. Soy joven y tengo buena salud."}
+  - {speaker: B, ja: それに、失敗も多い仕事です。, en: "Also, it's a job where you make a lot of mistakes.", es: "Además, es un trabajo donde uno se equivoca mucho."}
+  - {speaker: A, ja: はい。失敗したら、すぐ相談します。, en: "Yes. If I make a mistake, I'll talk to you right away.", es: "Sí. Si me equivoco, lo consulto de inmediato."}
+  - {speaker: A, ja: 皆さんの意見も、よく聞きます。, en: "And I'll listen carefully to everyone's opinions.", es: "Y voy a escuchar bien las opiniones de todos."}
+  - {speaker: A, ja: 失敗から、学びたいです。, en: "I want to learn from my mistakes.", es: "Quiero aprender de mis errores."}
+  - {speaker: B, ja: 間違いを、すぐ直せますか。, en: "Can you fix your mistakes quickly?", es: "¿Puede corregir sus errores rápido?"}
+  - {speaker: A, ja: はい。正しいやり方を、教えてください。, en: "Yes. Please teach me the right way to do things.", es: "Sí. Por favor, enséñeme la forma correcta."}
+  - {speaker: B, ja: いい答えですね。困ったら、皆が助けますよ。, en: "Good answer. If you get stuck, everyone will help you.", es: "Buena respuesta. Si tiene problemas, todos lo ayudan."}
+  - {speaker: B, ja: なるほど。では、最後の質問です。, en: "I see. Now, my last question.", es: "Ya veo. Bueno, la última pregunta."}
+  - {speaker: B, ja: 佐藤さんの夢は、何ですか。, en: "What's your dream, Mr. Sato?", es: "¿Cuál es su sueño, Sato?"}
+  - {speaker: A, ja: 未来に、自分の店を持ちたいです。, en: "Someday I want to have my own restaurant.", es: "En el futuro quiero tener mi propio restaurante."}
+  - {speaker: A, ja: だから、ここで料理を学びたいです。, en: "That's why I want to learn to cook here.", es: "Por eso quiero aprender a cocinar aquí."}
+  - {speaker: B, ja: いい夢ですね。佐藤さんなら、きっと成功しますよ。, en: "That's a nice dream. I'm sure you'll succeed.", es: "Es un buen sueño. Seguro que lo logra."}
+  - {speaker: B, ja: 結果は、明日、電話で伝えます。, en: "I'll call you tomorrow with the result.", es: "Mañana le aviso el resultado por teléfono."}
+  - {speaker: A, ja: はい。ありがとうございました。, en: "Okay. Thank you very much.", es: "Sí. Muchas gracias."}
+  - {speaker: N, ja: 店を出ても、佐藤くんは、まだ少し不安です。, en: "Even after leaving, Sato is still a little anxious.", es: "Aun después de salir, Sato sigue un poco nervioso."}
+  - {speaker: N, ja: 次の朝。佐藤くんは、ずっと電話を待っています。, en: "The next morning, Sato waits and waits for the call.", es: "A la mañana siguiente, Sato no deja de esperar la llamada."}
+  - {speaker: N, ja: 電話が来ました。, en: "The phone rings.", es: "Suena el teléfono."}
+  - {speaker: A, ja: はい、佐藤です。, en: "Hello, this is Sato.", es: "¿Aló? Habla Sato."}
+  - {speaker: B, ja: 店の田中です。昨日は、ありがとうございました。, en: "It's Tanaka from the restaurant. Thanks for yesterday.", es: "Habla Tanaka, del restaurante. Gracias por lo de ayer."}
+  - {speaker: B, ja: 佐藤さん、是非、うちの店で働いてください。, en: "Mr. Sato, we'd love for you to work with us.", es: "Sato, nos encantaría que trabajara con nosotros."}
+  - {speaker: A, ja: 本当ですか！ありがとうございます！, en: "Really? Thank you so much!", es: "¿En serio? ¡Muchísimas gracias!"}
+  - {speaker: B, ja: 佐藤さんの明るいところが、よかったです。, en: "We liked how cheerful you are.", es: "Nos gustó lo alegre que es usted."}
+  - {speaker: B, ja: 期待していますよ。, en: "We're counting on you.", es: "Contamos con usted."}
+  - {speaker: B, ja: 店の皆も、佐藤さんを応援しています。, en: "Everyone at the restaurant is rooting for you.", es: "Todos en el restaurante lo están apoyando."}
+  - {speaker: A, ja: 本当に、感謝しています。, en: "I'm truly grateful.", es: "De verdad, se lo agradezco mucho."}
+  - {speaker: A, ja: はい！必ず頑張ります！, en: "Yes! I'll give it my all!", es: "¡Sí! ¡Voy a dar lo mejor de mí!"}
+  - {speaker: N, ja: 佐藤くんの新しい生活が、始まります。, en: "Sato's new life is about to begin.", es: "Empieza la nueva vida de Sato."}

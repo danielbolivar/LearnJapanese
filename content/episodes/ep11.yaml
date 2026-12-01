@@ -1,0 +1,59 @@
+id: ep11
+title: {en: "An old friend comes home", es: "Un viejo amigo vuelve a casa"}
+lines:
+  - {speaker: N, ja: 夏の夜です。小さな駅に列車が着きます。, en: "It's a summer night. A train pulls into a small station.", es: "Es una noche de verano. Un tren llega a una pequeña estación."}
+  - {speaker: N, ja: 大きな荷物を持った男の人が降りてきます。, en: "A man carrying a big bag gets off.", es: "Baja un hombre con una maleta grande."}
+  - {speaker: A, ja: 佐藤くん！こっちこっち！, en: "Sato! Over here, over here!", es: "¡Sato! ¡Aquí, aquí!"}
+  - {speaker: B, ja: え、山田さん？本当に山田さん？, en: "Huh, Yamada? Is that really you?", es: "¿Eh, Yamada? ¿De verdad eres tú?"}
+  - {speaker: A, ja: そうだよ。全然変わってないね。, en: "Yep, it's me. You haven't changed at all.", es: "Sí, soy yo. No has cambiado nada."}
+  - {speaker: B, ja: 山田さんは髪が短くなったね。最初、分からなかった。, en: "Your hair got shorter. At first I didn't recognize you.", es: "Te cortaste el pelo. Al principio no te reconocí."}
+  - {speaker: A, ja: 卒業してから、もう長いもんね。, en: "Well, it's been a long time since we graduated.", es: "Bueno, ya pasó mucho tiempo desde que nos graduamos."}
+  - {speaker: B, ja: 本当だね。早いなあ。, en: "That's true. Time flies.", es: "Es cierto. Qué rápido pasa el tiempo."}
+  - {speaker: A, ja: 空港からは遠かった？, en: "Was it a long way from the airport?", es: "¿Fue largo el viaje desde el aeropuerto?"}
+  - {speaker: B, ja: うん、ようやく着いたって感じ。, en: "Yeah, it feels like I finally made it.", es: "Sí, siento que por fin llegué."}
+  - {speaker: A, ja: 荷物、持とうか？, en: "Want me to carry your bag?", es: "¿Te ayudo con la maleta?"}
+  - {speaker: B, ja: 大丈夫、大丈夫。重くないから。, en: "It's fine, it's fine. It's not heavy.", es: "Tranquila, tranquila. No pesa."}
+  - {speaker: N, ja: 二人は駅を出て、ゆっくり歩きます。, en: "The two leave the station and walk slowly.", es: "Los dos salen de la estación y caminan despacio."}
+  - {speaker: B, ja: 地元の景色、あまり変わってないね。, en: "The scenery back home hasn't changed much.", es: "El paisaje del pueblo no ha cambiado mucho."}
+  - {speaker: A, ja: そうでもないよ。あそこの店、なくなったんだ。, en: "Not exactly. That shop over there is gone.", es: "No tanto. La tienda de allá ya no existe."}
+  - {speaker: B, ja: え、あのパン屋？学校の後、毎日行ったよね。, en: "Wait, that bakery? We went there every day after school.", es: "¿Qué, esa panadería? Íbamos todos los días después de la escuela."}
+  - {speaker: A, ja: うん。店の爺さんが亡くなって、閉じたんだって。, en: "Yeah. The old man who ran it passed away, so they closed it.", es: "Sí. El señor de la tienda falleció y la cerraron."}
+  - {speaker: B, ja: そうか。悲しいね。, en: "I see. That's sad.", es: "Ya veo. Qué triste."}
+  - {speaker: A, ja: でも神社はまだあるよ。行ってみる？, en: "But the shrine is still there. Want to go see it?", es: "Pero el santuario sigue ahí. ¿Quieres ir a verlo?"}
+  - {speaker: B, ja: 行こう。昔、よく二人で行ったよね。, en: "Let's go. We used to go there together a lot.", es: "Vamos. Antes íbamos mucho juntos."}
+  - {speaker: N, ja: 神社の階段を上ります。上から町がよく見えます。, en: "They climb the shrine steps. From the top, they can see the whole town.", es: "Suben las escaleras del santuario. Desde arriba se ve bien el pueblo."}
+  - {speaker: B, ja: ここで約束したの、覚えてる？, en: "Do you remember the promise we made here?", es: "¿Te acuerdas de la promesa que hicimos aquí?"}
+  - {speaker: A, ja: 覚えてるよ。大人になったら、またここで会おうって。, en: "I remember. That when we grew up, we'd meet here again.", es: "Me acuerdo. Que cuando fuéramos grandes, nos veríamos aquí otra vez."}
+  - {speaker: B, ja: 本当に会えたね。, en: "And we really did meet.", es: "Y de verdad nos vimos."}
+  - {speaker: A, ja: 佐藤くんは、向こうでどんな生活をしてたの？, en: "What was your life like over there?", es: "¿Cómo era tu vida allá?"}
+  - {speaker: B, ja: 最初は苦労したよ。言葉も分からなかったし。, en: "It was hard at first. I didn't even understand the language.", es: "Al principio me costó. Ni siquiera entendía el idioma."}
+  - {speaker: B, ja: でも、いい仲間ができた。仕事も楽しかった。, en: "But I made good friends. And I enjoyed the work.", es: "Pero hice buenos amigos. Y el trabajo me gustaba."}
+  - {speaker: A, ja: 向こうの日常は、ここと全然違うでしょう？, en: "Daily life over there must be completely different from here.", es: "La vida diaria allá debe ser muy distinta a la de aquí."}
+  - {speaker: B, ja: うん。世の中は広いなって、毎日思ったよ。, en: "Yeah. Every day I thought, wow, the world is big.", es: "Sí. Todos los días pensaba: qué grande es el mundo."}
+  - {speaker: A, ja: じゃあ、どうして帰ってきたの？, en: "Then why did you come back?", es: "¿Entonces por qué volviste?"}
+  - {speaker: B, ja: 母が一人で暮らしているから。ちょっと心配でね。, en: "Because my mom lives alone. I worry about her a bit.", es: "Porque mi mamá vive sola. Me preocupa un poco."}
+  - {speaker: A, ja: そうだったんだ。具合はどう？, en: "Oh, I see. How is she feeling?", es: "Ah, ya veo. ¿Cómo está de salud?"}
+  - {speaker: B, ja: 元気だよ。でも、もう若くないからね。, en: "She's well. But she's not young anymore.", es: "Está bien. Pero ya no es joven."}
+  - {speaker: B, ja: 山田さんは？結婚したって聞いたけど。, en: "What about you? I heard you got married.", es: "¿Y tú? Escuché que te casaste."}
+  - {speaker: A, ja: うん。息子もいるよ。もう歩いて、話すんだ。, en: "Yeah. I have a son too. He already walks and talks.", es: "Sí. También tengo un hijo. Ya camina y habla."}
+  - {speaker: B, ja: へえ！すごい！めでたいね。, en: "Wow! Amazing! Congratulations.", es: "¡Vaya! ¡Qué bien! Felicidades."}
+  - {speaker: A, ja: 写真、見る？ほら。, en: "Want to see a picture? Look.", es: "¿Quieres ver una foto? Mira."}
+  - {speaker: B, ja: 笑顔が山田さんに似てるね。, en: "His smile looks like yours.", es: "Su sonrisa se parece a la tuya."}
+  - {speaker: A, ja: 皆そう言う。癖も同じなんだよ。, en: "Everyone says that. He even has the same habits.", es: "Todos dicen eso. Hasta tiene las mismas mañas."}
+  - {speaker: N, ja: 空が少しずつ暗くなります。, en: "The sky is slowly getting dark.", es: "El cielo se va oscureciendo poco a poco."}
+  - {speaker: B, ja: そうだ。これ、プレゼント。, en: "Oh, right. This is for you. A present.", es: "Ah, cierto. Esto es para ti. Un regalo."}
+  - {speaker: A, ja: え、私に？開けていい？, en: "Huh, for me? Can I open it?", es: "¿Eh, para mí? ¿Lo puedo abrir?"}
+  - {speaker: B, ja: もちろん。向こうで買った時計だよ。, en: "Of course. It's a watch I bought over there.", es: "Claro. Es un reloj que compré allá."}
+  - {speaker: A, ja: きれい！ありがとう。大事にするね。, en: "It's beautiful! Thank you. I'll take good care of it.", es: "¡Qué lindo! Gracias. Lo voy a cuidar mucho."}
+  - {speaker: B, ja: 昔の約束の記念だよ。, en: "It's to remember our old promise.", es: "Es un recuerdo de nuestra vieja promesa."}
+  - {speaker: A, ja: じゃあ、次の約束もしようか。, en: "Then shall we make the next promise too?", es: "Entonces, ¿hacemos la próxima promesa también?"}
+  - {speaker: B, ja: 次は何年後？, en: "How many years from now this time?", es: "¿Para dentro de cuántos años esta vez?"}
+  - {speaker: A, ja: 何年も待つのは長すぎるよ。今週末はどう？, en: "Waiting years is way too long. How about this weekend?", es: "Esperar años es demasiado. ¿Qué tal este fin de semana?"}
+  - {speaker: B, ja: 今週末？それはすぐだね。, en: "This weekend? That's soon.", es: "¿Este fin de semana? Qué pronto."}
+  - {speaker: A, ja: 家族で食事しようよ。息子にも会ってほしいし。, en: "Let's have a meal with my family. I want you to meet my son too.", es: "Comamos con mi familia. Quiero que conozcas a mi hijo."}
+  - {speaker: B, ja: いいね。約束だよ。, en: "Sounds good. It's a promise.", es: "Me parece bien. Es una promesa."}
+  - {speaker: B, ja: 再びここに来ることができて、本当に良かった。, en: "I'm really glad I could come back here again.", es: "Qué bueno que pude volver aquí otra vez."}
+  - {speaker: A, ja: 何かあったら、言ってね。私はいつでも佐藤くんの味方だから。, en: "If anything happens, tell me. I'm always on your side.", es: "Si pasa algo, dime. Yo siempre voy a estar de tu lado."}
+  - {speaker: B, ja: ありがとう。その言葉、すごく嬉しいよ。, en: "Thanks. Those words make me really happy.", es: "Gracias. Esas palabras me hacen muy feliz."}
+  - {speaker: N, ja: 二人は神社の階段をゆっくり下ります。, en: "The two slowly walk down the shrine steps.", es: "Los dos bajan despacio las escaleras del santuario."}
+  - {speaker: N, ja: 町の窓に、電気がつき始めます。佐藤くんは、ようやく地元に帰ってきました。, en: "Lights start coming on in the windows of the town. Sato has finally come home.", es: "Las luces empiezan a encenderse en las ventanas del pueblo. Sato por fin volvió a su tierra."}

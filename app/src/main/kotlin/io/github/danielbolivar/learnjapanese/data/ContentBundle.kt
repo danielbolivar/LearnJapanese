@@ -5,6 +5,9 @@ import android.database.sqlite.SQLiteDatabase
 import io.github.danielbolivar.learnjapanese.engine.ContentSource
 import io.github.danielbolivar.learnjapanese.engine.DictionaryEntry
 import io.github.danielbolivar.learnjapanese.engine.EntryId
+import io.github.danielbolivar.learnjapanese.engine.Episode
+import io.github.danielbolivar.learnjapanese.engine.EpisodeId
+import io.github.danielbolivar.learnjapanese.engine.EpisodeLine
 import io.github.danielbolivar.learnjapanese.engine.Sentence
 import io.github.danielbolivar.learnjapanese.engine.SentenceId
 import io.github.danielbolivar.learnjapanese.engine.Token
@@ -20,10 +23,12 @@ class ContentBundle private constructor(
     private val words: List<Word>,
     private val sentences: List<Sentence>,
     private val entries: List<DictionaryEntry>,
+    private val episodes: List<Episode>,
 ) : ContentSource {
     override fun words(): List<Word> = words
     override fun sentences(): List<Sentence> = sentences
     override fun entries(): List<DictionaryEntry> = entries
+    override fun episodes(): List<Episode> = episodes
 
     companion object {
         private const val ASSET = "content/content.db"
@@ -34,7 +39,12 @@ class ContentBundle private constructor(
             val file = copyFromAssets(context)
             SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
                 val hasDictionary = db.hasTable("entry")
-                return ContentBundle(readWords(db), readSentences(db, hasDictionary), if (hasDictionary) readEntries(db) else emptyList())
+                return ContentBundle(
+                    readWords(db),
+                    readSentences(db, hasDictionary),
+                    if (hasDictionary) readEntries(db) else emptyList(),
+                    if (db.hasTable("episode")) readEpisodes(db) else emptyList(),
+                )
             }
         }
 
@@ -46,6 +56,48 @@ class ContentBundle private constructor(
                     buildList { while (c.moveToNext()) add(Credit(c.getString(0), c.getString(1), c.getString(2))) }
                 }
             }
+
+        /** Episodes easiest first, each with its lines in order and every line's tokens. */
+        private fun readEpisodes(db: SQLiteDatabase): List<Episode> {
+            val tokens = mutableMapOf<Pair<String, Int>, MutableList<Token>>()
+            db.rawQuery(
+                "SELECT episode_id, line, surface, reading, word_id, entry_id FROM episode_token ORDER BY episode_id, line, position",
+                null,
+            ).use { c ->
+                while (c.moveToNext()) {
+                    tokens.getOrPut(c.getString(0) to c.getInt(1)) { mutableListOf() } += Token(
+                        surface = c.getString(2),
+                        reading = c.getString(3),
+                        wordId = c.getStringOrNull(4)?.let(::WordId),
+                        entryId = c.getStringOrNull(5)?.let(::EntryId),
+                    )
+                }
+            }
+            val lines = mutableMapOf<String, MutableList<EpisodeLine>>()
+            db.rawQuery(
+                "SELECT episode_id, position, speaker, japanese, translation_en, translation_es, audio FROM episode_line ORDER BY episode_id, position",
+                null,
+            ).use { c ->
+                while (c.moveToNext()) {
+                    lines.getOrPut(c.getString(0)) { mutableListOf() } += EpisodeLine(
+                        speaker = c.getString(2),
+                        japanese = c.getString(3),
+                        tokens = tokens[c.getString(0) to c.getInt(1)].orEmpty(),
+                        translations = mapOf("en" to c.getString(4), "es" to c.getString(5)),
+                        audio = c.getString(6),
+                    )
+                }
+            }
+            return db.rawQuery("SELECT id, title_en, title_es FROM episode ORDER BY position", null).use { c ->
+                buildList {
+                    while (c.moveToNext()) {
+                        add(Episode(EpisodeId(c.getString(0)), mapOf("en" to c.getString(1), "es" to c.getString(2)), lines[c.getString(0)].orEmpty()))
+                    }
+                }
+            }
+        }
+
+        private fun android.database.Cursor.getStringOrNull(index: Int): String? = if (isNull(index)) null else getString(index)
 
         /** SQLite can't open a file inside the APK, so the bundle is copied out once per app update. */
         private fun copyFromAssets(context: Context): File {

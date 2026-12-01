@@ -47,6 +47,11 @@ import io.github.danielbolivar.learnjapanese.ui.ProgressScreen
 import io.github.danielbolivar.learnjapanese.ui.Screen
 import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
 import io.github.danielbolivar.learnjapanese.ui.SourcesScreen
+import io.github.danielbolivar.learnjapanese.ui.PodcastScreen
+import io.github.danielbolivar.learnjapanese.ui.EpisodeScreen
+import io.github.danielbolivar.learnjapanese.ui.appLanguage
+import io.github.danielbolivar.learnjapanese.podcast.PodcastPlayer
+import io.github.danielbolivar.learnjapanese.engine.EpisodeStatus
 import io.github.danielbolivar.learnjapanese.ui.SpeechTestScreen
 import io.github.danielbolivar.learnjapanese.speech.JapaneseSpeech
 import io.github.danielbolivar.learnjapanese.speech.SpeechAvailability
@@ -102,10 +107,49 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     val lookup by model.lookup.collectAsStateWithLifecycle()
     // Settings pages sit on top of whatever the lesson flow shows; saved so a language change keeps them open.
     var page by rememberSaveable { mutableStateOf(Page.None) }
+    // The podcast player outlives its screens: the episode keeps playing in the background.
+    val podcast = remember { PodcastPlayer(context) }
+    DisposableEffect(podcast) { onDispose { podcast.release() } }
+    var episodeId by rememberSaveable { mutableStateOf<String?>(null) }
 
     Scaffold { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
         when (page) {
+            Page.Podcast -> {
+                var episodes by remember { mutableStateOf<List<EpisodeStatus>?>(null) }
+                LaunchedEffect(Unit) { episodes = model.episodes() }
+                val open = episodes?.firstOrNull { it.episode.id.value == episodeId }?.episode
+                if (open != null) {
+                    val state by podcast.state.collectAsStateWithLifecycle()
+                    val language = appLanguage()
+                    BackHandler { episodeId = null }
+                    LaunchedEffect(open.id) {
+                        if (state.episode != open.id) podcast.play(open, open.titles[language].orEmpty(), onFinished = model::finishEpisode)
+                    }
+                    EpisodeScreen(
+                        open,
+                        state,
+                        onToggle = {
+                            if (state.episode == open.id) podcast.toggle()
+                            else podcast.play(open, open.titles[language].orEmpty(), onFinished = model::finishEpisode)
+                        },
+                        onPrevious = podcast::previous,
+                        onNext = podcast::next,
+                        onLine = podcast::seekToLine,
+                        onBack = { episodeId = null },
+                        modifier = modifier,
+                    )
+                } else {
+                    BackHandler { page = Page.None; model.goHome() }
+                    PodcastScreen(
+                        episodes,
+                        onOpen = { player.stop(); episodeId = it.id.value },
+                        onBack = { page = Page.None; model.goHome() },
+                        modifier = modifier,
+                    )
+                }
+                return@Scaffold
+            }
             Page.SpeechTest -> {
                 BackHandler { page = Page.Settings }
                 SpeechTestScreen(onBack = { page = Page.Settings }, modifier = modifier)
@@ -163,6 +207,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     s,
                     onContinue = model::startLesson,
                     onOpenSettings = { page = Page.Settings },
+                    onOpenPodcast = { page = Page.Podcast },
                     onOpenProgress = model::openProgress,
                     updateReady = confirmation != null || downloadedUpdate,
                     onUpdate = {
@@ -261,4 +306,4 @@ private class PlacementPrefs(context: android.content.Context) : PlacementOffer 
 }
 
 /** Settings pages, shown over Home. */
-private enum class Page { None, Settings, Colors, SpeechTest, Sources }
+private enum class Page { None, Settings, Colors, SpeechTest, Sources, Podcast }

@@ -37,6 +37,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,6 +69,7 @@ fun HomeScreen(
     onContinue: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenProgress: () -> Unit,
+    onOpenPodcast: () -> Unit = {},
     updateReady: Boolean = false,
     onUpdate: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -77,6 +79,9 @@ fun HomeScreen(
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
             StreakChip(state.today)
             Spacer(Modifier.weight(1f))
+            TextButton(onClick = onOpenPodcast) {
+                Text(stringResource(R.string.home_podcast), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            }
             IconButton(onClick = onOpenSettings) {
                 Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
             }

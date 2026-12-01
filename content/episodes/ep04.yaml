@@ -1,0 +1,52 @@
+id: ep04
+title: {en: "Where is Tama?", es: "¿Dónde está Tama?"}
+lines:
+  - {speaker: N, ja: 朝です。由紀の家の猫が、いません。, en: "It's morning. Yuki's cat is missing.", es: "Es de mañana. La gata de Yuki no está."}
+  - {speaker: A, ja: 健太、ちょっと聞いて。, en: "Kenta, listen to this.", es: "Kenta, escúchame un momento."}
+  - {speaker: B, ja: ああ、由紀。どうしたの？, en: "Oh, Yuki. What's wrong?", es: "Ah, Yuki. ¿Qué pasó?"}
+  - {speaker: A, ja: うちの猫が、いないの。, en: "My cat is gone.", es: "Mi gata no está."}
+  - {speaker: B, ja: えっ、タマが？いつから？, en: "What, Tama? Since when?", es: "¿Qué? ¿Tama? ¿Desde cuándo?"}
+  - {speaker: A, ja: 夜から、ずっといない。, en: "Since last night. She's been gone ever since.", es: "Desde anoche. No ha vuelto."}
+  - {speaker: B, ja: 外に出たのかな。, en: "Maybe she went outside.", es: "A lo mejor salió."}
+  - {speaker: A, ja: 外に逃げたのは、初めてなの。, en: "It's the first time she's run off outside.", es: "Es la primera vez que se escapa."}
+  - {speaker: A, ja: うん。朝、気付いたら、いなかった。, en: "Yeah. When I noticed this morning, she was gone.", es: "Sí. Cuando me di cuenta en la mañana, ya no estaba."}
+  - {speaker: A, ja: 家の中は、全部探したよ。, en: "I've searched the whole house.", es: "Ya busqué en toda la casa."}
+  - {speaker: B, ja: 大丈夫。一緒に探そう。, en: "It's okay. Let's look for her together.", es: "Tranquila. Vamos a buscarla juntos."}
+  - {speaker: A, ja: でも、健太は今日、予定があるでしょう？, en: "But you have plans today, don't you, Kenta?", es: "Pero tú tienes planes hoy, ¿no, Kenta?"}
+  - {speaker: B, ja: いいよ。タマの方が大切だよ。, en: "It's fine. Tama matters more.", es: "No importa. Tama es más importante."}
+  - {speaker: A, ja: ありがとう、健太。, en: "Thank you, Kenta.", es: "Gracias, Kenta."}
+  - {speaker: N, ja: 二人は、家の周りを探します。, en: "The two of them search around the house.", es: "Los dos buscan alrededor de la casa."}
+  - {speaker: B, ja: タマ！タマ！, en: "Tama! Tama!", es: "¡Tama! ¡Tama!"}
+  - {speaker: A, ja: いない……。どこに行ったの？, en: "She's not here... Where did she go?", es: "No está... ¿A dónde se fue?"}
+  - {speaker: B, ja: タマは、どんな猫だっけ？, en: "What does Tama look like again?", es: "¿Cómo es Tama?"}
+  - {speaker: A, ja: 白で、小さくて、可愛い猫。, en: "White, small and cute.", es: "Blanca, pequeña y linda."}
+  - {speaker: B, ja: そうか。じゃあ、近くの店も見よう。, en: "I see. Then let's check the shops nearby too.", es: "Ya veo. Entonces revisemos también las tiendas cercanas."}
+  - {speaker: N, ja: 二人は、町を歩きます。, en: "The two walk through town.", es: "Los dos caminan por el pueblo."}
+  - {speaker: A, ja: タマは、私の大切な家族なの。, en: "Tama is an important part of my family.", es: "Tama es parte importante de mi familia."}
+  - {speaker: B, ja: 分かってる。大丈夫、必ずいるよ。, en: "I know. Don't worry, she's out there somewhere.", es: "Lo sé. Tranquila, seguro que está por aquí."}
+  - {speaker: B, ja: すみません。猫を見ませんでしたか。, en: "Excuse me. Have you seen a cat?", es: "Disculpe. ¿No ha visto una gata?"}
+  - {speaker: A, ja: 白で、小さい猫です。, en: "A small white one.", es: "Una blanca y pequeña."}
+  - {speaker: N, ja: 店の人は、少し考えます。, en: "The shopkeeper thinks for a moment.", es: "La persona de la tienda piensa un momento."}
+  - {speaker: N, ja: 「ああ、朝、駅の方に行ったよ。」, en: "\"Ah, this morning it went toward the station.\"", es: "\"Ah, en la mañana se fue hacia la estación.\""}
+  - {speaker: A, ja: 駅？そんなところまで？, en: "The station? All the way there?", es: "¿La estación? ¿Hasta allá?"}
+  - {speaker: B, ja: 行ってみよう。必ず見付けるよ。, en: "Let's go see. We'll find her for sure.", es: "Vamos a ver. Seguro que la encontramos."}
+  - {speaker: N, ja: 駅の横に、小さい木があります。, en: "Next to the station there is a small tree.", es: "Al lado de la estación hay un árbol pequeño."}
+  - {speaker: B, ja: 由紀、あれ、見て。, en: "Yuki, look at that.", es: "Yuki, mira eso."}
+  - {speaker: A, ja: 木の上に、何かいる……。, en: "There's something up in the tree...", es: "Hay algo arriba del árbol..."}
+  - {speaker: B, ja: 白の猫だ。タマじゃない？, en: "A white cat. Isn't that Tama?", es: "Una gata blanca. ¿No es Tama?"}
+  - {speaker: A, ja: タマ！やっぱりタマだ！, en: "Tama! It really is Tama!", es: "¡Tama! ¡Sí es Tama!"}
+  - {speaker: N, ja: 猫は、木の上で動きません。, en: "The cat won't move from the top of the tree.", es: "La gata no se mueve de arriba del árbol."}
+  - {speaker: A, ja: タマ、こっちに来て。もう逃げないで。, en: "Tama, come here. Don't run away again.", es: "Tama, ven acá. Ya no te escapes."}
+  - {speaker: B, ja: 怖いんだね。僕が取るよ。, en: "She's scared. I'll get her.", es: "Tiene miedo. Yo la bajo."}
+  - {speaker: A, ja: 気を付けてね。, en: "Be careful.", es: "Ten cuidado."}
+  - {speaker: N, ja: 健太は、ゆっくり木に上がります。, en: "Kenta slowly climbs the tree.", es: "Kenta sube despacio al árbol."}
+  - {speaker: B, ja: ほら、もう大丈夫だよ。, en: "There you go, you're safe now.", es: "Ya está, ya estás a salvo."}
+  - {speaker: A, ja: タマ！よかった……本当によかった。, en: "Tama! Thank goodness... thank goodness.", es: "¡Tama! Qué alivio... qué alivio."}
+  - {speaker: B, ja: 痛いところは、ないみたいだね。, en: "Looks like she isn't hurt anywhere.", es: "Parece que no está lastimada."}
+  - {speaker: A, ja: 健太、本当にありがとう。最高の友達だよ。, en: "Kenta, thank you so much. You're the best friend ever.", es: "Kenta, muchísimas gracias. Eres el mejor amigo."}
+  - {speaker: B, ja: いいよ。結局、楽しかったし。, en: "No problem. In the end, it was kind of fun.", es: "No hay de qué. Al final, hasta fue divertido."}
+  - {speaker: A, ja: じゃあ、今日は家で一緒に食べよう。, en: "Then let's eat together at my place today.", es: "Entonces hoy comamos juntos en mi casa."}
+  - {speaker: B, ja: やった。タマも一緒にね。, en: "Yay. Tama too.", es: "¡Bien! Con Tama también."}
+  - {speaker: A, ja: 今日は、すごい経験だったね。, en: "Today was quite an experience, huh.", es: "Hoy fue toda una experiencia, ¿no?"}
+  - {speaker: B, ja: うん。タマ、もう外に逃げちゃ駄目だよ。, en: "Yeah. Tama, no more running off outside.", es: "Sí. Tama, ya no te escapes, ¿eh?"}
+  - {speaker: N, ja: 猫は、由紀の手の中で寝ています。, en: "The cat is sleeping in Yuki's arms.", es: "La gata duerme en los brazos de Yuki."}

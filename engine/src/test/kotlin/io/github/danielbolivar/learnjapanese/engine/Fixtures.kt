@@ -4,9 +4,11 @@ package io.github.danielbolivar.learnjapanese.engine
 class FixtureContent(
     private val words: List<Word>,
     private val sentences: List<Sentence>,
+    private val episodes: List<Episode> = emptyList(),
 ) : ContentSource {
     override fun words(): List<Word> = words
     override fun sentences(): List<Sentence> = sentences
+    override fun episodes(): List<Episode> = episodes
 }
 
 fun word(rank: Int, lemma: String, reading: String = lemma) =

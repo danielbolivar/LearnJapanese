@@ -1,0 +1,56 @@
+id: ep12
+title: {en: "Grandma on the evening news", es: "La abuela en las noticias"}
+lines:
+  - {speaker: N, ja: 夜のニュースの時間です。, en: "It's time for the evening news.", es: "Es la hora de las noticias de la noche."}
+  - {speaker: A, ja: 母さん、ちょっと来て！テレビ見て！, en: "Mom, come here a sec! Look at the TV!", es: "¡Mamá, ven un momento! ¡Mira la tele!"}
+  - {speaker: B, ja: どうしたの？そんなに大きな声で。, en: "What's wrong? Why are you so loud?", es: "¿Qué pasa? ¿Por qué gritas tanto?"}
+  - {speaker: A, ja: 婆ちゃんがニュースに出てる！, en: "Grandma is on the news!", es: "¡La abuela sale en las noticias!"}
+  - {speaker: B, ja: え、うそ！, en: "What, no way!", es: "¿Qué? ¡No puede ser!"}
+  - {speaker: N, ja: 次は、我が町の話題です。, en: "Next, a story from our own town.", es: "A continuación, una noticia de nuestro pueblo."}
+  - {speaker: N, ja: 駅の周辺で続いていた工事が、ようやく終わりました。, en: "The construction work around the station has finally finished.", es: "Las obras alrededor de la estación por fin terminaron."}
+  - {speaker: N, ja: 古い会場の建設は、町ができた初期の頃でした。, en: "The old hall was built in the town's early days.", es: "El viejo salón se construyó en los primeros años del pueblo."}
+  - {speaker: N, ja: 工事は、その会場の整備でした。ドイツの会社も参加しました。, en: "The work was to restore that hall. A German company took part too.", es: "Las obras fueron para restaurar ese salón. También participó una empresa alemana."}
+  - {speaker: N, ja: 昨日の夜、新しい会場で、記念の舞台がありました。, en: "Last night, a commemorative show was held in the renewed hall.", es: "Anoche se presentó un espectáculo conmemorativo en el salón renovado."}
+  - {speaker: N, ja: 会場には、町の人々が多く集まりました。, en: "Many people from the town gathered at the hall.", es: "Mucha gente del pueblo se reunió en el salón."}
+  - {speaker: B, ja: あ、それ、婆ちゃんが行くって言ってたやつだ。, en: "Oh, that's the thing Grandma said she was going to.", es: "Ah, eso es a lo que la abuela dijo que iba a ir."}
+  - {speaker: N, ja: 舞台の最後に、一人の高齢の女性が歌いました。, en: "At the end of the show, an elderly woman sang.", es: "Al final del espectáculo, una señora mayor cantó."}
+  - {speaker: N, ja: 名前は田中さんです。若い頃、この舞台で歌っていたそうです。, en: "Her name is Mrs. Tanaka. They say she sang on this stage when she was young.", es: "Es la señora Tanaka. Dicen que de joven cantaba en este escenario."}
+  - {speaker: A, ja: ほら、婆ちゃんだよ！, en: "See, it's Grandma!", es: "¡Mira, es la abuela!"}
+  - {speaker: B, ja: 本当だ。あの服、私が去年あげたものだわ。, en: "It really is. That outfit is the one I gave her last year.", es: "Es verdad. Esa ropa es la que le regalé el año pasado."}
+  - {speaker: N, ja: 田中さんの歌に、会場は大きな感動でいっぱいになりました。, en: "Mrs. Tanaka's song moved the whole hall.", es: "La canción de la señora Tanaka conmovió a todo el salón."}
+  - {speaker: N, ja: 泣いている人の姿もありました。, en: "Some people could be seen in tears.", es: "Se vio a algunas personas llorando."}
+  - {speaker: N, ja: 記者が、歌の後の田中さんに話を聞きました。, en: "A reporter spoke to Mrs. Tanaka after her song.", es: "Un reportero habló con la señora Tanaka después de su canción."}
+  - {speaker: N, ja: 田中さんは、笑顔でこう話しました。, en: "Mrs. Tanaka said this with a smile.", es: "La señora Tanaka dijo esto con una sonrisa."}
+  - {speaker: N, ja: 「この舞台に再び立つことを、ずっと待っていました。」, en: "\"I've been waiting a long time to stand on this stage again.\"", es: "\"Esperé mucho tiempo para volver a pararme en este escenario.\""}
+  - {speaker: B, ja: 婆ちゃん、そんなこと一切言ってなかったのに。, en: "Grandma never said a word about that.", es: "La abuela nunca dijo nada de eso."}
+  - {speaker: A, ja: きっと、言いたくなかったんだよ。, en: "She probably just didn't want to say.", es: "Seguro no quería decirlo."}
+  - {speaker: N, ja: 田中さんは、地元の団体で子供たちに歌の指導もしています。, en: "Mrs. Tanaka also teaches singing to children with a local group.", es: "La señora Tanaka también enseña canto a niños en un grupo local."}
+  - {speaker: N, ja: 歌を次の世代に伝えることが、自分の役割だと話します。, en: "She says passing songs on to the next generation is her role.", es: "Dice que su papel es transmitir las canciones a la próxima generación."}
+  - {speaker: A, ja: 私も小さい頃、婆ちゃんに歌を教えてもらったよね。, en: "When I was little, Grandma taught me songs too.", es: "Cuando era chica, la abuela también me enseñó canciones."}
+  - {speaker: B, ja: そうね。あなたはすぐ寝てしまったけど。, en: "That's right. Though you always fell asleep right away.", es: "Es cierto. Aunque tú te dormías enseguida."}
+  - {speaker: N, ja: 町は、この会場で舞台を継続していく予定です。, en: "The town plans to keep holding shows in this hall.", es: "El pueblo planea seguir organizando espectáculos en este salón."}
+  - {speaker: N, ja: 次は、国内の有名な団体も来る模様です。, en: "Next time, a famous group from elsewhere in the country is expected to come.", es: "Se espera que la próxima vez venga también un grupo famoso del país."}
+  - {speaker: N, ja: 会場の付近では、道路の整備も続いています。, en: "Road work also continues near the hall.", es: "Cerca del salón también siguen arreglando las calles."}
+  - {speaker: N, ja: 車で行く方は、駅の周辺を避けてください。, en: "If you're going by car, please avoid the area around the station.", es: "Si va en carro, por favor evite los alrededores de la estación."}
+  - {speaker: N, ja: 以上、我が町の話題でした。, en: "That was our story from our own town.", es: "Esa fue la noticia de nuestro pueblo."}
+  - {speaker: A, ja: すごいね、婆ちゃん。テレビに出るなんて。, en: "Grandma's amazing. She was on TV!", es: "Qué increíble la abuela. ¡Salió en la tele!"}
+  - {speaker: B, ja: 本当に。後で電話してみよう。, en: "Really. Let's call her later.", es: "De verdad. Llamémosla más tarde."}
+  - {speaker: A, ja: 明日から、町で婆ちゃんの人気が爆発するかもね。, en: "Starting tomorrow, she might be a huge hit in town.", es: "Desde mañana, a lo mejor se vuelve famosísima en el pueblo."}
+  - {speaker: B, ja: 婆ちゃんの歌は、明るく、且つ優しいからね。, en: "Grandma's singing is bright, and gentle as well.", es: "Es que la abuela canta alegre y, a la vez, con dulzura."}
+  - {speaker: A, ja: 歌が好きなのは、私たち家族の共通点だね。, en: "Loving to sing is something our whole family shares.", es: "Que nos guste cantar es algo que toda la familia tiene en común."}
+  - {speaker: B, ja: あなたの歌は、ちょっと違うけどね。, en: "Your singing is a little different, though.", es: "Aunque tu forma de cantar es un poco distinta."}
+  - {speaker: A, ja: 母さん、ひどい！, en: "Mom, that's mean!", es: "¡Mamá, qué mala!"}
+  - {speaker: N, ja: 二人とも、大きな声で笑いました。, en: "They both burst out laughing.", es: "Las dos se rieron a carcajadas."}
+  - {speaker: N, ja: その時、電話がかかってきます。, en: "Just then, a call comes in.", es: "En ese momento, entra una llamada."}
+  - {speaker: A, ja: あ、婆ちゃんからだ！, en: "Oh, it's Grandma!", es: "¡Ah, es la abuela!"}
+  - {speaker: B, ja: はい、母さん？ニュース、見たわよ！, en: "Hi, Mom? We saw the news!", es: "¿Hola, mamá? ¡Vimos las noticias!"}
+  - {speaker: N, ja: 電話の向こうで、婆ちゃんが笑っています。, en: "On the other end of the line, Grandma is laughing.", es: "Del otro lado de la línea, la abuela se ríe."}
+  - {speaker: B, ja: え？記者の人、すごく優しかったの？そう。, en: "What? The reporter was really kind? I see.", es: "¿Qué? ¿El reportero fue muy amable? Ya veo."}
+  - {speaker: B, ja: うん、うん。歌、とても良かったわよ。, en: "Uh-huh, uh-huh. Your song was really good.", es: "Ajá, ajá. Tu canción estuvo muy bonita."}
+  - {speaker: B, ja: でも母さん、無理はしないでね。体の負担も考えて。, en: "But Mom, don't overdo it. Think about the strain on your body.", es: "Pero mamá, no te esfuerces demasiado. Piensa en tu cuerpo."}
+  - {speaker: B, ja: え？次の舞台でも歌う？本当に元気ね。, en: "What? You're singing at the next show too? You really are full of energy.", es: "¿Qué? ¿Vas a cantar en el próximo espectáculo también? Sí que tienes energía."}
+  - {speaker: A, ja: 私にも代わって！, en: "Let me talk too!", es: "¡Pásamela a mí también!"}
+  - {speaker: A, ja: 婆ちゃん、すごかったよ！感動した！, en: "Grandma, you were amazing! I was so moved!", es: "¡Abuela, estuviste increíble! ¡Me emocioné mucho!"}
+  - {speaker: A, ja: 今度、私にもまた歌を教えて。今度は寝ないから。, en: "Teach me songs again sometime. This time I won't fall asleep.", es: "Enséñame canciones otra vez algún día. Esta vez no me voy a dormir."}
+  - {speaker: N, ja: 婆ちゃんは、電話の向こうで少しだけ歌いました。, en: "On the other end of the line, Grandma sang just a little.", es: "Del otro lado de la línea, la abuela cantó un poquito."}
+  - {speaker: N, ja: 昔と同じ、優しい声でした。, en: "It was the same gentle voice as long ago.", es: "Era la misma voz dulce de siempre."}

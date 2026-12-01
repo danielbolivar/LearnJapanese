@@ -20,6 +20,7 @@ def verify(bundle_dir: Path, min_sentences_per_word: int = 3, require_entries: b
     """Returns every problem found in the bundle at `bundle_dir`; an empty list means it can ship.
 
     Checks everything `check_sentences` checks, plus that both audio files of every sentence exist.
+    Episodes: every line has translations and its audio, and every word token is a course word.
 
     Dictionary checks: every token that is not punctuation points to an existing entry; every
     entry has English and Spanish glosses and a known Spanish source ('jmdict', 'ai', or 'hand' for the course's reviewed meanings and names); every
@@ -46,6 +47,30 @@ def verify(bundle_dir: Path, min_sentences_per_word: int = 3, require_entries: b
                 problems.append(f"{s.id}: token {t.surface} points to missing entry {t.entry_id}")
             else:
                 used_entries.add(t.entry_id)
+
+    words = {w.id for w in bundle.words}
+    for ep in bundle.episodes:
+        if not ep.title_en.strip() or not ep.title_es.strip():
+            problems.append(f"episode {ep.id}: missing title")
+        if not ep.lines:
+            problems.append(f"episode {ep.id}: no lines")
+        for line in ep.lines:
+            if not line.translation_en.strip() or not line.translation_es.strip():
+                problems.append(f"{line.id}: missing translation")
+            if not (bundle_dir / "audio" / line.audio).is_file():
+                problems.append(f"{line.id}: missing audio {line.audio}")
+            for t in line.tokens:
+                if t.word_id is not None and t.word_id not in words:
+                    problems.append(f"{line.id}: token {t.word_id} is not a course word")
+                if is_punctuation(t.surface):
+                    continue
+                if t.entry_id is None:
+                    if require_entries:
+                        problems.append(f"{line.id}: token {t.surface} has no dictionary entry")
+                elif t.entry_id not in entries:
+                    problems.append(f"{line.id}: token {t.surface} points to missing entry {t.entry_id}")
+                else:
+                    used_entries.add(t.entry_id)
 
     for e in bundle.entries:
         if not e.gloss_en.strip():

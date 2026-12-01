@@ -51,6 +51,32 @@ CREATE TABLE token (
     PRIMARY KEY (sentence_id, position)
 );
 CREATE TABLE credit (subject TEXT NOT NULL, credit TEXT NOT NULL, license TEXT NOT NULL);
+CREATE TABLE episode (
+    id TEXT PRIMARY KEY,
+    position INTEGER NOT NULL UNIQUE,  -- easiest first
+    title_en TEXT NOT NULL,
+    title_es TEXT NOT NULL
+);
+CREATE TABLE episode_line (
+    episode_id TEXT NOT NULL REFERENCES episode(id),
+    position INTEGER NOT NULL,
+    speaker TEXT NOT NULL,             -- A, B (dialogue voices) or N (narrator)
+    japanese TEXT NOT NULL,
+    translation_en TEXT NOT NULL,
+    translation_es TEXT NOT NULL,
+    audio TEXT NOT NULL,
+    PRIMARY KEY (episode_id, position)
+);
+CREATE TABLE episode_token (
+    episode_id TEXT NOT NULL,
+    line INTEGER NOT NULL,
+    position INTEGER NOT NULL,
+    surface TEXT NOT NULL,
+    reading TEXT NOT NULL,
+    word_id TEXT,
+    entry_id TEXT REFERENCES entry(id),
+    PRIMARY KEY (episode_id, line, position)
+);
 """
 
 
@@ -114,6 +140,7 @@ class Bundle:
     credits: list[Credit] = field(default_factory=list)
     version: str = "dev"
     entries: list[BundleEntry] = field(default_factory=list)
+    episodes: list = field(default_factory=list)  # list[episodes.BundleEpisode]
 
 
 def write_bundle(bundle: Bundle, out: Path) -> None:
@@ -138,6 +165,14 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
                        (s.id, i, t.surface, t.reading, t.word_id, t.entry_id))
     for c in bundle.credits:
         db.execute("INSERT INTO credit VALUES (?, ?, ?)", (c.subject, c.credit, c.license))
+    for position, e in enumerate(bundle.episodes):
+        db.execute("INSERT INTO episode VALUES (?, ?, ?, ?)", (e.id, position, e.title_en, e.title_es))
+        for n, (line, speaker) in enumerate(zip(e.lines, e.speakers)):
+            db.execute("INSERT INTO episode_line VALUES (?, ?, ?, ?, ?, ?, ?)",
+                       (e.id, n, speaker, line.japanese, line.translation_en, line.translation_es, line.audio))
+            for i, t in enumerate(line.tokens):
+                db.execute("INSERT INTO episode_token VALUES (?, ?, ?, ?, ?, ?, ?)",
+                           (e.id, n, i, t.surface, t.reading, t.word_id, t.entry_id))
     db.commit()
     db.execute("VACUUM")
     db.close()
@@ -161,7 +196,28 @@ def read_bundle(path: Path) -> Bundle:
         entries = [BundleEntry(*row) for row in db.execute(
             "SELECT id, headword, reading, gloss_en, gloss_es, gloss_es_source, audio FROM entry ORDER BY rowid")]
         credits = [Credit(*row) for row in db.execute("SELECT subject, credit, license FROM credit")]
+        episodes = _read_episodes(db)
         version = db.execute("SELECT value FROM bundle WHERE key = 'version'").fetchone()[0]
     finally:
         db.close()
-    return Bundle(words=words, sentences=sentences, credits=credits, version=version, entries=entries)
+    return Bundle(words=words, sentences=sentences, credits=credits, version=version, entries=entries, episodes=episodes)
+
+
+def _read_episodes(db: sqlite3.Connection) -> list:
+    from .episodes import BundleEpisode
+
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'episode'").fetchone():
+        return []
+    tokens: dict[tuple[str, int], list[BundleToken]] = {}
+    for eid, line, surface, reading, word_id, entry_id in db.execute(
+            "SELECT episode_id, line, surface, reading, word_id, entry_id FROM episode_token ORDER BY episode_id, line, position"):
+        tokens.setdefault((eid, line), []).append(BundleToken(surface, reading, word_id, entry_id))
+    episodes = []
+    for eid, en, es in db.execute("SELECT id, title_en, title_es FROM episode ORDER BY position").fetchall():
+        rows = db.execute("SELECT position, speaker, japanese, translation_en, translation_es, audio FROM episode_line "
+                          "WHERE episode_id = ? ORDER BY position", (eid,)).fetchall()
+        lines = [BundleSentence(id=f"{eid}-{n + 1:02d}", slot=0, japanese=ja, translation_en=l_en, translation_es=l_es,
+                                tokens=tokens.get((eid, n), []), audio=audio, audio_slow="")
+                 for n, _, ja, l_en, l_es, audio in rows]
+        episodes.append(BundleEpisode(eid, en, es, lines, [r[1] for r in rows]))
+    return episodes

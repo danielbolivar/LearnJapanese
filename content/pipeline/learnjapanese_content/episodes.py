@@ -1,0 +1,77 @@
+"""Podcast episodes: short stories and dialogues made only of course words, one audio clip per line.
+
+Sources live in content/episodes/*.yaml:
+
+    id: ep01
+    title: {en: "Coffee in the morning", es: "Café por la mañana"}
+    lines:
+      - {speaker: A, ja: おはよう。, en: "Good morning.", es: "Buenos días."}
+
+Speakers are A and B (the two voices of a dialogue) and N (a narrator).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+
+from .bundle import BundleSentence, BundleToken, BundleWord
+from .course import is_unteachable, tokenize
+
+SPEAKERS = ("A", "B", "N")
+
+
+@dataclass(frozen=True)
+class BundleEpisode:
+    id: str
+    title_en: str
+    title_es: str
+    # Each line is stored like a sentence (tokens, translations, audio); it has no slow version.
+    lines: list[BundleSentence]
+    speakers: list[str]
+
+
+def episode_files(episodes_dir: Path) -> list[Path]:
+    return sorted(episodes_dir.glob("*.yaml"))
+
+
+def load_episodes(paths: list[Path], words: list[BundleWord]) -> tuple[list[BundleEpisode], list[str], dict[str, str]]:
+    """Episodes ordered easiest first (by the path position where 95% of their words are taught), the
+    problems found, and line id -> text for the voice."""
+    index = {w.id: w.path_index for w in words}
+    episodes: list[tuple[int, BundleEpisode]] = []
+    problems: list[str] = []
+    speech: dict[str, str] = {}
+    for path in paths:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        eid = str(data.get("id") or path.stem)
+        title = data.get("title") or {}
+        lines, speakers, positions = [], [], []
+        for n, line in enumerate(data.get("lines") or [], start=1):
+            lid = f"{eid}-{n:02d}"
+            speaker = line.get("speaker")
+            if speaker not in SPEAKERS:
+                problems.append(f"{lid}: speaker must be one of {', '.join(SPEAKERS)}")
+            speech[lid] = line.get("tts", line["ja"])
+            tokens = []
+            for m in tokenize(line["ja"]):
+                word_id = None
+                if not is_unteachable(m):
+                    if m.lemma in index:
+                        word_id = m.lemma
+                        positions.append(index[m.lemma])
+                    else:
+                        problems.append(f"{lid}: {m.surface} ({m.lemma}, {m.pos}) is not a course word")
+                tokens.append(BundleToken(m.surface, m.reading, word_id))
+            lines.append(BundleSentence(
+                id=lid, slot=0, japanese=line["ja"], translation_en=str(line.get("en", "")),
+                translation_es=str(line.get("es", "")), tokens=tokens, audio=f"{lid}.opus", audio_slow="",
+            ))
+            speakers.append(speaker or "N")
+        positions.sort()
+        unlock = positions[max(0, int(len(positions) * 0.95) - 1)] if positions else 0
+        episodes.append((unlock, BundleEpisode(eid, str(title.get("en", "")), str(title.get("es", "")), lines, speakers)))
+    episodes.sort(key=lambda pair: pair[0])
+    return [e for _, e in episodes], problems, speech

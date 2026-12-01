@@ -21,6 +21,7 @@ import io.github.danielbolivar.learnjapanese.engine.WordLookup
 import io.github.danielbolivar.learnjapanese.engine.Word
 import io.github.danielbolivar.learnjapanese.engine.WordId
 import io.github.danielbolivar.learnjapanese.engine.Today
+import io.github.danielbolivar.learnjapanese.engine.EpisodeStatus
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -461,5 +462,19 @@ class LessonViewModel(
     fun goHome() {
         _lookup.value = null
         loadHome()
+    }
+
+    /** Podcast episodes with how much of each the learner can follow, easiest first. */
+    suspend fun episodes(): List<EpisodeStatus> = withContext(Dispatchers.IO) { engine.await().episodes() }
+
+    /** An episode played to the end counts as a finished lesson for the streak. */
+    fun finishEpisode() {
+        val at = now()
+        val zone = ZoneId.systemDefault()
+        val previous = saving
+        saving = viewModelScope.launch(Dispatchers.IO) {
+            previous?.join()
+            engine.await().finishEpisode(at, zone)
+        }
     }
 }

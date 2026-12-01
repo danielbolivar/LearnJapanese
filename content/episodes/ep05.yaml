@@ -1,0 +1,50 @@
+id: ep05
+title: {en: "A day at the sea", es: "Un día en el mar"}
+lines:
+  - {speaker: N, ja: 夏です。今日、美咲と翔太は、海に行きます。, en: "It's summer. Today Misaki and Shota are going to the sea.", es: "Es verano. Hoy Misaki y Shota van al mar."}
+  - {speaker: A, ja: 翔太、早く！車、もう来てるよ。, en: "Shota, hurry! The car's already here.", es: "¡Shota, apúrate! El carro ya llegó."}
+  - {speaker: B, ja: ちょっと待って。これ、重いんだ。, en: "Hang on. This is heavy.", es: "Espera. Esto pesa."}
+  - {speaker: A, ja: 何を持ってきたの？, en: "What did you bring?", es: "¿Qué trajiste?"}
+  - {speaker: B, ja: 御飯と、肉と、水。, en: "Rice, meat and water.", es: "Arroz, carne y agua."}
+  - {speaker: A, ja: えっ、料理を作ってくれたの？, en: "What, you cooked for us?", es: "¿Qué? ¿Cocinaste para nosotros?"}
+  - {speaker: B, ja: ううん、母が作ったんだ。, en: "No, my mom made it.", es: "No, lo hizo mi mamá."}
+  - {speaker: N, ja: 二人は、車に乗ります。でも、外は雨です。, en: "The two get in the car. But outside it's raining.", es: "Los dos suben al carro. Pero afuera está lloviendo."}
+  - {speaker: A, ja: 雨？嘘でしょう……。, en: "Rain? You've got to be kidding...", es: "¿Lluvia? No puede ser..."}
+  - {speaker: B, ja: 大丈夫。雨は、きっとすぐ終わるよ。, en: "It's fine. I'm sure the rain will stop soon.", es: "Tranquila. Seguro que la lluvia para pronto."}
+  - {speaker: A, ja: 本当？ちょっと心配。, en: "Really? I'm a little worried.", es: "¿En serio? Me preocupa un poco."}
+  - {speaker: B, ja: 心配しないで。ほら、音楽を聞こう。, en: "Don't worry. Come on, let's listen to some music.", es: "No te preocupes. Mira, pongamos música."}
+  - {speaker: N, ja: 車の中で、二人は音楽を聞きます。, en: "In the car, the two listen to music.", es: "En el carro, los dos escuchan música."}
+  - {speaker: A, ja: あっ、この曲、大好き！, en: "Oh, I love this song!", es: "¡Ah, me encanta esta canción!"}
+  - {speaker: B, ja: 僕も。昔から、ずっと聞いてる。, en: "Me too. I've been listening to it for ages.", es: "Yo también. La escucho desde hace mucho."}
+  - {speaker: N, ja: 少しして、雨が終わりました。, en: "A little later, the rain stopped.", es: "Un rato después, dejó de llover."}
+  - {speaker: A, ja: 見て、空！すごく奇麗！, en: "Look at the sky! It's so pretty!", es: "¡Mira el cielo! ¡Qué bonito!"}
+  - {speaker: B, ja: ほら、僕が言った通りでしょう？, en: "See? Just like I said, right?", es: "¿Ves? Como te dije, ¿no?"}
+  - {speaker: N, ja: 前に、海が見えてきました。, en: "Up ahead, the sea came into view.", es: "Adelante, apareció el mar."}
+  - {speaker: A, ja: うわ、海だ！広いね！, en: "Wow, the sea! It's so big!", es: "¡Guau, el mar! ¡Qué grande!"}
+  - {speaker: B, ja: 島が見える？有名な島なんだ。, en: "Can you see the island? It's a famous one.", es: "¿Ves la isla? Es una isla famosa."}
+  - {speaker: A, ja: 小さくて、可愛い島だね。, en: "It's a small, cute island.", es: "Es una isla pequeña y linda."}
+  - {speaker: B, ja: よし、早く入ろう！, en: "All right, let's go in, quick!", es: "¡Bueno, vamos a meternos, rápido!"}
+  - {speaker: N, ja: 二人は、海に入ります。, en: "The two go into the sea.", es: "Los dos se meten al mar."}
+  - {speaker: A, ja: 気持ちいい！最高！, en: "This feels great! The best!", es: "¡Qué rico! ¡Lo máximo!"}
+  - {speaker: B, ja: 美咲、あまり先まで行かないで。危ないよ。, en: "Misaki, don't go out too far. It's dangerous.", es: "Misaki, no te vayas muy lejos. Es peligroso."}
+  - {speaker: A, ja: 分かってる。翔太は、心配しすぎ。, en: "I know. Shota, you worry too much.", es: "Ya sé. Shota, te preocupas demasiado."}
+  - {speaker: B, ja: だって、海は怖いから。, en: "Well, the sea can be scary.", es: "Es que el mar da miedo."}
+  - {speaker: N, ja: 少しして、二人は御飯を食べます。, en: "After a while, the two have their meal.", es: "Después de un rato, los dos comen."}
+  - {speaker: A, ja: この肉、すごく美味しい！, en: "This meat is really delicious!", es: "¡Esta carne está riquísima!"}
+  - {speaker: B, ja: よかった。母に言っておくよ。, en: "Great. I'll tell my mom.", es: "Qué bueno. Se lo voy a decir a mi mamá."}
+  - {speaker: A, ja: 翔太の母は、本当に優しいね。, en: "Your mom is really kind, Shota.", es: "Tu mamá es muy amable, Shota."}
+  - {speaker: B, ja: うん。朝から、ずっと作ってたよ。, en: "Yeah. She was cooking since early morning.", es: "Sí. Estuvo cocinando desde temprano."}
+  - {speaker: A, ja: 翔太は、料理はできるの？, en: "Can you cook, Shota?", es: "¿Y tú sabes cocinar, Shota?"}
+  - {speaker: B, ja: 全然。困ってるんだ。, en: "Not at all. It's a problem.", es: "Para nada. Es un problema."}
+  - {speaker: A, ja: じゃあ、今度一緒に練習しよう。, en: "Then let's practice together next time.", es: "Entonces practiquemos juntos la próxima vez."}
+  - {speaker: B, ja: 本当？それは楽しみだな。, en: "Really? I'm looking forward to that.", es: "¿En serio? Qué ganas."}
+  - {speaker: N, ja: 夜になりました。空には、星が沢山あります。, en: "Night fell. The sky is full of stars.", es: "Llegó la noche. El cielo está lleno de estrellas."}
+  - {speaker: A, ja: 星、奇麗……。, en: "The stars are so pretty...", es: "Las estrellas, qué bonitas..."}
+  - {speaker: B, ja: 見て。空の真ん中に、大きな星がある。, en: "Look. There's a big star right in the middle of the sky.", es: "Mira. Hay una estrella grande justo en medio del cielo."}
+  - {speaker: B, ja: 東京では、こんなに見えないね。, en: "You can't see this many in Tokyo.", es: "En Tokio no se ven tantas."}
+  - {speaker: A, ja: 海の音も聞こえるね。, en: "And you can hear the sea, too.", es: "Y también se oye el mar."}
+  - {speaker: A, ja: 今日は、本当に幸せだった。, en: "Today I was really happy.", es: "Hoy fui muy feliz."}
+  - {speaker: B, ja: 朝は雨で、びっくりしたけどね。, en: "Even if the rain this morning gave us a scare.", es: "Aunque la lluvia de la mañana nos asustó."}
+  - {speaker: A, ja: 翔太、また夏に来ようね。, en: "Shota, let's come again next summer.", es: "Shota, volvamos el próximo verano."}
+  - {speaker: B, ja: うん。絶対に来よう。, en: "Yeah. We'll definitely come.", es: "Sí. Seguro que volvemos."}
+  - {speaker: N, ja: 二人は、海の音を聞きながら、星を見ていました。, en: "Listening to the sound of the sea, the two kept looking at the stars.", es: "Escuchando el sonido del mar, los dos siguieron mirando las estrellas."}
