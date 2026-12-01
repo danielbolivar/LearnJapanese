@@ -17,4 +17,35 @@
     <string name="lesson_done_title">Lesson complete</string>
     <string name="lesson_done_body">You heard %1$d new words.</string>
     <string name="action_back_home">Back to home</string>
+    <string name="action_start">Start</string>
+    <string name="action_colors">Colors</string>
+    <string name="action_back">Back</string>
+    <string name="home_more_words">and %1$d more</string>
+    <string name="colors_title">Colors</string>
+    <string name="colors_mode">LIGHT OR DARK</string>
+    <string name="colors_palette">COLOR</string>
+    <string name="mode_system">Automatic</string>
+    <string name="mode_light">Light</string>
+    <string name="mode_dark">Dark</string>
+    <string name="palette_indigo">Indigo</string>
+    <string name="palette_matcha">Matcha</string>
+    <string name="palette_sakura">Sakura</string>
+    <string name="palette_gold">Gold</string>
+    <string name="palette_violet">Violet</string>
+    <plurals name="home_words_heard">
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
+    </plurals>
+    <plurals name="home_words_heard_station">
+        <item quantity="one">%d word heard</item>
+        <item quantity="other">%d words heard</item>
+    </plurals>
+    <plurals name="home_new_words">
+        <item quantity="one">%d new word</item>
+        <item quantity="other">%d new words</item>
+    </plurals>
+    <plurals name="home_words_ahead">
+        <item quantity="one">%d more word to discover</item>
+        <item quantity="other">%d more words to discover</item>
+    </plurals>
 </resources>

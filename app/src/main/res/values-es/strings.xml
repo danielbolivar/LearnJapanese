@@ -17,4 +17,39 @@
     <string name="lesson_done_title">Lección terminada</string>
     <string name="lesson_done_body">Escuchaste %1$d palabras nuevas.</string>
     <string name="action_back_home">Volver al inicio</string>
+    <string name="action_start">Empezar</string>
+    <string name="action_colors">Colores</string>
+    <string name="action_back">Volver</string>
+    <string name="home_more_words">y %1$d más</string>
+    <string name="colors_title">Colores</string>
+    <string name="colors_mode">CLARO U OSCURO</string>
+    <string name="colors_palette">COLOR</string>
+    <string name="mode_system">Automático</string>
+    <string name="mode_light">Claro</string>
+    <string name="mode_dark">Oscuro</string>
+    <string name="palette_indigo">Índigo</string>
+    <string name="palette_matcha">Matcha</string>
+    <string name="palette_sakura">Sakura</string>
+    <string name="palette_gold">Dorado</string>
+    <string name="palette_violet">Violeta</string>
+    <plurals name="home_words_heard">
+        <item quantity="one">%d palabra</item>
+        <item quantity="many">%d palabras</item>
+        <item quantity="other">%d palabras</item>
+    </plurals>
+    <plurals name="home_words_heard_station">
+        <item quantity="one">%d palabra escuchada</item>
+        <item quantity="many">%d palabras escuchadas</item>
+        <item quantity="other">%d palabras escuchadas</item>
+    </plurals>
+    <plurals name="home_new_words">
+        <item quantity="one">%d palabra nueva</item>
+        <item quantity="many">%d palabras nuevas</item>
+        <item quantity="other">%d palabras nuevas</item>
+    </plurals>
+    <plurals name="home_words_ahead">
+        <item quantity="one">Falta %d palabra por descubrir</item>
+        <item quantity="many">Faltan %d palabras por descubrir</item>
+        <item quantity="other">Faltan %d palabras por descubrir</item>
+    </plurals>
 </resources>

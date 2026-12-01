@@ -103,7 +103,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #4 | Walking skeleton | M0 | Done |
 | #13 | Clear audio and Slow button (first part) | M1 | In progress |
 | #5 | Signed releases on every merge and automatic in-app updates | M1 | In progress (needs the owner's signing key in secrets) |
-| #3 | Home and Lesson design pass | M1 | Next |
+| #3 | Home and Lesson design pass | M1 | In review: Línea Clásica layout, 5 palettes with light and dark |
 | #6 | Content pipeline and verifier (100 words) | M2 | |
 | #13 | Voices (rest) | M2 | |
 | #7 | Spaced repetition and known words | M3 | |

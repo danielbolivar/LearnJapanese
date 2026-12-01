@@ -1,39 +1,44 @@
 package io.github.danielbolivar.learnjapanese.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
 import io.github.danielbolivar.learnjapanese.engine.Answer
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
@@ -54,61 +59,89 @@ fun LessonScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 16.dp)) {
+    val colors = MaterialTheme.colorScheme
+    Column(modifier = modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) {
                 Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_close_lesson))
             }
-            val label = stringResource(R.string.lesson_progress, state.index + 1, state.items.size)
-            LinearProgressIndicator(
-                progress = { state.index.toFloat() / state.items.size },
+            Stations(
+                count = state.items.size,
+                current = state.index,
+                description = stringResource(R.string.lesson_progress, state.index + 1, state.items.size),
                 modifier = Modifier.weight(1f).padding(start = 8.dp),
             )
-            Text(label, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(start = 12.dp))
         }
 
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
         ) {
             if (state.revealed) {
                 Revealed(state.item)
             } else {
                 Text(
                     stringResource(R.string.lesson_listen_prompt),
-                    style = MaterialTheme.typography.titleLarge,
-                    textAlign = TextAlign.Center,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
                 )
             }
-            Spacer(Modifier.height(32.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                FilledTonalIconButton(onClick = onReplay, modifier = Modifier.size(88.dp)) {
-                    Icon(
-                        Icons.Filled.PlayArrow,
-                        contentDescription = stringResource(R.string.action_replay),
-                        modifier = Modifier.size(48.dp),
-                    )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                FilledIconButton(
+                    onClick = onReplay,
+                    colors = IconButtonDefaults.filledIconButtonColors(containerColor = colors.onBackground, contentColor = colors.background),
+                    modifier = Modifier.size(width = 64.dp, height = 56.dp),
+                ) {
+                    Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.action_replay), modifier = Modifier.size(28.dp))
                 }
                 // Word group by word group, with pauses: helps hear where each word ends.
                 OutlinedButton(onClick = onSlow, modifier = Modifier.height(56.dp)) {
-                    Text(stringResource(R.string.action_slow), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.action_slow), fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
 
         if (state.revealed) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = { onAnswer(Answer.NotUnderstood) }, modifier = Modifier.weight(1f).height(64.dp)) {
-                    Text(stringResource(R.string.action_not_understood), textAlign = TextAlign.Center)
+                    Text(stringResource(R.string.action_not_understood), fontSize = 17.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 }
                 Button(onClick = { onAnswer(Answer.Understood) }, modifier = Modifier.weight(1f).height(64.dp)) {
-                    Text(stringResource(R.string.action_understood), textAlign = TextAlign.Center)
+                    Text(stringResource(R.string.action_understood), fontSize = 17.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 }
             }
         } else {
-            FilledTonalButton(onClick = onReveal, modifier = Modifier.fillMaxWidth().height(64.dp)) {
-                Text(stringResource(R.string.action_reveal), style = MaterialTheme.typography.titleMedium)
+            Button(
+                onClick = onReveal,
+                colors = ButtonDefaults.buttonColors(containerColor = colors.onBackground, contentColor = colors.background),
+                modifier = Modifier.fillMaxWidth().height(64.dp),
+            ) {
+                Text(stringResource(R.string.action_reveal), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+/** Lesson progress as stations on a line: done, here, still ahead. */
+@Composable
+private fun Stations(count: Int, current: Int, description: String, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Canvas(modifier.height(24.dp).semantics { contentDescription = description }) {
+        if (count == 0) return@Canvas
+        val y = size.height / 2
+        val edge = 9.dp.toPx()
+        val step = if (count > 1) (size.width - 2 * edge) / (count - 1) else 0f
+        fun x(i: Int) = edge + i * step
+        drawLine(colors.outlineVariant, Offset(x(0), y), Offset(x(count - 1), y), 4.dp.toPx())
+        drawLine(colors.onBackground, Offset(x(0), y), Offset(x(current), y), 4.dp.toPx())
+        for (i in 0 until count) {
+            when {
+                i < current -> drawCircle(colors.onBackground, 5.dp.toPx(), Offset(x(i), y))
+                i == current -> {
+                    drawCircle(colors.primaryContainer, 13.dp.toPx(), Offset(x(i), y))
+                    drawCircle(colors.primary, 9.dp.toPx(), Offset(x(i), y))
+                }
+                else -> drawCircle(colors.outlineVariant, 5.dp.toPx(), Offset(x(i), y))
             }
         }
     }
@@ -117,56 +150,65 @@ fun LessonScreen(
 @Composable
 private fun Revealed(item: LessonItem) {
     val language = appLanguage()
+    val colors = MaterialTheme.colorScheme
     Furigana(item.sentence.tokens, highlight = { it.wordId == item.newWord.id })
-    Spacer(Modifier.height(12.dp))
     Text(
         item.sentence.translations[language].orEmpty(),
-        style = MaterialTheme.typography.titleMedium,
-        textAlign = TextAlign.Center,
+        fontSize = 19.sp,
+        fontWeight = FontWeight.Medium,
+        color = colors.onSurfaceVariant,
     )
-    Spacer(Modifier.height(24.dp))
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-        modifier = Modifier.fillMaxWidth(),
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().background(colors.surfaceContainer, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
-        Column(Modifier.padding(16.dp)) {
-            Text(stringResource(R.string.lesson_new_word), style = MaterialTheme.typography.labelLarge)
+        Text(item.newWord.lemma, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
+        Column(Modifier.padding(start = 14.dp)) {
             Text(
-                "${item.newWord.lemma}  ·  ${item.newWord.reading}",
-                style = MaterialTheme.typography.headlineSmall,
+                stringResource(R.string.lesson_new_word).uppercase(),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.2.sp,
+                color = colors.onSurfaceVariant,
             )
-            Text(item.newWord.meanings[language].orEmpty(), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                "${item.newWord.reading} · ${item.newWord.meanings[language].orEmpty()}",
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+            )
         }
     }
 }
 
 private fun Char.isKanji() = this in '一'..'鿿' || this in '㐀'..'䶿' || this == '々'
 
-/** Japanese text with the reading above every token that contains kanji. */
+/** Japanese text with the reading above every token that contains kanji; the new word is marked. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Furigana(tokens: List<Token>, highlight: (Token) -> Boolean) {
-    FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.Bottom) {
+    val colors = MaterialTheme.colorScheme
+    FlowRow(verticalArrangement = Arrangement.Bottom) {
         tokens.forEach { token ->
             val highlighted = highlight(token)
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = if (highlighted) {
-                    Modifier
-                        .background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(8.dp))
-                        .padding(horizontal = 4.dp)
+                    Modifier.background(colors.primaryContainer, RoundedCornerShape(10.dp)).padding(horizontal = 5.dp)
                 } else {
                     Modifier.padding(horizontal = 1.dp)
                 },
             ) {
                 Text(
                     if (token.surface.any { it.isKanji() }) token.reading else " ",
-                    style = MaterialTheme.typography.labelMedium,
+                    fontSize = 12.sp,
+                    fontWeight = if (highlighted) FontWeight.Bold else FontWeight.Normal,
+                    color = if (highlighted) colors.onPrimaryContainer else colors.onSurfaceVariant,
                 )
                 Text(
                     token.surface,
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = if (highlighted) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                    fontSize = 34.sp,
+                    fontWeight = if (highlighted) FontWeight.Bold else FontWeight.Medium,
+                    color = if (highlighted) colors.onPrimaryContainer else colors.onBackground,
                 )
             }
         }

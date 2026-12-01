@@ -63,4 +63,14 @@ class LearningEngineTest {
 
         assertEquals(listOf("はい", "これ"), newWords(engine.nextLesson(day1)))
     }
+
+    @Test
+    fun `progress counts the words heard in answered sentences out of all course words`() {
+        val engine = LearningEngine(content, InMemoryLearnerStore())
+        assertEquals(Progress(wordsHeard = 0, courseWords = 4), engine.progress())
+
+        engine.recordAnswer(SentenceId("s-kore-wa"), Answer.NotUnderstood, day1)
+
+        assertEquals(Progress(wordsHeard = 2, courseWords = 4), engine.progress())
+    }
 }
