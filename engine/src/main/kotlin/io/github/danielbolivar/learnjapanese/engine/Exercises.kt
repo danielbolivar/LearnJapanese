@@ -66,9 +66,8 @@ const val EXERCISE_OPTIONS = 4
 const val BUILD_IT_DISTRACTORS = 2
 
 /**
- * Makes exercises over the content. Wrong options are words the learner has heard, closest in frequency rank to
- * the target, never with its meaning or reading; when too few words are heard, the rest come from the course.
- * Option and tile order is shuffled with [random].
+ * Makes exercises over the content, with plausible wrong options (see [distractors]). Option and tile order is
+ * shuffled with [random].
  */
 internal class ExerciseMaker(private val content: ContentSource) {
     private val words by lazy { content.words().sortedBy { it.rank } }
@@ -94,14 +93,23 @@ internal class ExerciseMaker(private val content: ContentSource) {
     private fun options(target: Word, heard: Set<WordId>, random: Random): List<Word> =
         (distractors(target, heard, EXERCISE_OPTIONS - 1, exclude = emptySet()) + target).shuffled(random)
 
+    /**
+     * Plausible wrong answers, so an exercise is never solved by elimination: the same word class as [target]
+     * first (a verb among verbs), then words the learner has heard, then a similar length when said, then the
+     * closest in frequency rank. Never one with the target's meaning or reading.
+     */
     private fun distractors(target: Word, heard: Set<WordId>, count: Int, exclude: Set<String>): List<Word> {
-        val candidates = words.filter {
-            it.id != target.id && it.reading != target.reading && it.lemma !in exclude && !sameMeaning(it, target)
-        }
-        val byCloseness = compareBy<Word> { kotlin.math.abs(it.rank - target.rank) }.thenBy { it.rank }
-        val fromHeard = candidates.filter { it.id in heard }.sortedWith(byCloseness).take(count)
-        val rest = candidates.filter { it !in fromHeard }.sortedWith(byCloseness).take(count - fromHeard.size)
-        return fromHeard + rest
+        val targetLength = target.reading.length
+        return words
+            .filter { it.id != target.id && it.reading != target.reading && it.lemma !in exclude && !sameMeaning(it, target) }
+            .sortedWith(
+                compareBy<Word> { if (it.wordClass == target.wordClass) 0 else 1 }
+                    .thenBy { if (it.id in heard) 0 else 1 }
+                    .thenBy { if (kotlin.math.abs(it.reading.length - targetLength) <= 1) 0 else 1 }
+                    .thenBy { kotlin.math.abs(it.rank - target.rank) }
+                    .thenBy { it.rank },
+            )
+            .take(count)
     }
 
     private fun sameMeaning(a: Word, b: Word): Boolean =
@@ -124,13 +132,20 @@ data class MeaningCheck(val sentence: Sentence, val options: List<Sentence>) {
 const val MEANING_CHECK_OPTIONS = 3
 
 /**
- * Wrong translations for a meaning check: other sentences closest in length, never with the same translation,
- * shuffled among the nearest few so the check never repeats itself exactly.
+ * Wrong translations for a meaning check that are easy to confuse with the right one: sentences sharing the most
+ * words with it (so they sound alike and mean something close), then the closest in length; never with the same
+ * translation. Shuffled among the nearest few so the check never repeats itself exactly.
  */
 internal fun meaningCheckFor(sentence: Sentence, all: List<Sentence>, random: Random): MeaningCheck {
     val length = sentence.tokens.size
+    val words = sentence.wordIds
     val others = all.filter { it.id != sentence.id && it.translations.none { (lang, t) -> sentence.translations[lang] == t } }
-        .sortedWith(compareBy<Sentence> { kotlin.math.abs(it.tokens.size - length) }.thenBy { it.id.value })
-    val pool = others.take(MEANING_CHECK_OPTIONS * 4).shuffled(random)
+        .sortedWith(
+            compareByDescending<Sentence> { (it.wordIds intersect words).size }
+                .thenBy { kotlin.math.abs(it.tokens.size - length) }
+                .thenBy { it.id.value },
+        )
+    val related = others.filter { (it.wordIds intersect words).isNotEmpty() }.take(MEANING_CHECK_OPTIONS + 2)
+    val pool = (if (related.size >= MEANING_CHECK_OPTIONS - 1) related else others.take(MEANING_CHECK_OPTIONS + 1)).shuffled(random)
     return MeaningCheck(sentence, (pool.take(MEANING_CHECK_OPTIONS - 1) + sentence).shuffled(random))
 }

@@ -47,7 +47,7 @@ class ExerciseTest {
     }
 
     @Test
-    fun `wrong options never share the target's meaning and prefer heard words close in rank`() {
+    fun `wrong options never share the target's meaning and are heard words of the same class`() {
         val store = InMemoryLearnerStore()
         val engine = engine(store)
         engine.recordAnswer(SentenceId("s4"), Answer.Understood, day(1)) // 猫, です
@@ -56,7 +56,36 @@ class ExerciseTest {
         val options = engine.exercise(ExerciseKind.MeaningPick, SentenceId("s6"), WordId("水"), Random(1)).options
 
         assertFalse(options.any { it.lemma == "ウォーター" })
-        assertTrue(options.map { it.lemma }.containsAll(listOf("猫", "犬", "です")))
+        // です is heard and close in rank, but it isn't a noun: picking it would be a giveaway.
+        assertFalse(options.any { it.lemma == "です" })
+        assertTrue(options.map { it.lemma }.containsAll(listOf("猫", "犬")))
+    }
+
+    @Test
+    fun `options follow the bundle's parts of speech, a verb among verbs`() {
+        fun w(rank: Int, lemma: String, pos: String) =
+            Word(WordId(lemma), rank, lemma, lemma, mapOf("en" to lemma), partOfSpeech = pos)
+        val verbs = FixtureContent(
+            words = listOf(
+                w(1, "が", "助詞-格助詞"), w(2, "行く", "動詞-非自立可能"), w(3, "人", "名詞-普通名詞-一般"),
+                w(4, "見る", "動詞-非自立可能"), w(5, "とても", "副詞"), w(6, "食べる", "動詞-一般"),
+                w(7, "大きい", "形容詞-一般"), w(8, "飲む", "動詞-一般"), w(9, "猫", "名詞-普通名詞-一般"),
+            ),
+            sentences = listOf(sentence("v", "人", "が", "行く")),
+        )
+        val options = LearningEngine(verbs, InMemoryLearnerStore())
+            .exercise(ExerciseKind.FillGap, SentenceId("v"), WordId("行く"), Random(3)).options
+
+        assertEquals(setOf("行く", "見る", "食べる", "飲む"), options.map { it.lemma }.toSet())
+    }
+
+    @Test
+    fun `a meaning check offers translations of sentences that sound alike`() {
+        val check = engine().meaningCheck(SentenceId("s7"), Random(2)) // これは水
+        val wrong = check.options.filter { it.id != SentenceId("s7") }
+
+        // Both wrong options share words with これは水 (s1 これは水です…, s2 これはお茶です, s6 水です).
+        assertTrue(wrong.all { (it.wordIds intersect setOf(WordId("これ"), WordId("は"), WordId("水"))).isNotEmpty() })
     }
 
     @Test
