@@ -7,6 +7,8 @@ import io.github.danielbolivar.learnjapanese.engine.LearningEngine
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.Progress
+import io.github.danielbolivar.learnjapanese.engine.Token
+import io.github.danielbolivar.learnjapanese.engine.WordLookup
 import io.github.danielbolivar.learnjapanese.engine.Word
 import io.github.danielbolivar.learnjapanese.engine.WordId
 import io.github.danielbolivar.learnjapanese.engine.Today
@@ -52,6 +54,11 @@ class LessonViewModel(
 ) : ViewModel() {
     private val _screen = MutableStateFlow<Screen>(Screen.Home())
     val screen: StateFlow<Screen> = _screen.asStateFlow()
+
+    private val _lookup = MutableStateFlow<WordLookup?>(null)
+
+    /** The word open in the dictionary sheet, if any. */
+    val lookup: StateFlow<WordLookup?> = _lookup.asStateFlow()
 
     /** The last answer still being saved; Home waits for it so its preview is up to date. */
     private var saving: Job? = null
@@ -128,6 +135,7 @@ class LessonViewModel(
             previous?.join()
             engine.await().recordAnswer(sentenceId, answer, at)
         }
+        _lookup.value = null
         val next = lesson.index + 1
         if (next < lesson.items.size) {
             _screen.value = lesson.copy(index = next, revealed = false)
@@ -163,7 +171,21 @@ class LessonViewModel(
         }
     }
 
+    /** Opens the dictionary sheet for a tapped word of the revealed sentence. */
+    fun lookUp(token: Token) {
+        viewModelScope.launch {
+            saving?.join()
+            val found = withContext(Dispatchers.IO) { engine.await().lookUp(token) }
+            if (_screen.value is Screen.Lesson) _lookup.value = found
+        }
+    }
+
+    fun closeLookup() {
+        _lookup.value = null
+    }
+
     fun goHome() {
+        _lookup.value = null
         loadHome()
     }
 }

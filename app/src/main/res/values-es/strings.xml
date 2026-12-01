@@ -30,6 +30,11 @@
     <string name="palette_sakura">Sakura</string>
     <string name="palette_gold">Dorado</string>
     <string name="palette_violet">Violeta</string>
+    <string name="dictionary_hint">Toca una palabra para ver qué significa</string>
+    <string name="dictionary_play_word">Escuchar la palabra</string>
+    <string name="dictionary_status_new">Nueva para ti</string>
+    <string name="dictionary_status_heard">Ya la has oído</string>
+    <string name="dictionary_status_known">Ya la sabes</string>
     <string name="lesson_heard_before">Ya la escuchaste</string>
     <string name="action_keep_going">Seguir</string>
     <string name="settings_title">Ajustes</string>

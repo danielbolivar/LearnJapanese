@@ -47,6 +47,7 @@ class LearningEngine(
 ) {
     private val sentencesById by lazy { content.sentences().associateBy { it.id } }
     private val wordsById by lazy { content.words().associateBy { it.id } }
+    private val dictionary = Dictionary(content)
 
     fun nextLesson(at: Instant): Lesson {
         val memory = replay()
@@ -90,6 +91,18 @@ class LearningEngine(
      * until it qualifies again.
      */
     fun knownWords(): Set<WordId> = replay().filterValues { it.known }.keys
+
+    /** The dictionary entry of a tapped token and where the learner stands with it; null for punctuation. */
+    fun lookUp(token: Token): WordLookup? {
+        val entry = dictionary.entryFor(token) ?: return null
+        return WordLookup(entry, token.wordId, token.wordId?.let(::wordStatus))
+    }
+
+    /** Known by the known-word rule ([knownWords]), heard in an answered sentence, or new. */
+    fun wordStatus(id: WordId): WordStatus {
+        val memory = replay()[id] ?: return WordStatus.New
+        return if (memory.known) WordStatus.Known else WordStatus.Heard
+    }
 
     fun progress(): Progress = Progress(wordsHeard = replay().size, courseWords = content.words().size)
 

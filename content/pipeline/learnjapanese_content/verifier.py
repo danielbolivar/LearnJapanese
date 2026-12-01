@@ -2,10 +2,18 @@
 
 from __future__ import annotations
 
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from .bundle import read_bundle
+from .bundle import Bundle, read_bundle
+
+GLOSS_ES_SOURCES = {"jmdict", "ai"}
+
+
+def is_punctuation(surface: str) -> bool:
+    """True when `surface` is only punctuation, symbols or whitespace (。、？！「」…), so it needs no entry."""
+    return all(unicodedata.category(c)[0] in "PSZ" for c in surface)
 
 
 def verify(bundle_dir: Path, min_sentences_per_word: int = 3) -> list[str]:
@@ -14,15 +22,32 @@ def verify(bundle_dir: Path, min_sentences_per_word: int = 3) -> list[str]:
     Checks: each sentence teaches exactly one word new at its slot (i+1), every token's word is a
     course word, Spanish and English translations exist, both audio files exist, and every word
     is heard in at least `min_sentences_per_word` sentences.
+
+    Dictionary checks: every token that is not punctuation points to an existing entry; every
+    entry has English and Spanish glosses and a known Spanish source ('jmdict' or 'ai'); every
+    entry used by a token has its audio file; and JMdict entries (numeric ids) require the
+    JMdict credit under CC BY-SA 4.0.
     """
     bundle = read_bundle(bundle_dir)
     path_index = {w.id: w.path_index for w in bundle.words}
+    entries = {e.id: e for e in bundle.entries}
     problems: list[str] = []
     heard_in: Counter[str] = Counter()
+    used_entries: set[str] = set()
 
     for s in bundle.sentences:
         stray = [t.word_id for t in s.tokens if t.word_id is not None and t.word_id not in path_index]
         problems += [f"{s.id}: token {w} is not a course word" for w in stray]
+
+        for t in s.tokens:
+            if is_punctuation(t.surface):
+                continue
+            if t.entry_id is None:
+                problems.append(f"{s.id}: token {t.surface} has no dictionary entry")
+            elif t.entry_id not in entries:
+                problems.append(f"{s.id}: token {t.surface} points to missing entry {t.entry_id}")
+            else:
+                used_entries.add(t.entry_id)
 
         word_ids = list(dict.fromkeys(t.word_id for t in s.tokens if t.word_id in path_index))
         heard_in.update(word_ids)
@@ -44,4 +69,24 @@ def verify(bundle_dir: Path, min_sentences_per_word: int = 3) -> list[str]:
     for w in bundle.words:
         if heard_in[w.id] < min_sentences_per_word:
             problems.append(f"word {w.id}: in {heard_in[w.id]} sentences, needs at least {min_sentences_per_word}")
+
+    for e in bundle.entries:
+        if not e.gloss_en.strip():
+            problems.append(f"entry {e.id}: missing English gloss")
+        if not e.gloss_es.strip():
+            problems.append(f"entry {e.id}: missing Spanish gloss")
+        if e.gloss_es_source not in GLOSS_ES_SOURCES:
+            problems.append(f"entry {e.id}: unknown Spanish gloss source {e.gloss_es_source!r}")
+        if e.id in used_entries:
+            if not e.audio:
+                problems.append(f"entry {e.id}: missing audio")
+            elif not (bundle_dir / "audio" / e.audio).is_file():
+                problems.append(f"entry {e.id}: missing audio {e.audio}")
+
+    if any(e.id.isdigit() for e in bundle.entries) and not _has_jmdict_credit(bundle):
+        problems.append("credits: JMdict entries need a JMdict credit under CC BY-SA 4.0")
     return problems
+
+
+def _has_jmdict_credit(bundle: Bundle) -> bool:
+    return any("JMdict" in c.subject and c.license == "CC BY-SA 4.0" for c in bundle.credits)

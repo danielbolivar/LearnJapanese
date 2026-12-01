@@ -3,6 +3,8 @@ package io.github.danielbolivar.learnjapanese.data
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import io.github.danielbolivar.learnjapanese.engine.ContentSource
+import io.github.danielbolivar.learnjapanese.engine.DictionaryEntry
+import io.github.danielbolivar.learnjapanese.engine.EntryId
 import io.github.danielbolivar.learnjapanese.engine.Sentence
 import io.github.danielbolivar.learnjapanese.engine.SentenceId
 import io.github.danielbolivar.learnjapanese.engine.Token
@@ -17,9 +19,11 @@ import java.io.File
 class ContentBundle private constructor(
     private val words: List<Word>,
     private val sentences: List<Sentence>,
+    private val entries: List<DictionaryEntry>,
 ) : ContentSource {
     override fun words(): List<Word> = words
     override fun sentences(): List<Sentence> = sentences
+    override fun entries(): List<DictionaryEntry> = entries
 
     companion object {
         private const val ASSET = "content/content.db"
@@ -29,7 +33,8 @@ class ContentBundle private constructor(
         fun load(context: Context): ContentBundle {
             val file = copyFromAssets(context)
             SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
-                return ContentBundle(readWords(db), readSentences(db))
+                val hasDictionary = db.hasTable("entry")
+                return ContentBundle(readWords(db), readSentences(db, hasDictionary), if (hasDictionary) readEntries(db) else emptyList())
             }
         }
 
@@ -62,9 +67,31 @@ class ContentBundle private constructor(
                 }
             }
 
-        private fun readSentences(db: SQLiteDatabase): List<Sentence> {
+        private fun SQLiteDatabase.hasTable(name: String): Boolean =
+            rawQuery("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", arrayOf(name)).use { it.moveToFirst() }
+
+        /** Dictionary entries (bundles from #10 on). Older bundles have none; course words then fall back to the word list. */
+        private fun readEntries(db: SQLiteDatabase): List<DictionaryEntry> =
+            db.rawQuery("SELECT id, headword, reading, gloss_en, gloss_es, audio FROM entry", null).use { c ->
+                buildList {
+                    while (c.moveToNext()) {
+                        add(
+                            DictionaryEntry(
+                                id = EntryId(c.getString(0)),
+                                headword = c.getString(1),
+                                reading = c.getString(2),
+                                glosses = mapOf("en" to c.getString(3), "es" to c.getString(4)),
+                                audio = if (c.isNull(5)) null else c.getString(5),
+                            ),
+                        )
+                    }
+                }
+            }
+
+        private fun readSentences(db: SQLiteDatabase, hasDictionary: Boolean): List<Sentence> {
+            val entryColumn = if (hasDictionary) "entry_id" else "NULL"
             val tokens = db.rawQuery(
-                "SELECT sentence_id, surface, reading, word_id FROM token ORDER BY sentence_id, position",
+                "SELECT sentence_id, surface, reading, word_id, $entryColumn FROM token ORDER BY sentence_id, position",
                 null,
             ).use { c ->
                 val bySentence = mutableMapOf<String, MutableList<Token>>()
@@ -73,6 +100,7 @@ class ContentBundle private constructor(
                         surface = c.getString(1),
                         reading = c.getString(2),
                         wordId = if (c.isNull(3)) null else WordId(c.getString(3)),
+                        entryId = if (c.isNull(4)) null else EntryId(c.getString(4)),
                     )
                 }
                 bySentence
