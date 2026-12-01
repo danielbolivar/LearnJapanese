@@ -42,7 +42,7 @@ import androidx.core.content.ContextCompat
 import io.github.danielbolivar.learnjapanese.speech.SpeechProbe
 
 /**
- * Hidden developer screen (long-press the Colors title): checks whether this phone can recognize
+ * Hidden developer screen (long-press the Settings title): checks whether this phone can recognize
  * Japanese on the device. Not translated on purpose; it's a tool for the owner, not for learners.
  */
 @Composable

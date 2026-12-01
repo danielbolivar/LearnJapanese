@@ -18,7 +18,6 @@
     <string name="lesson_done_body">You heard %1$d new words.</string>
     <string name="action_back_home">Back to home</string>
     <string name="action_start">Start</string>
-    <string name="action_colors">Colors</string>
     <string name="action_back">Back</string>
     <string name="home_more_words">and %1$d more</string>
     <string name="colors_title">Colors</string>
@@ -32,6 +31,10 @@
     <string name="palette_sakura">Sakura</string>
     <string name="palette_gold">Gold</string>
     <string name="palette_violet">Violet</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">APPEARANCE</string>
+    <string name="settings_language">LANGUAGE</string>
+    <string name="language_system">Automatic</string>
     <plurals name="home_words_heard">
         <item quantity="one">%d word</item>
         <item quantity="other">%d words</item>

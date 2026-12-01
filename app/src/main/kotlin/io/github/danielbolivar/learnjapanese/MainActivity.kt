@@ -25,6 +25,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.danielbolivar.learnjapanese.audio.SentencePlayer
+import io.github.danielbolivar.learnjapanese.ui.AppLanguage
 import io.github.danielbolivar.learnjapanese.ui.ColorsScreen
 import io.github.danielbolivar.learnjapanese.ui.HomeScreen
 import io.github.danielbolivar.learnjapanese.ui.ThemeChoice
@@ -34,6 +35,7 @@ import io.github.danielbolivar.learnjapanese.ui.LessonDoneScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
 import io.github.danielbolivar.learnjapanese.ui.Screen
+import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
 import io.github.danielbolivar.learnjapanese.ui.SpeechTestScreen
 import io.github.danielbolivar.learnjapanese.update.AppUpdater
 
@@ -83,26 +85,36 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     val player = remember { SentencePlayer(context) }
     DisposableEffect(player) { onDispose { player.release() } }
     val screen by model.screen.collectAsStateWithLifecycle()
-    var showColors by rememberSaveable { mutableStateOf(false) }
-    var showSpeechTest by rememberSaveable { mutableStateOf(false) }
+    // Settings pages sit on top of whatever the lesson flow shows; saved so a language change keeps them open.
+    var page by rememberSaveable { mutableStateOf(Page.None) }
 
     Scaffold { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
-        if (showSpeechTest) {
-            BackHandler { showSpeechTest = false }
-            SpeechTestScreen(onBack = { showSpeechTest = false }, modifier = modifier)
-            return@Scaffold
-        }
-        if (showColors) {
-            BackHandler { showColors = false }
-            ColorsScreen(
-                choice,
-                onChange = onThemeChange,
-                onBack = { showColors = false },
-                modifier = modifier,
-                onOpenSpeechTest = { showSpeechTest = true },
-            )
-            return@Scaffold
+        when (page) {
+            Page.SpeechTest -> {
+                BackHandler { page = Page.Settings }
+                SpeechTestScreen(onBack = { page = Page.Settings }, modifier = modifier)
+                return@Scaffold
+            }
+            Page.Colors -> {
+                BackHandler { page = Page.Settings }
+                ColorsScreen(choice, onChange = onThemeChange, onBack = { page = Page.Settings }, modifier = modifier)
+                return@Scaffold
+            }
+            Page.Settings -> {
+                BackHandler { page = Page.None }
+                var language by remember { mutableStateOf(AppLanguage.current(context)) }
+                SettingsScreen(
+                    language = language,
+                    onLanguageChange = { language = it; AppLanguage.set(context, it) },
+                    onOpenColors = { page = Page.Colors },
+                    onOpenSpeechTest = { page = Page.SpeechTest },
+                    onBack = { page = Page.None },
+                    modifier = modifier,
+                )
+                return@Scaffold
+            }
+            Page.None -> Unit
         }
         when (val s = screen) {
             is Screen.Home -> {
@@ -110,7 +122,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 HomeScreen(
                     s,
                     onContinue = model::startLesson,
-                    onOpenColors = { showColors = true },
+                    onOpenSettings = { page = Page.Settings },
                     updateReady = confirmation != null,
                     onUpdate = { confirmation?.let { context.startActivity(it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } },
                     modifier = modifier,
@@ -123,7 +135,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 LessonScreen(
                     state = s,
                     onReplay = { player.play(s.item.sentence.audio) },
-                    onSlow = { player.play(s.item.sentence.slowAudio) },
+                    onSlow = { player.play(s.item.sentence.slowAudio, slow = true) },
                     onReveal = model::reveal,
                     onAnswer = model::answer,
                     onClose = { player.stop(); model.goHome() },
@@ -134,3 +146,6 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
         }
     }
 }
+
+/** Settings pages, shown over Home. */
+private enum class Page { None, Settings, Colors, SpeechTest }
