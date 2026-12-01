@@ -14,6 +14,8 @@ data class Word(
     val reading: String,
     /** Meaning per app language code ("es", "en"). */
     val meanings: Map<String, String>,
+    /** Share of all spoken Japanese tokens that are this word (0 to 1); 0 when the bundle doesn't say. */
+    val frequencyShare: Double = 0.0,
 )
 
 /** One token of a sentence as it is shown on reveal. `wordId` is null for tokens outside the frequency list. */

@@ -25,8 +25,16 @@ data class Lesson(val items: List<LessonItem>) {
     val reviews: Int get() = items.count { it.kind == ItemKind.Review }
 }
 
-/** How far the learner has come: words already heard in an answered sentence, out of the whole course. */
-data class Progress(val wordsHeard: Int, val courseWords: Int)
+/**
+ * How far the learner has come: words already heard in an answered sentence and known words, out of the
+ * whole course, and [coverage]: the share (0 to 1) of everyday spoken Japanese the known words make up.
+ */
+data class Progress(
+    val wordsHeard: Int,
+    val courseWords: Int,
+    val knownWords: Int = 0,
+    val coverage: Double = 0.0,
+)
 
 /**
  * All learning logic, behind a small interface. Time is always passed in; the engine has no clock.
@@ -91,7 +99,62 @@ class LearningEngine(
      */
     fun knownWords(): Set<WordId> = replay().filterValues { it.known }.keys
 
-    fun progress(): Progress = Progress(wordsHeard = replay().size, courseWords = content.words().size)
+    fun progress(): Progress {
+        val memory = replay()
+        val known = memory.filterValues { it.known }.keys
+        return Progress(
+            wordsHeard = memory.size,
+            courseWords = content.words().size,
+            knownWords = known.size,
+            coverage = known.sumOf { shares[it] ?: 0.0 }.coerceAtMost(1.0),
+        )
+    }
+
+    /** The path through the frequency list, stop by stop, with where the learner is. */
+    fun path(): Path = PathLayout.build(content.words(), replay().keys, maxNewWordsPerLesson)
+
+    /**
+     * A lesson for any stop on the path, even one far ahead: each of its words in the sentence with the
+     * fewest words the learner hasn't heard. Words already heard come back as reviews.
+     */
+    fun lessonAt(stopIndex: Int, at: Instant): Lesson {
+        val memory = replay()
+        val stop = path().stops.getOrNull(stopIndex) ?: return Lesson(emptyList())
+        val heard = memory.keys.toMutableSet()
+        val used = mutableSetOf<SentenceId>()
+        val items = mutableListOf<LessonItem>()
+        for (word in stop.words) {
+            val sentence = content.sentences()
+                .filter { it.id !in used && word.id in it.wordIds }
+                .minWithOrNull(
+                    compareBy<Sentence> { (it.wordIds - heard - word.id).size }
+                        .thenBy { memory[word.id]?.timesHeard?.get(it.id) ?: 0 },
+                ) ?: continue
+            val kind = if (word.id in heard) ItemKind.Review else ItemKind.New
+            items += LessonItem(sentence, word, kind)
+            used += sentence.id
+            heard += word.id
+        }
+        return Lesson(items.sortedBy { if (it.kind == ItemKind.Review) 0 else 1 })
+    }
+
+    /**
+     * Each word's share of spoken Japanese. When the bundle has no shares (the hand-made fixture), they are
+     * estimated with Zipf's law over a spoken vocabulary of about 20,000 words.
+     */
+    private val shares: Map<WordId, Double> by lazy {
+        val words = content.words()
+        if (words.any { it.frequencyShare > 0 }) {
+            words.associate { it.id to it.frequencyShare }
+        } else {
+            val harmonic = (1..ZIPF_VOCABULARY).sumOf { 1.0 / it }
+            words.associate { it.id to 1.0 / (it.rank * harmonic) }
+        }
+    }
+
+    private companion object {
+        const val ZIPF_VOCABULARY = 20_000
+    }
 
     /** Records a finished lesson on the local date it is in [zone] at [at]; that date never moves afterwards. */
     fun finishLesson(at: Instant, zone: java.time.ZoneId) {
