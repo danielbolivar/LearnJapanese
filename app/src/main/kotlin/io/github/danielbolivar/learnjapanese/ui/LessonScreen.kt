@@ -47,10 +47,10 @@ import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.Token
 
-/** "es" when the app runs in Spanish, otherwise "en". */
+/** "en" when the app runs in English, otherwise "es" (Spanish is the default language). */
 @Composable
 fun appLanguage(): String =
-    if (LocalConfiguration.current.locales[0].language == "es") "es" else "en"
+    if (LocalConfiguration.current.locales[0].language == "en") "en" else "es"
 
 @Composable
 fun LessonScreen(

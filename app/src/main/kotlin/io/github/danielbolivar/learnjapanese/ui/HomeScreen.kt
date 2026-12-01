@@ -73,13 +73,15 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize().padding(horizontal = 22.dp)) {
+        // Streak and settings share a slim top bar; the coverage gets the full width below it.
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-            Coverage(state, onOpenProgress, Modifier.weight(1f))
             StreakChip(state.today)
+            Spacer(Modifier.weight(1f))
             IconButton(onClick = onOpenSettings) {
                 Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
             }
         }
+        Coverage(state, onOpenProgress, Modifier.fillMaxWidth().padding(top = 12.dp))
 
         val preview = state.preview
         Column(
@@ -120,12 +122,13 @@ private fun Coverage(state: Screen.Home, onOpenProgress: () -> Unit, modifier: M
     ) {
         Text(
             stringResource(R.string.home_coverage, percent),
-            fontSize = 17.sp,
+            fontSize = 30.sp,
+            lineHeight = 36.sp,
             fontWeight = FontWeight.Bold,
         )
         Text(
             stringResource(R.string.home_coverage_hint),
-            fontSize = 12.sp,
+            fontSize = 15.sp,
             color = colors.onSurfaceVariant,
         )
     }
