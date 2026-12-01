@@ -155,4 +155,10 @@
         <item quantity="one">%d frozen day kept your streak alive</item>
         <item quantity="other">%d frozen days kept your streak alive</item>
     </plurals>
+    <string name="welcome_title">Do you already know some Japanese?</string>
+    <string name="welcome_body">Take a 2-minute listening test: you hear short sentences and say whether you understood them. You start where you are. Or start from zero.</string>
+    <string name="welcome_take_test">Take the test</string>
+    <string name="welcome_from_zero">Start from zero</string>
+    <string name="placement_prompt">Did you understand it?</string>
+    <string name="placement_progress">Sentence %1$d</string>
 </resources>

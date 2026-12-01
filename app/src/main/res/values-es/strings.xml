@@ -167,4 +167,10 @@
         <item quantity="many">%d días congelados mantuvieron tu racha</item>
         <item quantity="other">%d días congelados mantuvieron tu racha</item>
     </plurals>
+    <string name="welcome_title">¿Ya sabes algo de japonés?</string>
+    <string name="welcome_body">Haz una prueba de 2 minutos: escuchas frases cortas y dices si las entendiste. Así empiezas donde vas. O empieza desde cero.</string>
+    <string name="welcome_take_test">Hacer la prueba</string>
+    <string name="welcome_from_zero">Empezar desde cero</string>
+    <string name="placement_prompt">¿La entendiste?</string>
+    <string name="placement_progress">Frase %1$d</string>
 </resources>
