@@ -109,7 +109,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #7 | Spaced repetition and known words | M3 | |
 | #8 | Streaks | M3 | |
 | #9 | Coverage, progress and path | M3 | |
-| #10 | Dictionary | M4 | |
+| #10 | Dictionary | M4 | In review: tap a revealed word for reading, meaning, known status and audio; JMdict entries in the bundle |
 | #12 | Placement test | M4 | |
 | #11 | Repeat out loud | M5 | |
 | #14 | Full content: 2,000 words | M6 | |
