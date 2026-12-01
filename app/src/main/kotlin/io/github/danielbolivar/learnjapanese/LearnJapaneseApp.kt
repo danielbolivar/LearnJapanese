@@ -4,6 +4,7 @@ import android.app.Application
 import io.github.danielbolivar.learnjapanese.data.ContentBundle
 import io.github.danielbolivar.learnjapanese.data.DeviceLearnerStore
 import io.github.danielbolivar.learnjapanese.engine.LearningEngine
+import io.github.danielbolivar.learnjapanese.ui.ThemeSettings
 import io.github.danielbolivar.learnjapanese.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -23,6 +24,9 @@ class LearnJapaneseApp : Application() {
     val updater: AppUpdater? by lazy {
         if (BuildConfig.DEBUG) null else AppUpdater(this, BuildConfig.VERSION_CODE)
     }
+
+    /** The learner's colors, read once at start so the first frame already uses them. */
+    val themeSettings: ThemeSettings by lazy { ThemeSettings(this) }
 
     override fun onCreate() {
         super.onCreate()

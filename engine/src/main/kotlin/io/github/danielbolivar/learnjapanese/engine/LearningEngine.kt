@@ -10,6 +10,9 @@ data class LessonItem(
 
 data class Lesson(val items: List<LessonItem>)
 
+/** How far the learner has come: words already heard in an answered sentence, out of the whole course. */
+data class Progress(val wordsHeard: Int, val courseWords: Int)
+
 /**
  * All learning logic, behind a small interface. Time is always passed in; the engine has no clock.
  */
@@ -36,6 +39,8 @@ class LearningEngine(
     fun recordAnswer(sentenceId: SentenceId, answer: Answer, at: Instant) {
         store.append(AnswerRecord(sentenceId, answer, at))
     }
+
+    fun progress(): Progress = Progress(wordsHeard = metWords().size, courseWords = content.words().size)
 
     /** Words the learner has already heard in an answered sentence. */
     private fun metWords(): Set<WordId> =
