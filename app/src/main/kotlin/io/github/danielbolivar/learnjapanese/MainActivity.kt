@@ -30,6 +30,7 @@ import io.github.danielbolivar.learnjapanese.reminder.DailyReminder
 import io.github.danielbolivar.learnjapanese.reminder.ReminderSettings
 import io.github.danielbolivar.learnjapanese.ui.AppLanguage
 import io.github.danielbolivar.learnjapanese.ui.ColorsScreen
+import io.github.danielbolivar.learnjapanese.ui.DictionarySheet
 import io.github.danielbolivar.learnjapanese.ui.HomeScreen
 import io.github.danielbolivar.learnjapanese.ui.ThemeChoice
 import io.github.danielbolivar.learnjapanese.ui.isDark
@@ -92,6 +93,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     val player = remember { SentencePlayer(context) }
     DisposableEffect(player) { onDispose { player.release() } }
     val screen by model.screen.collectAsStateWithLifecycle()
+    val lookup by model.lookup.collectAsStateWithLifecycle()
     // Settings pages sit on top of whatever the lesson flow shows; saved so a language change keeps them open.
     var page by rememberSaveable { mutableStateOf(Page.None) }
 
@@ -156,7 +158,11 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onAnswer = model::answer,
                     onClose = { player.stop(); model.goHome() },
                     modifier = modifier,
+                    onLookUp = model::lookUp,
                 )
+                lookup?.let { found ->
+                    DictionarySheet(found, onPlay = { player.play(it) }, onDismiss = model::closeLookup)
+                }
             }
             is Screen.Repeat -> {
                 val speech = remember { JapaneseSpeech(context) }

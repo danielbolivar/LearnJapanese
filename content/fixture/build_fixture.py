@@ -48,7 +48,17 @@ CREATE TABLE token (
     surface TEXT NOT NULL,
     reading TEXT NOT NULL,
     word_id TEXT REFERENCES word(id),
+    entry_id TEXT REFERENCES entry(id),
     PRIMARY KEY (sentence_id, position)
+);
+CREATE TABLE entry (
+    id TEXT PRIMARY KEY,
+    headword TEXT NOT NULL,
+    reading TEXT NOT NULL,
+    gloss_en TEXT NOT NULL,
+    gloss_es TEXT NOT NULL,
+    gloss_es_source TEXT NOT NULL,
+    audio TEXT
 );
 CREATE TABLE credit (subject TEXT NOT NULL, credit TEXT NOT NULL, license TEXT NOT NULL);
 """
@@ -123,18 +133,25 @@ def main() -> None:
 
     db = sqlite3.connect(db_path)
     db.executescript(SCHEMA)
-    db.execute("INSERT INTO bundle VALUES ('version', ?)", ("fixture-2",))
+    db.execute("INSERT INTO bundle VALUES ('version', ?)", ("fixture-3",))
     for w in data["words"]:
         db.execute("INSERT INTO word VALUES (?, ?, ?, ?, ?, ?)",
                    (w["id"], w["rank"], w["lemma"], w["reading"], w["en"], w["es"]))
+    # Dictionary: one hand-made entry per word, voiced on its own (the real pipeline uses JMdict).
+    for w in data["words"]:
+        entry_id, audio = f"fixture:{w['id']}", f"word-{w['rank']:02d}.opus"
+        db.execute("INSERT INTO entry VALUES (?, ?, ?, ?, ?, ?, ?)",
+                   (entry_id, w["lemma"], w["reading"], w["en"], w["es"], "hand", audio))
+        write_opus(*speak([w["reading"]], PACE, 0), OUT / "audio" / audio)
     for position, s in enumerate(data["sentences"]):
         japanese = "".join(t[0] for t in s["tokens"])
         audio, audio_slow = f"{s['id']}.opus", f"{s['id']}.slow.opus"
         db.execute("INSERT INTO sentence VALUES (?, ?, ?, ?, ?, ?, ?)",
                    (s["id"], position, japanese, s["en"], s["es"], audio, audio_slow))
         for i, (surface, reading, word_id) in enumerate(s["tokens"]):
-            db.execute("INSERT INTO token VALUES (?, ?, ?, ?, ?)",
-                       (s["id"], i, surface, reading, word_id))
+            entry_id = f"fixture:{word_id}" if word_id else None
+            db.execute("INSERT INTO token VALUES (?, ?, ?, ?, ?, ?)",
+                       (s["id"], i, surface, reading, word_id, entry_id))
         write_opus(*speak([japanese], PACE, 0), OUT / "audio" / audio)
         write_opus(*speak(word_groups(s["tokens"]), SLOW_PACE, GROUP_SILENCE_S), OUT / "audio" / audio_slow)
     for c in data["credits"]:
@@ -142,7 +159,7 @@ def main() -> None:
     db.commit()
     db.execute("VACUUM")
     db.close()
-    print(f"Wrote {db_path} and {2 * len(data['sentences'])} audio files")
+    print(f"Wrote {db_path} and {2 * len(data['sentences']) + len(data['words'])} audio files")
 
 
 if __name__ == "__main__":
