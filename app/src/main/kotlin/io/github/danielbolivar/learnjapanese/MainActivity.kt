@@ -61,9 +61,10 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         // Updates install when the learner leaves the app, never in the middle of a lesson.
+        // Only when Android installs without asking; otherwise Home offers the update and installs it on a tap.
         if (!isChangingConfigurations) {
             val updater = (application as LearnJapaneseApp).updater ?: return
-            Thread { updater.installIfReady() }.start()
+            Thread { if (updater.canUpdateSilently()) updater.installIfReady() }.start()
         }
     }
 
@@ -141,13 +142,31 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
         when (val s = screen) {
             is Screen.Home -> {
                 val confirmation by AppUpdater.confirmation.collectAsStateWithLifecycle()
+                val downloadedUpdate by AppUpdater.ready.collectAsStateWithLifecycle()
+                var updateAsked by remember { mutableStateOf(false) }
+                // After a tap, Android's confirmation opens as soon as the install session asks for it.
+                LaunchedEffect(confirmation, updateAsked) {
+                    val intent = confirmation
+                    if (updateAsked && intent != null) {
+                        updateAsked = false
+                        context.startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }
+                }
                 HomeScreen(
                     s,
                     onContinue = model::startLesson,
                     onOpenSettings = { page = Page.Settings },
                     onOpenProgress = model::openProgress,
-                    updateReady = confirmation != null,
-                    onUpdate = { confirmation?.let { context.startActivity(it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } },
+                    updateReady = confirmation != null || downloadedUpdate,
+                    onUpdate = {
+                        val intent = confirmation
+                        if (intent != null) {
+                            context.startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        } else {
+                            updateAsked = true
+                            (context.applicationContext as LearnJapaneseApp).updater?.let { updater -> Thread { updater.installIfReady() }.start() }
+                        }
+                    },
                     modifier = modifier,
                 )
             }

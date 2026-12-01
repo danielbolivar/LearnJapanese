@@ -94,7 +94,7 @@ fun HomeScreen(
         }
 
         if (updateReady) {
-            // Shown only when Android asks the learner to confirm an update.
+            // A newer version is downloaded and Android needs a tap to install it.
             OutlinedButton(onClick = onUpdate, modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp).height(56.dp)) {
                 Text(stringResource(R.string.action_update))
             }

@@ -21,8 +21,10 @@ import java.net.URL
  *
  * When the app starts or the learner comes back to it, it asks GitHub for the latest release and downloads
  * a newer package in the background.
- * The package is installed when the learner leaves the app, so an update never interrupts a lesson.
- * Android installs it silently when it can; otherwise it asks once, and Home shows an Update button.
+ * If Android lets this app update itself silently (it installed the running version, so it is the
+ * installer of record), the package installs when the learner leaves the app, never mid-lesson.
+ * Otherwise (the first version was installed by hand, or the phone, like Xiaomi's, wants a confirmation)
+ * Home shows an Update button and the install starts in the foreground, where Android can ask.
  * Nothing about the learner is sent: it is one anonymous request for public release information.
  */
 class AppUpdater(private val context: Context, private val currentVersionCode: Int) {
@@ -37,17 +39,28 @@ class AppUpdater(private val context: Context, private val currentVersionCode: I
                 val f = files.getJSONObject(i)
                 ReleaseAsset(f.getString("name"), f.getString("browser_download_url"))
             }
-            val update = newerApk(currentVersionCode, assets) ?: run { downloaded.delete(); return }
-            if (downloadedVersion() == update.versionCode) return
+            val update = newerApk(currentVersionCode, assets) ?: run { downloaded.delete(); _ready.value = false; return }
+            if (downloadedVersion() == update.versionCode) { _ready.value = true; return }
             downloaded.parentFile?.mkdirs()
             val tmp = File(downloaded.path + ".part")
             tmp.writeBytes(httpGet(update.url))
             tmp.renameTo(downloaded)
+            _ready.value = downloadedVersion()?.let { it > currentVersionCode } == true
             Log.i(TAG, "Downloaded update ${update.versionCode}")
         } catch (e: Exception) {
             // Offline or GitHub unreachable: try again next time. The app works the same without updates.
             Log.i(TAG, "Update check skipped: ${e.message}")
         }
+    }
+
+    /**
+     * True when Android will install an update without asking: this app installed the running version.
+     * Updates of a version installed by hand (from the browser or a file manager) always need a tap.
+     */
+    fun canUpdateSilently(): Boolean = try {
+        context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName == context.packageName
+    } catch (e: Exception) {
+        false
     }
 
     /** Installs a downloaded update if one is ready. The app process is replaced when it succeeds. */
@@ -77,6 +90,7 @@ class AppUpdater(private val context: Context, private val currentVersionCode: I
         } catch (e: Exception) {
             Log.w(TAG, "Update install failed", e)
             downloaded.delete()
+            _ready.value = false
         }
     }
 
@@ -103,6 +117,11 @@ class AppUpdater(private val context: Context, private val currentVersionCode: I
     companion object {
         private const val TAG = "AppUpdater"
         private const val LATEST_RELEASE = "https://api.github.com/repos/danielbolivar/LearnJapanese/releases/latest"
+
+        private val _ready = MutableStateFlow(false)
+
+        /** A newer version is downloaded and can be installed. */
+        val ready: StateFlow<Boolean> = _ready.asStateFlow()
 
         private val _confirmation = MutableStateFlow<Intent?>(null)
 
