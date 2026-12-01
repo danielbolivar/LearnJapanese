@@ -141,7 +141,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 LessonScreen(
                     state = s,
                     onReplay = { player.play(s.item.sentence.audio) },
-                    onSlow = { player.play(s.item.sentence.slowAudio) },
+                    onSlow = { player.play(s.item.sentence.slowAudio, slow = true) },
                     onReveal = model::reveal,
                     onAnswer = model::answer,
                     onClose = { player.stop(); model.goHome() },
