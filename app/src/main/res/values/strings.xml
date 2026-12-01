@@ -182,6 +182,13 @@
     <string name="exercise_gap_prompt">Rellena lo que falta</string>
     <string name="exercise_gap_blank">palabra que falta</string>
     <string name="exercise_wrong_title">Era:</string>
+    <string name="build_prompt">Dilo en japonés</string>
+    <string name="build_your_sentence">Tu frase</string>
+    <string name="action_check">Comprobar</string>
+    <string name="say_prompt">Dilo en voz alta</string>
+    <string name="say_hint">Recuérdala tú: no la vas a oír antes.</string>
+    <string name="say_tap_mic">Toca y dilo en japonés</string>
+    <string name="build_wrong_title">Se dice así:</string>
     <string name="settings_about">ACERCA DE</string>
     <string name="sources_title">Fuentes y licencias</string>
     <string name="sources_intro">LearnJapanese es software libre (licencia MIT). Estas son las fuentes del contenido y sus licencias.</string>

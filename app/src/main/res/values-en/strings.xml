@@ -170,6 +170,13 @@
     <string name="exercise_gap_prompt">Fill in what\'s missing</string>
     <string name="exercise_gap_blank">missing word</string>
     <string name="exercise_wrong_title">It was:</string>
+    <string name="build_prompt">Say it in Japanese</string>
+    <string name="build_your_sentence">Your sentence</string>
+    <string name="action_check">Check</string>
+    <string name="say_prompt">Say it out loud</string>
+    <string name="say_hint">From memory: you won\'t hear it first.</string>
+    <string name="say_tap_mic">Tap and say it in Japanese</string>
+    <string name="build_wrong_title">It goes like this:</string>
     <string name="settings_about">ABOUT</string>
     <string name="sources_title">Sources and licenses</string>
     <string name="sources_intro">LearnJapanese is free software (MIT license). These are the sources of its content and their licenses.</string>

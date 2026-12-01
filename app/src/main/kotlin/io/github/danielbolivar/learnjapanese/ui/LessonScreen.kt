@@ -54,6 +54,8 @@ import io.github.danielbolivar.learnjapanese.engine.Sentence
 import io.github.danielbolivar.learnjapanese.engine.Exercise
 import io.github.danielbolivar.learnjapanese.engine.ExerciseKind
 import io.github.danielbolivar.learnjapanese.engine.Word
+import io.github.danielbolivar.learnjapanese.speech.JapaneseSpeech
+import io.github.danielbolivar.learnjapanese.speech.SpeechAvailability
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.Token
@@ -71,6 +73,11 @@ fun LessonScreen(
     onPick: (Sentence?) -> Unit,
     onNext: () -> Unit,
     onPickWord: (Word?) -> Unit,
+    onBuild: (List<String>) -> Unit,
+    onSaid: (List<String>) -> Unit,
+    onCantSpeak: () -> Unit,
+    speech: JapaneseSpeech,
+    speechAvailability: SpeechAvailability?,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     onLookUp: (Token) -> Unit = {},
@@ -95,7 +102,15 @@ fun LessonScreen(
             verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
         ) {
             if (state.item.exercise != null) {
-                state.exercise?.let { ExerciseBody(it, state.revealed, state.pickedWord, onReplay, onSlow, onPickWord, onLookUp) }
+                state.exercise?.let { exercise ->
+                    when {
+                        state.revealed && exercise.kind.productive ->
+                            ProducedBody(exercise, state.right, state.heard, onReplay, onSlow, onLookUp)
+                        exercise.kind == ExerciseKind.BuildIt -> BuildItBody(exercise, onBuild)
+                        exercise.kind == ExerciseKind.SayIt -> SayItBody(exercise, speech, speechAvailability, onSaid, onCantSpeak)
+                        else -> ExerciseBody(exercise, state.revealed, state.pickedWord, onReplay, onSlow, onPickWord, onLookUp)
+                    }
+                }
             } else if (state.revealed) {
                 CheckFeedback(right = state.right, translation = state.item.sentence.translations[language].orEmpty())
                 Revealed(state.item, onLookUp)
@@ -129,6 +144,14 @@ fun LessonScreen(
         if (state.revealed) {
             Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(64.dp)) {
                 Text(stringResource(R.string.action_keep_going), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            }
+        } else if (state.item.exercise == ExerciseKind.SayIt) {
+            TextButton(onClick = onCantSpeak, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                Text(stringResource(R.string.action_cant_speak), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            }
+        } else if (state.item.exercise == ExerciseKind.BuildIt) {
+            TextButton(onClick = { onBuild(emptyList()) }, enabled = state.exercise != null, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                Text(stringResource(R.string.action_dont_know), fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         } else {
             // Guessing is fine, but saying so is honest: it counts as not understood.
@@ -200,6 +223,35 @@ private fun ExerciseBody(
             }
         }
     }
+}
+
+/** After a Build it or Say it: how it went, then the sentence revealed and played. */
+@Composable
+private fun ProducedBody(
+    exercise: Exercise,
+    right: Boolean,
+    heard: String?,
+    onReplay: () -> Unit,
+    onSlow: () -> Unit,
+    onLookUp: (Token) -> Unit,
+) {
+    val language = appLanguage()
+    val colors = MaterialTheme.colorScheme
+    CheckFeedback(
+        right = right,
+        translation = exercise.sentence.japanese,
+        wrongTitle = stringResource(R.string.build_wrong_title),
+    )
+    Furigana(exercise.sentence.tokens, highlight = { it.wordId == exercise.target.id }, onTap = onLookUp)
+    Text(exercise.sentence.translations[language].orEmpty(), fontSize = 19.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+    if (heard != null) {
+        Text(
+            if (heard.isBlank()) stringResource(R.string.repeat_heard_nothing) else stringResource(R.string.repeat_heard, heard),
+            fontSize = 15.sp,
+            color = colors.onSurfaceVariant,
+        )
+    }
+    PlayRow(onReplay, onSlow)
 }
 
 @Composable

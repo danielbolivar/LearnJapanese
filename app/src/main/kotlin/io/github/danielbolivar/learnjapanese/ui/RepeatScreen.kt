@@ -241,7 +241,7 @@ private fun RepeatVerdict.label(): Int = when (this) {
 }
 
 /** Material "mic" icon (Apache 2.0), drawn here because the core icon set doesn't include it. */
-private val MicIcon: ImageVector by lazy {
+internal val MicIcon: ImageVector by lazy {
     ImageVector.Builder(name = "Mic", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
         .addPath(
             pathData = addPathNodes(

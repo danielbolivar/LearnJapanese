@@ -138,5 +138,5 @@ These apply to the fixture now and to the real content pipeline later.
 | #42 | Lesson mix with exercises and in-lesson checks | M8 | Done: reviews become exercises by memory strength, each new word checked 3 items later; ~85% tuning still to do |
 | #43 | Exercise screens design pass | M8 | In review: canvas round 7 |
 | #44 | Meaning pick and Fill the gap by ear | M8 | Done |
-| #45 | Build it | M8 | |
-| #46 | Say it | M8 | |
+| #45 | Build it | M8 | Done: tiles with plausible extra tiles; the sentence plays only after answering |
+| #46 | Say it | M8 | Done: scored on-device like Repeat; "I can't speak now" turns Say it into Build it; known words now need one production |

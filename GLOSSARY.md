@@ -9,7 +9,7 @@ _Avoid_: card, item.
 
 **Frequency list**: the ~2,000 most used words of **spoken** Japanese, in frequency order.
 
-**Known word**: a word the learner has understood in several different sentences, on different days.
+**Known word**: a word the learner has understood in several different sentences, on different days, and has produced at least once (in **Build it** or **Say it**).
 _Avoid_: learned word, mastered word.
 
 **New word**: the single word in an i+1 sentence that the learner doesn't know yet.
