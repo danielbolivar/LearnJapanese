@@ -18,4 +18,8 @@ interface LearnerStore {
     /** Every finished lesson, in the order they were recorded. */
     fun finishedLessons(): List<FinishedLesson>
     fun appendFinishedLesson(record: FinishedLesson)
+
+    /** Every exercise result, in the order they were recorded. */
+    fun exerciseResults(): List<ExerciseResult>
+    fun appendExerciseResult(result: ExerciseResult)
 }
