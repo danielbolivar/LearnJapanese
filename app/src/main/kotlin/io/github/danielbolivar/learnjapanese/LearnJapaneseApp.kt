@@ -1,6 +1,7 @@
 package io.github.danielbolivar.learnjapanese
 
 import android.app.Application
+import android.os.SystemClock
 import io.github.danielbolivar.learnjapanese.data.ContentBundle
 import io.github.danielbolivar.learnjapanese.data.DeviceLearnerStore
 import io.github.danielbolivar.learnjapanese.engine.LearningEngine
@@ -12,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 
 class LearnJapaneseApp : Application() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -25,12 +27,38 @@ class LearnJapaneseApp : Application() {
         if (BuildConfig.DEBUG) null else AppUpdater(this, BuildConfig.VERSION_CODE)
     }
 
+    private val checking = AtomicBoolean(false)
+    @Volatile private var lastCheck = 0L
+
+    /**
+     * Looks for a newer release in the background: when the app starts and each time the learner comes
+     * back to it, at most every 10 minutes. A downloaded update installs when the learner leaves the app.
+     */
+    fun checkForUpdates() {
+        val updater = updater ?: return
+        val now = SystemClock.elapsedRealtime()
+        if (lastCheck != 0L && now - lastCheck < CHECK_EVERY_MS) return
+        if (!checking.compareAndSet(false, true)) return
+        lastCheck = now
+        scope.launch {
+            try {
+                updater.checkAndDownload()
+            } finally {
+                checking.set(false)
+            }
+        }
+    }
+
     /** The learner's colors, read once at start so the first frame already uses them. */
     val themeSettings: ThemeSettings by lazy { ThemeSettings(this) }
 
     override fun onCreate() {
         super.onCreate()
-        updater?.let { scope.launch { it.checkAndDownload() } }
+        checkForUpdates()
         engine = scope.async { LearningEngine(ContentBundle.load(this@LearnJapaneseApp), DeviceLearnerStore(this@LearnJapaneseApp)) }
+    }
+
+    private companion object {
+        const val CHECK_EVERY_MS = 10 * 60 * 1000L
     }
 }

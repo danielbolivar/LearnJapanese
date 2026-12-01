@@ -37,6 +37,12 @@ import io.github.danielbolivar.learnjapanese.ui.Screen
 import io.github.danielbolivar.learnjapanese.update.AppUpdater
 
 class MainActivity : ComponentActivity() {
+    override fun onStart() {
+        super.onStart()
+        // Coming back to the app is a good moment to look for a newer version.
+        (application as LearnJapaneseApp).checkForUpdates()
+    }
+
     override fun onStop() {
         super.onStop()
         // Updates install when the learner leaves the app, never in the middle of a lesson.
