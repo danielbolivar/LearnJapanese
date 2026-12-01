@@ -1,0 +1,59 @@
+id: ep09
+title: {en: "The missing fish", es: "El pescado desaparecido"}
+lines:
+  - {speaker: N, ja: 田中さんと小林さんは、古い家に一緒に住んでいます。, en: "Tanaka and Kobayashi share an old house.", es: "Tanaka y Kobayashi viven juntas en una casa vieja."}
+  - {speaker: N, ja: 最近、この家で不思議なことが続いています。, en: "Lately, strange things keep happening in this house.", es: "Últimamente, en esta casa pasan cosas extrañas."}
+  - {speaker: N, ja: 家の物が、たまに無くなるのです。しかも毎回、食べ物だけ。, en: "Things go missing from the house now and then. And every time, it's only food.", es: "De vez en cuando desaparecen cosas de la casa. Y siempre, solo comida."}
+  - {speaker: A, ja: 小林さん、ちょっと来て。また無くなってる！, en: "Kobayashi, come here a second. It's gone again!", es: "Kobayashi, ven un momento. ¡Otra vez desapareció!"}
+  - {speaker: B, ja: えっ、何が？, en: "Huh? What is?", es: "¿Eh? ¿Qué cosa?"}
+  - {speaker: A, ja: 昨日の夜、買ってきた魚。ここに置いたのに。, en: "The fish I bought last night. I left it right here.", es: "El pescado que compré anoche. Lo dejé justo aquí."}
+  - {speaker: B, ja: 本当だ。袋しか残ってないね。, en: "You're right. Only the bag is left.", es: "Es cierto. Solo quedó la bolsa."}
+  - {speaker: A, ja: この前はパンで、その前はチーズだった。, en: "Last time it was bread, and before that, cheese.", es: "La vez pasada fue el pan, y antes, el queso."}
+  - {speaker: B, ja: もしかして、私が食べたと思ってる？, en: "Wait, do you think I ate it?", es: "Oye, ¿no pensarás que me lo comí yo?"}
+  - {speaker: A, ja: いやいや、そんなこと思ってないよ。, en: "No, no, I don't think that at all.", es: "No, no, para nada pienso eso."}
+  - {speaker: A, ja: 小林さん、魚はあまり好きじゃないでしょう。, en: "You don't even like fish, Kobayashi.", es: "Si a ti ni te gusta el pescado, Kobayashi."}
+  - {speaker: B, ja: そうそう。肉の方が好き。, en: "Exactly. I prefer meat.", es: "Exacto. Prefiero la carne."}
+  - {speaker: B, ja: じゃあ、一体誰が食べたんだろう。, en: "So who on earth ate it?", es: "Entonces, ¿quién rayos se lo comió?"}
+  - {speaker: A, ja: ドアの鍵は、ちゃんと閉めてたよね。, en: "We locked the door properly, right?", es: "Cerramos bien la puerta con llave, ¿no?"}
+  - {speaker: B, ja: うん。寝る前に、私が確認した。, en: "Yeah. I checked before going to bed.", es: "Sí. Yo lo revisé antes de dormir."}
+  - {speaker: A, ja: 怪しいな…。これは謎だね。, en: "Suspicious... This is a mystery.", es: "Qué sospechoso... Esto es un misterio."}
+  - {speaker: B, ja: そう言えば、夜に変な音を聞いたよ。, en: "Come to think of it, I heard a strange sound in the night.", es: "Ahora que lo pienso, en la noche escuché un ruido raro."}
+  - {speaker: A, ja: えっ、どんな音？, en: "What? What kind of sound?", es: "¿Qué? ¿Qué tipo de ruido?"}
+  - {speaker: B, ja: 小さい足で、床を歩く音がしたんだ。, en: "Like small feet walking on the floor.", es: "Como de pies pequeños caminando por el piso."}
+  - {speaker: A, ja: ちょっと、怖いこと言わないでよ。, en: "Hey, don't say scary things.", es: "Oye, no digas cosas que dan miedo."}
+  - {speaker: B, ja: ごめん、ごめん。でも、本当に聞こえたんだ。, en: "Sorry, sorry. But I really heard it.", es: "Perdón, perdón. Pero de verdad lo escuché."}
+  - {speaker: A, ja: 警察に電話した方がいいかな。, en: "Should we call the police?", es: "¿Será mejor llamar a la policía?"}
+  - {speaker: B, ja: 魚のことで？それはちょっと…。, en: "Over a fish? That's a bit much...", es: "¿Por un pescado? Eso es un poco exagerado..."}
+  - {speaker: B, ja: それより、今日の夜、二人で起きて待ってみない？, en: "Instead, why don't we both stay up tonight and wait?", es: "Mejor, ¿por qué no nos quedamos despiertas esta noche y esperamos?"}
+  - {speaker: A, ja: いいね。じゃあ、またここに魚を置こう。, en: "Good idea. Then let's leave a fish here again.", es: "Buena idea. Entonces dejemos otro pescado aquí."}
+  - {speaker: N, ja: その夜、二人は電気を消して、静かに待ちました。, en: "That night, the two of them turned off the lights and waited quietly.", es: "Esa noche, las dos apagaron la luz y esperaron en silencio."}
+  - {speaker: N, ja: テーブルの上には、新しい魚が置いてあります。, en: "On the table lay a fresh fish.", es: "Sobre la mesa había un pescado fresco."}
+  - {speaker: A, ja: ねえ、もう遅いよ。疲れてない？, en: "Hey, it's already late. Aren't you tired?", es: "Oye, ya es tarde. ¿No estás cansada?"}
+  - {speaker: B, ja: 静かに。何か聞こえる。, en: "Quiet. I hear something.", es: "Silencio. Se oye algo."}
+  - {speaker: N, ja: 窓の方から、小さな音がしました。, en: "A small sound came from the window.", es: "Se escuchó un ruidito por el lado de la ventana."}
+  - {speaker: N, ja: 少し開いた窓から、黒い影が入ってきました。, en: "A black shadow slipped in through the window, which was open a little.", es: "Por la ventana, que estaba un poco abierta, entró una sombra negra."}
+  - {speaker: A, ja: あっ、あれ見て！, en: "Ah, look at that!", es: "¡Ah, mira eso!"}
+  - {speaker: N, ja: 影は床に降りて、ゆっくりテーブルに近づきました。, en: "The shadow dropped to the floor and slowly approached the table.", es: "La sombra bajó al piso y se acercó despacio a la mesa."}
+  - {speaker: N, ja: 小林さんが、電気をつけました。, en: "Kobayashi turned on the light.", es: "Kobayashi encendió la luz."}
+  - {speaker: B, ja: 誰だ！, en: "Who's there!", es: "¡¿Quién anda ahí?!"}
+  - {speaker: N, ja: そこにいたのは、大きな黒い猫でした。, en: "What was there was a big black cat.", es: "Lo que había ahí era un gato negro grande."}
+  - {speaker: N, ja: 猫は口に魚を持って、二人を見ています。, en: "The cat had the fish in its mouth and was looking at them.", es: "El gato tenía el pescado en la boca y las miraba."}
+  - {speaker: A, ja: 猫だったの？, en: "It was a cat?", es: "¿Era un gato?"}
+  - {speaker: B, ja: なるほど。窓が少し開いてたんだね。, en: "I see. The window was open a little.", es: "Ya veo. La ventana estaba un poco abierta."}
+  - {speaker: A, ja: あっ、その猫、知ってる！隣の家の猫だよ。, en: "Oh, I know that cat! It's the one from next door.", es: "¡Ah, conozco a ese gato! Es el de la casa de al lado."}
+  - {speaker: B, ja: 首に赤い紙がついてるね。名前も書いてある。, en: "There's a red tag on its neck. There's a name written on it too.", es: "Tiene una etiqueta roja en el cuello. También tiene un nombre escrito."}
+  - {speaker: A, ja: 「クロ」だって。かわいい名前。, en: "It says Kuro. What a cute name.", es: "Dice Kuro. Qué nombre tan lindo."}
+  - {speaker: N, ja: クロは、二人を見ても全然逃げません。, en: "Kuro didn't run away at all, even when it saw them.", es: "Kuro no huyó para nada, aunque las vio."}
+  - {speaker: N, ja: 魚を食べ終わると、田中さんの足に体をつけて、小さな声を出しました。, en: "When it finished the fish, it rubbed against Tanaka's leg and let out a little meow.", es: "Cuando terminó el pescado, se frotó contra la pierna de Tanaka y soltó un maullido suave."}
+  - {speaker: B, ja: あれ、すごく慣れてるね。, en: "Huh, it's really comfortable here.", es: "Vaya, está muy acostumbrado."}
+  - {speaker: A, ja: 毎日来てたんだから、当たり前か。, en: "Well, it's been coming every night, so of course.", es: "Bueno, si venía todas las noches, es lógico."}
+  - {speaker: N, ja: 朝になると、二人はクロを連れて、隣の家に行きました。, en: "When morning came, they took Kuro to the house next door.", es: "Por la mañana, llevaron a Kuro a la casa de al lado."}
+  - {speaker: N, ja: 隣の鈴木さんは、クロを見て、とても喜びました。, en: "Mrs. Suzuki next door was very happy to see Kuro.", es: "La señora Suzuki, la vecina, se puso muy feliz al ver a Kuro."}
+  - {speaker: B, ja: 実は、うちの魚を毎日食べていたんです。, en: "Actually, it's been eating our fish every night.", es: "La verdad es que se ha estado comiendo nuestro pescado cada noche."}
+  - {speaker: N, ja: 鈴木さんは笑って、何度も頭を下げました。, en: "Mrs. Suzuki laughed and bowed again and again.", es: "La señora Suzuki se rió y se disculpó con muchas reverencias."}
+  - {speaker: N, ja: そして、二人においしい菓子をくれました。, en: "Then she gave them some delicious sweets.", es: "Y luego les regaló unos dulces deliciosos."}
+  - {speaker: B, ja: 窓が開いてたのは、私のせいだ。掃除の後、閉めるのを忘れてた。, en: "The window being open was my fault. I forgot to close it after cleaning.", es: "Que la ventana estuviera abierta fue mi culpa. Se me olvidó cerrarla después de limpiar."}
+  - {speaker: A, ja: 大丈夫だよ。クロのおかげで、面白い夜だったし。, en: "It's fine. Thanks to Kuro, it was a fun night anyway.", es: "No pasa nada. Gracias a Kuro, fue una noche divertida."}
+  - {speaker: A, ja: 謎が解決して、よかったね。, en: "I'm glad the mystery's solved.", es: "Qué bueno que se resolvió el misterio."}
+  - {speaker: B, ja: うん。でも、今日から窓はちゃんと閉めよう。, en: "Yeah. But from now on, let's close the window properly.", es: "Sí. Pero desde hoy, cerremos bien la ventana."}
+  - {speaker: A, ja: そうだね。でも、クロが来ないのは、ちょっと残念だな。, en: "True. But it's a little sad that Kuro won't come anymore.", es: "Sí. Aunque es una lástima que Kuro ya no venga."}

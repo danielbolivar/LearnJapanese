@@ -1,0 +1,47 @@
+id: ep01
+title: {en: "A Present for a Friend", es: "Un regalo para una amiga"}
+lines:
+  - {speaker: N, ja: 今日は、田中さんと佐藤くんが一緒に店に来ています。, en: "Today, Tanaka and Sato have come to a shop together.", es: "Hoy, Tanaka y Sato vinieron juntos a una tienda."}
+  - {speaker: N, ja: 田中さんは、山田さんに何か買いたいそうです。, en: "Tanaka wants to buy something for Yamada.", es: "Tanaka quiere comprarle algo a Yamada."}
+  - {speaker: A, ja: 佐藤くん、ちょっとこれ見て。, en: "Sato, look at this for a second.", es: "Sato, mira esto un momento."}
+  - {speaker: B, ja: 何？, en: "What?", es: "¿Qué?"}
+  - {speaker: A, ja: これ。すごく可愛くない？, en: "This. Isn't it really cute?", es: "Esto. ¿No está súper lindo?"}
+  - {speaker: B, ja: うん、可愛いね。色もきれいだ。, en: "Yeah, it's cute. The color's pretty too.", es: "Sí, está lindo. El color también es bonito."}
+  - {speaker: A, ja: でしょう。私、こういうのが好きなんだ。, en: "Right? I love this kind of thing.", es: "¿Verdad? A mí me encantan estas cosas."}
+  - {speaker: B, ja: でも、田中さんのじゃないんでしょう？, en: "But it's not for you, right?", es: "Pero no es para ti, ¿no?"}
+  - {speaker: A, ja: うん。山田さんのなんだ。, en: "No. It's for Yamada.", es: "No. Es para Yamada."}
+  - {speaker: B, ja: ああ、そうか。, en: "Oh, I see.", es: "Ah, ya veo."}
+  - {speaker: A, ja: 山田さんも、こういう色が好きなの。, en: "Yamada likes colors like this too.", es: "A Yamada también le gustan colores así."}
+  - {speaker: B, ja: そうなんだ。でも、ちょっと大きくない？, en: "Really? But isn't it a bit big?", es: "¿Ah, sí? Pero, ¿no está un poco grande?"}
+  - {speaker: A, ja: そう？大きいかな。, en: "You think? Is it big?", es: "¿Tú crees? ¿Está grande?"}
+  - {speaker: B, ja: うん、ちょっとね。, en: "Yeah, a little.", es: "Sí, un poco."}
+  - {speaker: A, ja: じゃあ、こっちは？これはそんなに大きくないよ。, en: "Then how about this one? It's not so big.", es: "Entonces, ¿y este? No es tan grande."}
+  - {speaker: B, ja: ああ、それはいいね。形もいい。, en: "Oh, that one's nice. The shape's good too.", es: "Ah, ese está bien. La forma también es buena."}
+  - {speaker: A, ja: でも、色が同じじゃないんだよね。, en: "But the color isn't the same.", es: "Pero el color no es el mismo."}
+  - {speaker: B, ja: 本当だ。, en: "You're right.", es: "Es cierto."}
+  - {speaker: A, ja: ああ、難しいね。, en: "Ugh, this is hard.", es: "Ay, qué difícil."}
+  - {speaker: B, ja: 山田さんは、どっちが好きだと思う？, en: "Which one do you think Yamada would like?", es: "¿Cuál crees que le gustaría a Yamada?"}
+  - {speaker: A, ja: そうだね。たぶん、こっちかな。, en: "Let me think. Probably this one.", es: "A ver. Probablemente este."}
+  - {speaker: B, ja: じゃあ、それでいいよ。, en: "Then that one's fine.", es: "Entonces ese está bien."}
+  - {speaker: A, ja: でも、ちょっと高いんだよね。, en: "But it's a bit expensive, you know.", es: "Pero es un poco caro, ¿sabes?"}
+  - {speaker: B, ja: そんなに高いの？, en: "Is it that expensive?", es: "¿Tan caro es?"}
+  - {speaker: A, ja: 私には、ちょっとね。, en: "A bit much for me.", es: "Un poco mucho para mí."}
+  - {speaker: B, ja: うん、分かった。じゃあ、僕も少し出すよ。, en: "Okay, got it. Then I'll chip in a little.", es: "Bueno, entendido. Entonces yo también pongo un poco."}
+  - {speaker: A, ja: 本当？いいの？, en: "Really? Are you sure?", es: "¿En serio? ¿Seguro?"}
+  - {speaker: B, ja: いいよ。山田さんには、いつも良くしてもらってるし。, en: "Sure. Yamada is always so good to me.", es: "Claro. Yamada siempre es muy buena conmigo."}
+  - {speaker: A, ja: そうだね。山田さんも、佐藤くんのこと好きだからね。, en: "That's true. Yamada really likes you too.", es: "Es cierto. A Yamada también le caes muy bien."}
+  - {speaker: B, ja: 本当？それはいいな。, en: "Really? That's nice to hear.", es: "¿En serio? Qué bueno saberlo."}
+  - {speaker: A, ja: じゃあ、私と佐藤くんからってことで。, en: "Then let's say it's from you and me.", es: "Entonces digamos que es de parte de los dos."}
+  - {speaker: B, ja: うん、そうしよう。, en: "Yeah, let's do that.", es: "Sí, hagamos eso."}
+  - {speaker: A, ja: ありがとう、佐藤くん。, en: "Thanks, Sato.", es: "Gracias, Sato."}
+  - {speaker: B, ja: いいって。, en: "Don't mention it.", es: "No es nada."}
+  - {speaker: N, ja: 田中さんと佐藤くんは、店の人のところへ行きます。, en: "Tanaka and Sato go over to the shop clerk.", es: "Tanaka y Sato van con el empleado de la tienda."}
+  - {speaker: A, ja: これ、ください。, en: "I'll take this, please.", es: "Me llevo esto, por favor."}
+  - {speaker: N, ja: 店の人は、それをきれいにしてくれました。, en: "The clerk wrapped it up nicely for them.", es: "El empleado se los envolvió muy bonito."}
+  - {speaker: B, ja: よかったね、田中さん。, en: "That's great, Tanaka.", es: "Qué bien, Tanaka."}
+  - {speaker: A, ja: うん。山田さん、何て言うかな。, en: "Yeah. I wonder what Yamada will say.", es: "Sí. ¿Qué dirá Yamada?"}
+  - {speaker: B, ja: 山田さんなら、すごく喜ぶと思うよ。, en: "Knowing Yamada, she'll be thrilled.", es: "Conociendo a Yamada, se va a poner feliz."}
+  - {speaker: A, ja: うん。今日は、来てくれてありがとう。, en: "Yeah. Thanks for coming with me today.", es: "Sí. Gracias por acompañarme hoy."}
+  - {speaker: B, ja: いいよ。僕も楽しかった。, en: "Sure. I had fun too.", es: "No hay de qué. Yo también me divertí."}
+  - {speaker: A, ja: じゃあ、今度は佐藤くんの物を見に行こう。, en: "Then next time, let's go look at something for you.", es: "Entonces la próxima vez vamos a ver algo para ti."}
+  - {speaker: B, ja: 本当？それはいいね。, en: "Really? That sounds good.", es: "¿En serio? Me parece bien."}

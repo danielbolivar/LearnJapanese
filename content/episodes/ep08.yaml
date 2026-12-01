@@ -1,0 +1,58 @@
+id: ep08
+title: {en: "A visit to the doctor", es: "Una visita al médico"}
+lines:
+  - {speaker: N, ja: ある朝、鈴木さんは起きると、頭が痛かったです。, en: "One morning, when Suzuki woke up, he had a headache.", es: "Una mañana, cuando Suzuki se despertó, le dolía la cabeza."}
+  - {speaker: N, ja: 体も重くて、なかなか立てません。, en: "His body felt heavy too, and he could hardly stand up.", es: "También sentía el cuerpo pesado y casi no podía levantarse."}
+  - {speaker: A, ja: ああ、今日は大事な会議があるのに。, en: "Ugh, and I have an important meeting today.", es: "Ay, y hoy tengo una reunión importante."}
+  - {speaker: N, ja: 鈴木さんは会社に電話をかけました。, en: "Suzuki called his company.", es: "Suzuki llamó a su empresa."}
+  - {speaker: A, ja: すみません、具合が悪いので、今日は休みます。, en: "I'm sorry, I'm not feeling well, so I'll take today off.", es: "Disculpen, no me siento bien, así que hoy no voy a ir."}
+  - {speaker: N, ja: それから、近くの病院に行きました。, en: "Then he went to a nearby clinic.", es: "Después fue a una clínica cercana."}
+  - {speaker: N, ja: 病院の中は静かで、患者が何人か待っていました。, en: "It was quiet inside, and a few patients were waiting.", es: "Adentro había silencio y unos cuantos pacientes esperaban."}
+  - {speaker: N, ja: しばらく待つと、先生が鈴木さんの名前を呼びました。, en: "After waiting a while, the doctor called Suzuki's name.", es: "Después de esperar un rato, el doctor dijo el nombre de Suzuki."}
+  - {speaker: A, ja: 失礼します。, en: "Excuse me.", es: "Con permiso."}
+  - {speaker: B, ja: こんにちは。どうぞ、座ってください。, en: "Hello. Please, have a seat.", es: "Hola. Adelante, siéntese, por favor."}
+  - {speaker: B, ja: 今日は、どうしましたか。, en: "So, what seems to be the problem today?", es: "Bueno, ¿qué le pasa hoy?"}
+  - {speaker: A, ja: 朝から頭が痛くて、体がとても重いんです。, en: "My head has hurt since this morning, and my body feels really heavy.", es: "Me duele la cabeza desde la mañana y siento el cuerpo muy pesado."}
+  - {speaker: B, ja: そうですか。熱はありますか。, en: "I see. Do you have a fever?", es: "Ya veo. ¿Tiene fiebre?"}
+  - {speaker: A, ja: 家で見たら、少しありました。, en: "I checked at home, and I had a slight one.", es: "Me la tomé en casa y tenía un poco."}
+  - {speaker: B, ja: じゃあ、ここでも確認しましょう。, en: "Then let's check it here too.", es: "Entonces vamos a revisarla aquí también."}
+  - {speaker: N, ja: 先生は、鈴木さんの熱を確認しました。, en: "The doctor checked Suzuki's temperature.", es: "El doctor le revisó la temperatura a Suzuki."}
+  - {speaker: B, ja: うーん、ちょっと高いですね。, en: "Hmm, it's a little high.", es: "Mmm, está un poco alta."}
+  - {speaker: B, ja: 他に、どこか痛い所はありますか。, en: "Does anything else hurt?", es: "¿Le duele algo más?"}
+  - {speaker: A, ja: 首と肩が少し痛いです。あと、おなかも。, en: "My neck and shoulders hurt a little. And my stomach too.", es: "Me duelen un poco el cuello y los hombros. Y también el estómago."}
+  - {speaker: B, ja: 最近、よく寝ていますか。, en: "Have you been sleeping well lately?", es: "¿Ha dormido bien últimamente?"}
+  - {speaker: A, ja: いや、あまり寝ていないです。仕事が忙しくて。, en: "No, I haven't been sleeping much. Work has been busy.", es: "No, no he dormido mucho. He tenido mucho trabajo."}
+  - {speaker: B, ja: 毎日、寝る時間は長いですか。, en: "Do you get a lot of sleep each night?", es: "¿Duerme muchas horas cada noche?"}
+  - {speaker: A, ja: いや、短いです。仕事が終わるのが遅くて。, en: "No, not much. I finish work late.", es: "No, pocas. Salgo tarde del trabajo."}
+  - {speaker: B, ja: それは大変ですね。ご飯は、ちゃんと食べていますか。, en: "That's tough. Are you eating properly?", es: "Qué difícil. ¿Está comiendo bien?"}
+  - {speaker: A, ja: 朝はコーヒーだけで、夜はラーメンが多いです。, en: "Just coffee in the morning, and usually ramen at night.", es: "En la mañana solo café, y en la noche casi siempre ramen."}
+  - {speaker: B, ja: なるほど。体が疲れているんですね。, en: "I see. Your body is worn out.", es: "Ya veo. Su cuerpo está agotado."}
+  - {speaker: N, ja: 先生は、鈴木さんの胸の音を聞きました。, en: "The doctor listened to Suzuki's chest.", es: "El doctor le escuchó el pecho a Suzuki."}
+  - {speaker: B, ja: はい、息を吸って…、吐いて。, en: "Okay, breathe in... and out.", es: "Bien, inhale... y exhale."}
+  - {speaker: B, ja: また、吸って…、吐いて。, en: "Again, in... and out.", es: "Otra vez, inhale... y exhale."}
+  - {speaker: B, ja: うん、胸の音は大丈夫ですね。, en: "Okay, your chest sounds fine.", es: "Bien, el pecho suena bien."}
+  - {speaker: A, ja: 先生、何か悪い病気ですか。, en: "Doctor, is it something serious?", es: "Doctor, ¿es algo grave?"}
+  - {speaker: B, ja: 大丈夫ですよ。心配しなくてもいいです。, en: "It's all right. There's no need to worry.", es: "Tranquilo. No tiene por qué preocuparse."}
+  - {speaker: B, ja: 寝る時間が少ないことが、一番の原因だと思います。, en: "I think the main cause is not getting enough sleep.", es: "Creo que la causa principal es que duerme muy poco."}
+  - {speaker: A, ja: よかった。安心しました。, en: "Thank goodness. That's a relief.", es: "Qué bueno. Me quedo tranquilo."}
+  - {speaker: B, ja: 薬を出しますね。朝と夜、ご飯の後で飲んでください。, en: "I'll give you some medicine. Take it after breakfast and dinner.", es: "Le voy a recetar un medicamento. Tómelo después del desayuno y de la cena."}
+  - {speaker: A, ja: はい、分かりました。, en: "Okay, understood.", es: "Sí, entendido."}
+  - {speaker: B, ja: それから、水をたくさん飲んで、よく寝てください。, en: "And drink lots of water and get plenty of sleep.", es: "Y tome mucha agua y duerma bien."}
+  - {speaker: A, ja: 明日は仕事に行ってもいいですか。, en: "Can I go to work tomorrow?", es: "¿Puedo ir a trabajar mañana?"}
+  - {speaker: B, ja: うーん、明日も休んだ方がいいですね。, en: "Hmm, you'd better take tomorrow off too.", es: "Mmm, mejor descanse mañana también."}
+  - {speaker: A, ja: でも、仕事がたくさん残っていて…。, en: "But I still have so much work left...", es: "Pero me queda mucho trabajo..."}
+  - {speaker: B, ja: 無理をすると、もっと悪くなりますよ。, en: "If you push yourself, it'll get worse.", es: "Si se esfuerza de más, se va a poner peor."}
+  - {speaker: B, ja: 仕事も大事ですけど、体の方がもっと大事ですからね。, en: "Work matters, but your body matters more.", es: "El trabajo es importante, pero su cuerpo lo es más."}
+  - {speaker: A, ja: そうですね。分かりました。, en: "That's true. All right.", es: "Es verdad. Está bien."}
+  - {speaker: B, ja: 熱が下がらなかったら、また来てください。, en: "If your fever doesn't go down, come back again.", es: "Si no le baja la fiebre, vuelva otra vez."}
+  - {speaker: A, ja: はい。ありがとうございました。, en: "Okay. Thank you very much.", es: "Sí. Muchas gracias."}
+  - {speaker: B, ja: 体、大事にしてくださいね。, en: "Take care of yourself.", es: "Cuídese mucho."}
+  - {speaker: N, ja: 病院を出ると、外は明るい光でいっぱいでした。, en: "When he left the clinic, it was full of bright light outside.", es: "Al salir de la clínica, afuera todo estaba lleno de luz."}
+  - {speaker: N, ja: 鈴木さんは、会社の先輩の田中さんにメールを送りました。, en: "Suzuki sent an email to Tanaka, a senior colleague at work.", es: "Suzuki le mandó un correo a Tanaka, un compañero con más antigüedad."}
+  - {speaker: A, ja: 先生が休んだ方がいいと言ったので、明日も休みます。本当にすみません。, en: "The doctor said I should rest, so I'll be out tomorrow too. I'm really sorry.", es: "El doctor dijo que mejor descansara, así que mañana tampoco voy a ir. De verdad, lo siento."}
+  - {speaker: N, ja: すぐに答えが来ました。, en: "A reply came right away.", es: "La respuesta llegó enseguida."}
+  - {speaker: B, ja: 大丈夫だよ。会議は僕が出るから、心配しないで。, en: "It's fine. I'll go to the meeting, so don't worry.", es: "No pasa nada. Yo voy a la reunión, así que no te preocupes."}
+  - {speaker: B, ja: 仕事はみんなでやるから、ゆっくり休んでね。, en: "We'll all handle the work, so get some good rest.", es: "Entre todos sacamos el trabajo, así que descansa bien."}
+  - {speaker: N, ja: 鈴木さんは少し笑って、家に向かいました。, en: "Suzuki smiled a little and headed home.", es: "Suzuki sonrió un poco y se fue a casa."}
+  - {speaker: N, ja: 帰る途中で、野菜と卵と水を買いました。, en: "On the way, he bought vegetables, eggs and water.", es: "En el camino compró verduras, huevos y agua."}
+  - {speaker: A, ja: 今日は、何も考えないで寝よう。, en: "Today I'm going to sleep and not think about anything.", es: "Hoy voy a dormir sin pensar en nada."}

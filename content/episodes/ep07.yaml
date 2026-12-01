@@ -1,0 +1,58 @@
+id: ep07
+title: {en: "A new town", es: "Una ciudad nueva"}
+lines:
+  - {speaker: N, ja: 山田さんは今日、東京から大阪に来ました。, en: "Today Yamada came from Tokyo to Osaka.", es: "Hoy Yamada llegó a Osaka desde Tokio."}
+  - {speaker: N, ja: 新しい会社で働くので、これからここに住みます。, en: "She's starting at a new company, so from now on she'll live here.", es: "Va a trabajar en una empresa nueva, así que desde ahora vivirá aquí."}
+  - {speaker: N, ja: 駅では、昔からの友達の佐藤くんが待っていました。, en: "At the station, her old friend Sato was waiting.", es: "En la estación la esperaba Sato, un amigo de toda la vida."}
+  - {speaker: B, ja: 山田さん！こっち、こっち！, en: "Yamada! Over here, over here!", es: "¡Yamada! ¡Aquí, aquí!"}
+  - {speaker: A, ja: あっ、佐藤くん！久しぶり！, en: "Oh, Sato! Long time no see!", es: "¡Ah, Sato! ¡Cuánto tiempo!"}
+  - {speaker: B, ja: 久しぶり。元気だった？, en: "Long time. Have you been well?", es: "Cuánto tiempo. ¿Cómo has estado?"}
+  - {speaker: A, ja: うん、元気だよ。でも、ちょっと疲れた。, en: "Yeah, I'm fine. But I'm a little tired.", es: "Sí, bien. Pero estoy un poco cansada."}
+  - {speaker: B, ja: 東京からだと、結構時間がかかるよね。, en: "Coming from Tokyo takes quite a while, huh.", es: "Desde Tokio se tarda bastante, ¿no?"}
+  - {speaker: B, ja: それ、重いでしょう。僕が持つよ。, en: "That's heavy, right? I'll carry it.", es: "Eso pesa, ¿no? Yo lo llevo."}
+  - {speaker: A, ja: ありがとう。本当に重いんだ。, en: "Thanks. It really is heavy.", es: "Gracias. De verdad pesa mucho."}
+  - {speaker: N, ja: 二人は駅を出ました。, en: "The two of them left the station.", es: "Los dos salieron de la estación."}
+  - {speaker: A, ja: わあ、人がいっぱい！東京と同じくらい多いね。, en: "Wow, so many people! As many as in Tokyo.", es: "¡Guau, cuánta gente! Tanta como en Tokio."}
+  - {speaker: B, ja: この辺は、いつもこんな感じだよ。, en: "Around here it's always like this.", es: "Por aquí siempre es así."}
+  - {speaker: A, ja: みんな、歩くのが早いね。, en: "Everyone walks so fast.", es: "Todos caminan muy rápido."}
+  - {speaker: B, ja: そうだね。でも、すぐ慣れるよ。, en: "Yeah. But you'll get used to it soon.", es: "Sí. Pero pronto te acostumbras."}
+  - {speaker: A, ja: 新しい部屋は、ここから近いの？, en: "Is my new apartment close to here?", es: "¿Mi departamento nuevo queda cerca de aquí?"}
+  - {speaker: B, ja: 電車で少し行って、それからちょっと歩くよ。, en: "A short train ride, then a little walk.", es: "Un rato en tren y luego se camina un poco."}
+  - {speaker: N, ja: 電車の中は、思ったより空いていました。, en: "The train was emptier than she expected.", es: "El tren iba más vacío de lo que pensaba."}
+  - {speaker: N, ja: 窓の外に、大きな川と古い橋が見えました。, en: "Out the window they could see a big river and an old bridge.", es: "Por la ventana se veían un río grande y un puente viejo."}
+  - {speaker: A, ja: きれいな川だね。, en: "What a pretty river.", es: "Qué río tan bonito."}
+  - {speaker: B, ja: 夜はもっときれいだよ。周りの店の光で、川も明るくなるんだ。, en: "It's even prettier at night. The lights from the shops light up the river.", es: "De noche es todavía más bonito. Las luces de las tiendas iluminan el río."}
+  - {speaker: A, ja: いいね。今度、一緒に見に行こうよ。, en: "Sounds nice. Let's go see it together sometime.", es: "Qué lindo. Vamos a verlo juntos un día de estos."}
+  - {speaker: B, ja: うん、ぜひ。, en: "Yeah, definitely.", es: "Sí, claro que sí."}
+  - {speaker: N, ja: 二人は電車を降りて、小さな町を歩きました。, en: "They got off the train and walked through a small neighborhood.", es: "Bajaron del tren y caminaron por un barrio pequeño."}
+  - {speaker: B, ja: ここが山田さんの町だよ。, en: "This is your neighborhood, Yamada.", es: "Este es tu barrio, Yamada."}
+  - {speaker: A, ja: 店が多いね。あっ、パン屋もある！, en: "Lots of shops. Oh, there's a bakery too!", es: "Hay muchas tiendas. ¡Ah, también hay una panadería!"}
+  - {speaker: B, ja: そこのパン屋、すごくおいしいよ。朝から開いてる。, en: "That bakery is really good. It's open from the morning.", es: "Esa panadería es buenísima. Abre desde la mañana."}
+  - {speaker: A, ja: 本当？じゃあ、明日の朝、行ってみる。, en: "Really? Then I'll try it tomorrow morning.", es: "¿En serio? Entonces mañana en la mañana voy a ir."}
+  - {speaker: B, ja: それから、この道をずっと行くと、大きな公園がある。, en: "Also, if you keep going down this street, there's a big park.", es: "Además, si sigues por esta calle, hay un parque grande."}
+  - {speaker: A, ja: 公園も近いんだ。いい所だね。, en: "There's a park nearby too. It's a nice place.", es: "También hay un parque cerca. Qué buen lugar."}
+  - {speaker: B, ja: 花がたくさんあって、とてもきれいだよ。, en: "There are lots of flowers, and it's really beautiful.", es: "Hay muchas flores y es muy bonito."}
+  - {speaker: N, ja: 少し歩くと、白い建物が見えました。, en: "After a short walk, they saw a white building.", es: "Después de caminar un poco, vieron un edificio blanco."}
+  - {speaker: B, ja: ほら、あれだよ。, en: "Look, that's it.", es: "Mira, es ese."}
+  - {speaker: A, ja: あれが私の家？思ったより大きい！, en: "That's my place? It's bigger than I thought!", es: "¿Esa es mi casa? ¡Es más grande de lo que pensaba!"}
+  - {speaker: B, ja: 建物は大きいけど、部屋は小さいよ。, en: "The building is big, but the apartment is small.", es: "El edificio es grande, pero el departamento es pequeño."}
+  - {speaker: N, ja: 部屋のドアを開けると、明るい光が入ってきました。, en: "When she opened the door, bright light came in.", es: "Al abrir la puerta, entró una luz brillante."}
+  - {speaker: A, ja: わあ、明るい！窓が大きいね。, en: "Wow, it's bright! The window is big.", es: "¡Qué luminoso! La ventana es grande."}
+  - {speaker: B, ja: 確かに、思ったより広いね。でも、まだ何もない。, en: "True, it's roomier than I thought. But there's nothing here yet.", es: "Es cierto, es más amplio de lo que pensaba. Pero todavía no hay nada."}
+  - {speaker: A, ja: うん。寝る所もないし、座る所もない。, en: "Yeah. Nowhere to sleep, nowhere to sit.", es: "Sí. No hay dónde dormir ni dónde sentarse."}
+  - {speaker: A, ja: 今日は下で寝るしかないかな。, en: "I guess I'll have to sleep on the floor today.", es: "Creo que hoy me toca dormir en el piso."}
+  - {speaker: B, ja: 大丈夫。今度の休み、一緒に買いに行こう。, en: "Don't worry. On your next day off, let's go buy things together.", es: "No te preocupes. En tu próximo día libre vamos juntos a comprar cosas."}
+  - {speaker: B, ja: 安くていい店を知ってるんだ。, en: "I know a cheap, good store.", es: "Conozco una tienda buena y barata."}
+  - {speaker: A, ja: 本当？佐藤くん、優しいね。, en: "Really? You're so kind, Sato.", es: "¿En serio? Qué amable eres, Sato."}
+  - {speaker: B, ja: まあね。それより、おなか空いてない？, en: "Well, yeah. More importantly, aren't you hungry?", es: "Bueno, sí. Más importante, ¿no tienes hambre?"}
+  - {speaker: A, ja: 空いた！朝から何も食べてないんだ。, en: "I'm starving! I haven't eaten anything since this morning.", es: "¡Muchísima! No he comido nada desde la mañana."}
+  - {speaker: B, ja: じゃあ、大阪のおいしい物を食べに行こう。, en: "Then let's go eat something good from Osaka.", es: "Entonces vamos a comer algo rico de Osaka."}
+  - {speaker: A, ja: 何がいいかな。佐藤くんはどこが好き？, en: "What should we have? Where do you like to go?", es: "¿Qué será bueno? ¿Qué lugar te gusta a ti?"}
+  - {speaker: B, ja: 駅の近くに、安くてうまいラーメン屋があるんだ。, en: "There's a cheap, tasty ramen place near the station.", es: "Cerca de la estación hay un lugar de ramen barato y rico."}
+  - {speaker: B, ja: 夜もずっと開いてて、店の人もすごくいい人だよ。, en: "It's open all night, and the people there are really nice.", es: "Abre toda la noche y la gente de ahí es muy amable."}
+  - {speaker: A, ja: いいね！行こう、行こう。, en: "Nice! Let's go, let's go.", es: "¡Buenísimo! Vamos, vamos."}
+  - {speaker: B, ja: その後で、川の方も歩いてみようか。, en: "After that, shall we take a walk by the river?", es: "Después, ¿caminamos un rato por el río?"}
+  - {speaker: A, ja: うん！光がきれいな時間だね。, en: "Yeah! It'll be the time when the lights look pretty.", es: "¡Sí! Será la hora en que las luces se ven bonitas."}
+  - {speaker: N, ja: 部屋を出る前に、山田さんはまた窓の外を見ました。, en: "Before leaving the apartment, Yamada looked out the window again.", es: "Antes de salir, Yamada volvió a mirar por la ventana."}
+  - {speaker: N, ja: 知らない町、知らない空。でも、なんだか嬉しい気持ちでした。, en: "An unfamiliar town, an unfamiliar sky. But somehow she felt happy.", es: "Una ciudad desconocida, un cielo desconocido. Pero, de algún modo, se sentía feliz."}
+  - {speaker: A, ja: ここの生活、楽しみだな。, en: "I'm looking forward to life here.", es: "Tengo muchas ganas de vivir aquí."}

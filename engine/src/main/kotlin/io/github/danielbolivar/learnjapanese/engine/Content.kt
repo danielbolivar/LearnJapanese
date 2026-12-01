@@ -90,4 +90,7 @@ interface ContentSource {
 
     /** Dictionary entries the tokens point to. Empty for bundles made before the dictionary. */
     fun entries(): List<DictionaryEntry> = emptyList()
+
+    /** Podcast episodes, easiest first. Empty for bundles made before podcast mode. */
+    fun episodes(): List<Episode> = emptyList()
 }

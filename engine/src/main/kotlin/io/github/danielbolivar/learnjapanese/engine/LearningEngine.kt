@@ -299,6 +299,19 @@ class LearningEngine(
         const val CHECK_GAP = 3
     }
 
+    /**
+     * Podcast episodes, easiest first, with how much of each the learner can follow. Coverage counts the words
+     * the learner has met (heard in an answered sentence, or placed), so an episode opens as soon as nearly all
+     * its words have been taught, and listening to it is what turns them into known words.
+     */
+    fun episodes(): List<EpisodeStatus> {
+        val met = replay().keys
+        return content.episodes().map { EpisodeStatus(it, episodeCoverage(it, met)) }
+    }
+
+    /** Listening to an episode to the end counts as finishing a lesson for the streak. */
+    fun finishEpisode(at: Instant, zone: java.time.ZoneId) = finishLesson(at, zone)
+
     /** Records a finished lesson on the local date it is in [zone] at [at]; that date never moves afterwards. */
     fun finishLesson(at: Instant, zone: java.time.ZoneId) {
         store.appendFinishedLesson(FinishedLesson(at, at.atZone(zone).toLocalDate()))
