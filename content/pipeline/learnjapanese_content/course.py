@@ -1,0 +1,104 @@
+"""Turns the hand-written course source (content/course/*.yaml) into bundle words and sentences.
+
+The source lists course words in path order, each with the sentences that teach it. Sentences are
+written as plain Japanese; fugashi + unidic-lite splits them into tokens and gives each token its
+UniDic lemma, which is the word id (the same lemma form the TUBELEX-JA frequency list uses).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import fugashi
+import yaml
+
+from .bundle import BundleSentence, BundleToken, BundleWord
+from .frequency import Entry
+
+
+@dataclass(frozen=True)
+class Morpheme:
+    surface: str
+    reading: str   # hiragana
+    lemma: str
+    pos: str       # e.g. 名詞-固有名詞-人名-姓
+
+
+def to_hiragana(text: str) -> str:
+    return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in text)
+
+
+_tagger: fugashi.Tagger | None = None
+
+
+def tokenize(japanese: str) -> list[Morpheme]:
+    global _tagger
+    if _tagger is None:
+        _tagger = fugashi.Tagger()
+    out = []
+    for m in _tagger(japanese):
+        f = m.feature
+        pos = "-".join(p for p in (f.pos1, f.pos2, f.pos3, f.pos4) if p and p != "*")
+        kana = f.kana if f.kana and f.kana != "*" else m.surface
+        out.append(Morpheme(m.surface, to_hiragana(kana), f.lemma or m.surface, pos))
+    return out
+
+
+def is_unteachable(m: Morpheme) -> bool:
+    """Tokens that never carry a word: punctuation, and people's names (they need no teaching)."""
+    return m.pos.startswith(("補助記号", "空白", "名詞-固有名詞-人名"))
+
+
+@dataclass
+class Course:
+    words: list[BundleWord]
+    sentences: list[BundleSentence]
+    problems: list[str]
+    speech: dict[str, str] = field(default_factory=dict)  # sentence id -> text given to the TTS
+
+
+def load_course(source: Path, frequency: list[Entry]) -> Course:
+    """Reads the course source. Problems found while reading (a token that is no course word, a word
+    missing from the frequency list) are returned with the course instead of raising."""
+    data = yaml.safe_load(source.read_text(encoding="utf-8"))
+    by_lemma = {e.lemma: e for e in frequency}
+    readings: dict[str, str] = data.get("readings", {})
+    problems: list[str] = []
+
+    words: list[BundleWord] = []
+    for i, w in enumerate(data["words"], start=1):
+        entry = by_lemma.get(w["id"])
+        if entry is None:
+            problems.append(f"word {w['id']}: not in the frequency list")
+        words.append(BundleWord(
+            id=w["id"], path_index=i, display=w["display"], reading=w["reading"],
+            meaning_en=w["en"], meaning_es=w["es"],
+            freq_rank=entry.rank if entry else 0, freq_share=entry.share if entry else 0.0,
+        ))
+    ids = {w.id for w in words}
+
+    sentences: list[BundleSentence] = []
+    speech: dict[str, str] = {}
+    for word, w in zip(words, data["words"]):
+        for n, s in enumerate(w.get("sentences", []), start=1):
+            sid = f"w{word.path_index:03d}-{n}"
+            # `tts` spells a sentence for the voice when it would misread the written one.
+            speech[sid] = s.get("tts", s["ja"])
+            tokens = []
+            for m in tokenize(s["ja"]):
+                if is_unteachable(m):
+                    word_id = None
+                elif m.lemma in ids:
+                    word_id = m.lemma
+                else:
+                    word_id = None
+                    problems.append(f"{sid}: {m.surface} ({m.lemma}, {m.pos}) is not a course word")
+                reading = readings.get(m.surface, m.reading)
+                tokens.append(BundleToken(m.surface, reading, word_id))
+            sentences.append(BundleSentence(
+                id=sid, slot=word.path_index, japanese=s["ja"],
+                translation_en=s.get("en", ""), translation_es=s.get("es", ""), tokens=tokens,
+                audio=f"{sid}.opus", audio_slow=f"{sid}.slow.opus",
+            ))
+    return Course(words, sentences, problems, speech)
