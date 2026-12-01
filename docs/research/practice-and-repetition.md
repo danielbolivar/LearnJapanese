@@ -30,7 +30,7 @@ Comprehensible listening (the i+1 sentences) stays the backbone: it is how vocab
 - **Dunlosky & Rawson (2012)**, *Learning and Instruction* 22(4), 271-280: students judging their own recall were overconfident, stopped studying items too early, and retained less. When grading was checked against the right answer, learning improved.
 - **Kornell & Bjork (2008)**, *Psychological Science* 19(6): learners believe massed, easy practice works better than it does; feeling of fluency is a poor guide.
 
-**For the app.** "Understood" after reveal is a judgment made while the answer is on screen (hindsight makes it look obvious). Keep it for the listening sentences, because it costs nothing and keeps the flow, but give FSRS objective grades from exercises whenever a word is reviewed. An objective failure must weigh more than a self-reported success.
+**For the app.** "Understood" after reveal is a judgment made while the answer is on screen (hindsight makes it look obvious). It goes away: the owner decided (2026-12-01) that the app takes full control of grading. After hearing a sentence, the learner picks what it meant from 3 translations *before* the reveal, and that objective answer is what FSRS sees.
 
 ## 3. How many encounters a word needs
 
@@ -102,7 +102,7 @@ Comprehensible listening (the i+1 sentences) stays the backbone: it is how vocab
 A lesson keeps the i+1 listening at its heart and wraps short exercises around it:
 
 1. **Warm-up reviews as exercises** (interleaved): words due today come back as exercises picked by how strong each word's memory is, not only as sentences to re-listen to.
-2. **New words as i+1 sentences**, exactly as today: hear, replay, slow, reveal, "Understood / Didn't understand".
+2. **New words as i+1 sentences**: hear, replay, slow, then a **meaning check** (pick what the sentence meant from 3 translations, no text on screen), then the reveal with text, furigana, translation and the new word. No self-grade.
 3. **Quick check of today's new words**: each new word comes back once in a quick recognition exercise after a few other items (within-lesson retrieval, Nakata 2017).
 4. **Repeat or Say it**, at the end: speaking practice, which becomes production from meaning once the word is strong enough (Kang et al. 2013).
 
@@ -114,7 +114,7 @@ Each exercise has one **target word** and an objectively right answer. The ladde
 
 | Step | Exercise | What the learner does | Knowledge trained |
 |---|---|---|---|
-| 1 | **Listen** (today's i+1 sentence) | Hear, reveal, self-grade | Input, meaning in context |
+| 1 | **Listen** (today's i+1 sentence) | Hear, pick the sentence's meaning from 3 translations, then reveal | Input, meaning in context |
 | 2 | **Meaning pick** | Hear a sentence (no text), pick what the target word means from 4 options in the app language | Meaning recognition by ear |
 | 3 | **Fill the gap by ear** (listening cloze) | Hear the sentence, see it with the target word blanked, pick the missing word from 4 Japanese options (shown with furigana) | Form recognition, segmentation of speech |
 | 4 | **Build it** (translation into Japanese) | See the sentence's meaning in the app language, build the Japanese sentence from word tiles (including 1 to 2 distractors), then hear it | Form recall, word order, particles (production) |
@@ -138,7 +138,7 @@ If the learner fails an exercise, the word drops one step next time and comes ba
 ### How answers feed memory
 
 - An exercise answered right counts as **Good** for its target word; wrong counts as **Again**. The other words in the sentence are not graded by an exercise (they weren't the target).
-- The listening sentence's self-grade keeps working as today.
+- The listening sentence's meaning check logs "Understood" when right and "Didn't understand" when wrong, so the answer log and its replay stay as they are, but the grade is now objective.
 - A word becomes **known** only after it was recalled right in at least one productive exercise (step 4 or 5), on top of today's rule (3 sentences, 3 days, 21-day stability). This matches "known" to "I can understand *and* recall it", which is what the owner asked for. Placement-test words are exempt until they come back.
 - The answer log stays the single source of truth: exercise results are logged next to answers, and memory is rebuilt from both.
 

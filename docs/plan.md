@@ -92,11 +92,12 @@ The one test that matters for every milestone: **does listening to it make me un
 **When:** right after the open M4-M5 work and before podcast mode (#15). It runs alongside the 2,000-word content of M6 (#14, #38): exercises are built from the same sentences, so they need no new content.
 **Build** (parent #40):
 1. **Exercises in the engine** (#41): exercise kinds with an objectively right answer and one target word, results logged with answers and fed to FSRS, distractors, known-word rule also needs one productive recall.
-2. **Lesson mix** (#42): due reviews become exercises picked by memory strength, each new word comes back once in the same lesson, kinds and words interleaved, aiming at ~85% right.
-3. **Design pass** (#43) for all exercise screens and the right/wrong feedback, in Línea Clásica.
-4. **Meaning pick and Fill the gap by ear** (#44): recognition by ear.
-5. **Build it** (#45): translate into Japanese with word tiles.
-6. **Say it** (#46): say the Japanese sentence from its meaning, scored on-device.
+2. **Meaning check replaces "Understood"** (#48): after hearing a sentence the learner picks its meaning from 3 translations before the reveal; the self-grade buttons go away (the owner's decision: the app takes full control of learning).
+3. **Lesson mix** (#42): due reviews become exercises picked by memory strength, each new word comes back once in the same lesson, kinds and words interleaved, aiming at ~85% right.
+4. **Design pass** (#43) for all exercise screens and the right/wrong feedback, in Línea Clásica.
+5. **Meaning pick and Fill the gap by ear** (#44): recognition by ear.
+6. **Build it** (#45): translate into Japanese with word tiles.
+7. **Say it** (#46): say the Japanese sentence from its meaning, scored on-device.
 
 **Done when:** after a week of daily use, the owner says words feel learned, and about 85% of exercises are answered right.
 
@@ -133,6 +134,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #17 | Backup, export/import and settings | M7 | Done: settings page, app language, auto backup rules, export/import file (credits screen comes with #14) |
 | #40 | Practice that makes words stick (parent) | M8 | Research done |
 | #41 | Exercises in the engine | M8 | |
+| #48 | Meaning check replaces "Understood" | M8 | |
 | #42 | Lesson mix with exercises and in-lesson checks | M8 | |
 | #43 | Exercise screens design pass | M8 | |
 | #44 | Meaning pick and Fill the gap by ear | M8 | |

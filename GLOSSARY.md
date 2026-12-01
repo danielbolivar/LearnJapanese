@@ -16,6 +16,9 @@ _Avoid_: learned word, mastered word.
 
 **i+1 sentence**: a short Japanese sentence in which the learner knows every word except one (the new word). It is heard first and revealed afterwards.
 
+**Meaning check**: after hearing a sentence and before its reveal, the learner picks what it meant from 3 translations. It is how the app knows whether the sentence was understood; the learner never grades themselves.
+_Avoid_: "Understood" button, self-grade.
+
 **Reveal**: showing the text and meaning of a sentence after hearing it.
 
 **Coverage**: the percentage of everyday spoken Japanese covered by the learner's known words, according to the frequency list.
