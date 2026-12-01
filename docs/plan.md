@@ -115,4 +115,4 @@ These apply to the fixture now and to the real content pipeline later.
 | #14 | Full content: 2,000 words | M6 | |
 | #15 | Podcast mode | M6 | |
 | #16 | Daily reminder | M7 | |
-| #17 | Backup, export/import and settings | M7 | |
+| #17 | Backup, export/import and settings | M7 | In progress: settings page with colors and app language |

@@ -60,7 +60,7 @@ private data class Rail(val color: Color, val dashed: Boolean = false)
 fun HomeScreen(
     state: Screen.Home,
     onContinue: () -> Unit,
-    onOpenColors: () -> Unit,
+    onOpenSettings: () -> Unit,
     updateReady: Boolean = false,
     onUpdate: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -74,8 +74,8 @@ fun HomeScreen(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f),
             )
-            IconButton(onClick = onOpenColors) {
-                Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.action_colors))
+            IconButton(onClick = onOpenSettings) {
+                Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
             }
         }
 
