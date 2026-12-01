@@ -171,8 +171,15 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 )
             }
             is Screen.Lesson -> {
-                // Each sentence plays on its own, before any text is shown.
-                LaunchedEffect(s.item.sentence.id) { player.play(s.item.sentence.audio) }
+                val produce = s.item.exercise?.productive == true
+                // Each sentence plays on its own, before any text is shown; Build it and Say it play it only
+                // once answered, since hearing it first would give the answer away.
+                LaunchedEffect(s.item.sentence.id, s.index, s.revealed) {
+                    if (s.revealed == produce) player.play(s.item.sentence.audio)
+                }
+                val speech = remember { JapaneseSpeech(context) }
+                var availability by remember { mutableStateOf<SpeechAvailability?>(null) }
+                LaunchedEffect(Unit) { availability = speech.availability() }
                 BackHandler { player.stop(); model.goHome() }
                 LessonScreen(
                     state = s,
@@ -181,6 +188,11 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onPick = model::pick,
                     onNext = model::next,
                     onPickWord = model::pickWord,
+                    onBuild = model::build,
+                    onSaid = model::sayIt,
+                    onCantSpeak = { speech.release(); model.cantSpeakInLesson() },
+                    speech = speech,
+                    speechAvailability = availability,
                     onClose = { player.stop(); model.goHome() },
                     modifier = modifier,
                     onLookUp = model::lookUp,

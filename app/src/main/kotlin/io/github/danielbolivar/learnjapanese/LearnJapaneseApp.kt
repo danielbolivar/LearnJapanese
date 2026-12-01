@@ -68,7 +68,9 @@ class LearnJapaneseApp : Application() {
                 ContentBundle.load(this@LearnJapaneseApp),
                 learnerStore,
                 zone = ZoneId.systemDefault(),
-                exerciseKinds = setOf(ExerciseKind.MeaningPick, ExerciseKind.FillGap),
+                exerciseKinds = ExerciseKind.entries.toSet(),
+                // A word is known only once it was also produced (Build it or Say it), not only recognized.
+                knownNeedsProduction = true,
             )
         }
     }

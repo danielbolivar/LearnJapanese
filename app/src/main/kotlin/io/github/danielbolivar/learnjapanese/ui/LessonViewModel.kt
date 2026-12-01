@@ -8,6 +8,8 @@ import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.MeaningCheck
 import io.github.danielbolivar.learnjapanese.engine.Exercise
 import io.github.danielbolivar.learnjapanese.engine.ExerciseResult
+import io.github.danielbolivar.learnjapanese.engine.ExerciseKind
+import io.github.danielbolivar.learnjapanese.engine.RepeatVerdict
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.Path
 import io.github.danielbolivar.learnjapanese.engine.PlacementTest
@@ -63,12 +65,16 @@ sealed interface Screen {
         val exercise: Exercise? = null,
         /** The option picked in [exercise]; null until answered, or if the learner didn't know. */
         val pickedWord: Word? = null,
+        /** How a Build it or Say it went, once answered. */
+        val produced: Boolean? = null,
+        /** What the phone heard in a Say it. */
+        val heard: String? = null,
     ) : Screen {
         val item: LessonItem get() = items[index]
 
         /** Whether the meaning check or the exercise was answered right; only meaningful once [revealed]. */
         val right: Boolean
-            get() = if (item.exercise != null) pickedWord?.id == item.word.id else picked?.id == item.sentence.id
+            get() = produced ?: if (item.exercise != null) pickedWord?.id == item.word.id else picked?.id == item.sentence.id
     }
     /** The end of a lesson: say a few of its sentences out loud. Practice only; it can always be skipped. */
     data class Repeat(val sentences: List<Sentence>, val index: Int, val lessonItems: List<LessonItem>) : Screen {
@@ -297,6 +303,53 @@ class LessonViewModel(
         _screen.value = lesson.copy(revealed = true, pickedWord = word)
     }
 
+    /** The learner built [built] (tile surfaces in order) in a Build it. */
+    fun build(built: List<String>) {
+        val lesson = _screen.value as? Screen.Lesson ?: return
+        val exercise = lesson.exercise ?: return
+        if (lesson.revealed) return
+        recordProduced(lesson, exercise, exercise.isRight(built), heard = null)
+    }
+
+    /** What the phone heard in a Say it ([transcripts], its alternatives); Good and Close count as right. */
+    fun sayIt(transcripts: List<String>) {
+        val lesson = _screen.value as? Screen.Lesson ?: return
+        val exercise = lesson.exercise ?: return
+        if (lesson.revealed) return
+        viewModelScope.launch {
+            val score = withContext(Dispatchers.Default) { engine.await().scoreSayIt(exercise, transcripts) }
+            val current = _screen.value as? Screen.Lesson ?: return@launch
+            if (current.exercise !== exercise || current.revealed) return@launch
+            recordProduced(current, exercise, score.verdict != RepeatVerdict.TryAgain, heard = transcripts.firstOrNull().orEmpty())
+        }
+    }
+
+    private fun recordProduced(lesson: Screen.Lesson, exercise: Exercise, right: Boolean, heard: String?) {
+        val result = ExerciseResult(exercise.kind, exercise.sentence.id, exercise.target.id, right, now())
+        val previous = saving
+        saving = viewModelScope.launch(Dispatchers.IO) {
+            previous?.join()
+            engine.await().recordExercise(result)
+        }
+        _screen.value = lesson.copy(revealed = true, produced = right, heard = heard)
+    }
+
+    /**
+     * The learner can't speak right now (or the phone can't listen): every Say it left in this lesson becomes a
+     * Build it, and the lesson ends without Repeat.
+     */
+    fun cantSpeakInLesson() {
+        val lesson = _screen.value as? Screen.Lesson ?: return
+        repeats = emptyList()
+        val items = lesson.items.mapIndexed { i, item ->
+            if (i >= lesson.index && item.exercise == ExerciseKind.SayIt) item.copy(exercise = ExerciseKind.BuildIt) else item
+        }
+        if (items == lesson.items) return
+        val current = items[lesson.index].exercise != lesson.item.exercise
+        val updated = lesson.copy(items = items)
+        if (current && !lesson.revealed) show(updated.copy(exercise = null)) else _screen.value = updated
+    }
+
     /**
      * The learner picked what the sentence meant ([picked]), or said they don't know (null). The app grades it:
      * the right translation is Understood, anything else Didn't understand. Then the sentence is revealed.
@@ -325,7 +378,7 @@ class LessonViewModel(
         _lookup.value = null
         val next = lesson.index + 1
         if (next < lesson.items.size) {
-            show(lesson.copy(index = next, revealed = false, check = null, picked = null, exercise = null, pickedWord = null))
+            show(lesson.copy(index = next, revealed = false, check = null, picked = null, exercise = null, pickedWord = null, produced = null, heard = null))
         } else {
             // The lesson counts as finished once every sentence is answered: Repeat is never a gate,
             // so leaving during it keeps the day done.
