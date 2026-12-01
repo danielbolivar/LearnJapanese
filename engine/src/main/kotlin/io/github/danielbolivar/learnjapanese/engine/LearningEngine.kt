@@ -19,11 +19,23 @@ data class LessonItem(
     val kind: ItemKind = ItemKind.New,
 )
 
-/** Reviews first, then new words. */
-data class Lesson(val items: List<LessonItem>) {
+/**
+ * Reviews first, then new words, then [repeats]: sentences from those items to say out loud. Repeat is practice,
+ * never a gate: the lesson is finished whether or not the learner repeats anything.
+ */
+data class Lesson(
+    val items: List<LessonItem>,
+    val repeats: List<Sentence> = emptyList(),
+) {
     val newWords: List<Word> get() = items.filter { it.kind == ItemKind.New }.map { it.word }
     val reviews: Int get() = items.count { it.kind == ItemKind.Review }
+
+    /** The learner can't speak right now: the rest of the lesson goes on without Repeat. */
+    fun cantSpeakNow(): Lesson = copy(repeats = emptyList())
 }
+
+/** How many sentences a lesson ends with to repeat out loud. */
+const val REPEATS_PER_LESSON = 3
 
 /** How far the learner has come: words already heard in an answered sentence, out of the whole course. */
 data class Progress(val wordsHeard: Int, val courseWords: Int)
@@ -78,7 +90,7 @@ class LearningEngine(
             heard += word.id
             newWords++
         }
-        return Lesson(items)
+        return Lesson(items, repeats = items.takeLast(REPEATS_PER_LESSON).map { it.sentence })
     }
 
     fun recordAnswer(sentenceId: SentenceId, answer: Answer, at: Instant) {
