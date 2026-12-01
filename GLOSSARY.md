@@ -28,6 +28,15 @@ _Avoid_: pronunciation test.
 **Repeat verdict**: how close a Repeat was, from what the phone heard: **Good**, **Close** or **Try again**. It comes with a score, the share of the sentence said right. Long vowels and particles count as right however they are spelled.
 _Avoid_: pass/fail, correct/wrong, grade.
 
+**Exercise**: a short task in a lesson about one **target word** inside a sentence, with an objectively right answer: **Meaning pick**, **Fill the gap**, **Build it** or **Say it**. The answer is shown right after, whether right or wrong. Mistakes are never punished.
+_Avoid_: quiz, test, question.
+
+**Target word**: the one word an exercise practices; only its memory is graded by the exercise.
+
+**Build it**: an exercise where the learner sees a sentence's meaning and builds the Japanese sentence from word tiles.
+
+**Say it**: an exercise where the learner sees a sentence's meaning and says the Japanese sentence out loud. Unlike **Repeat**, the learner hasn't just heard it.
+
 ## Structure
 
 **Lesson**: one unit of listening the learner starts and finishes. Its length depends on its content.
