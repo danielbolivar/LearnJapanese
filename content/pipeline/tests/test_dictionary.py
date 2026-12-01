@@ -31,6 +31,8 @@ ENGLISH = [
     {"id": "2028920", "kanji": [], "kana": [kana("は")], "sense": [sense("indicates sentence topic")]},
     {"id": "9000001", "kanji": [], "kana": [kana("は", common=False)], "sense": [sense("a rare は")]},
     {"id": "1080510", "kanji": [], "kana": [kana("テレビ")], "sense": [sense("television", "TV")]},
+    {"id": "1075830", "kanji": [], "kana": [kana("タイ")], "sense": [sense("tie, necktie")]},
+    {"id": "2017560", "kanji": [], "kana": [kana("たい", common=False)], "sense": [sense("want to ... do something")]},
     {"id": "1207590", "kanji": [kanji("家")], "kana": [kana("いえ"), kana("うち")],
      "sense": [sense("house")]},
     {"id": "9000002", "kanji": [kanji("家", common=False)], "kana": [kana("け", common=False)],
@@ -134,3 +136,18 @@ def test_a_course_links_every_token_to_an_entry(jmdict):
     assert (by_id["1358280"].gloss_es, by_id["1358280"].gloss_es_source) == ("comer", "jmdict")
     assert by_id["course:です"].gloss_en == "is (polite)"
     assert by_id["name:田中"].gloss_es == "(un nombre)"
+
+
+def test_a_hiragana_lemma_prefers_a_hiragana_word_over_a_katakana_loanword(jmdict):
+    assert jmdict.lookup("たい", "たい")[0].id == "2017560"
+
+
+def test_pins_override_the_lookup_or_fall_back_to_the_course(jmdict):
+    words = [course_word(1, "此れ", "これ", "これ", "this", "esto"), course_word(2, "は", "は", "わ", "(topic)", "(tema)")]
+    sentence = BundleSentence("s1", 2, "これは", "", "", [BundleToken("此れ", "これ", "此れ"), BundleToken("は", "わ", "は")],
+                              "s1.opus", "s1.slow.opus")
+
+    entries, [linked] = course_entries(jmdict, words, [sentence], pins={"此れ": "1080510", "は": "none"})
+
+    assert [t.entry_id for t in linked.tokens] == ["1080510", "course:は"]
+    assert entries[0].headword == "これ"

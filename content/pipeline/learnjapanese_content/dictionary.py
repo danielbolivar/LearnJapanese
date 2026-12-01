@@ -98,9 +98,11 @@ class Jmdict:
         by_kana = []
         for wid in self._by_kana.get(to_hiragana(lemma), []):
             kana = next(k for k in self._words[wid]["kana"] if to_hiragana(k["text"]) == to_hiragana(lemma))
-            by_kana.append(Candidate(wid, None, to_hiragana(kana["text"]), kana["common"], False))
-        # A lemma written in kana most likely means a word usually written in kana (the particle は, not 歯).
-        by_kana.sort(key=lambda c: (not self._written_in_kana(c.id), not c.common))
+            by_kana.append(Candidate(wid, None, kana["text"], kana["common"], False))
+        # A lemma written in kana most likely means a word written the same way: the particle は, not 歯,
+        # and the ending たい, not the loanword タイ (tie).
+        by_kana.sort(key=lambda c: (c.kana != lemma, not self._written_in_kana(c.id), not c.common))
+        by_kana = [replace(c, kana=to_hiragana(c.kana)) for c in by_kana]
         return _common_first(exact) + by_kana + _common_first(loose)
 
     def _written_in_kana(self, wid: str) -> bool:
@@ -115,8 +117,13 @@ class Jmdict:
         candidates = self.lookup(lemma, reading)
         if not candidates:
             return None
-        wid = candidates[0].id
-        headword, kana = lemma, to_hiragana(reading)
+        return self.entry_by_id(candidates[0].id, lemma, reading, ai_spanish)
+
+    def entry_by_id(self, wid: str, headword: str, reading: str, ai_spanish: AiSpanish | None = None) -> BundleEntry:
+        """The bundle entry for JMdict word `wid`, shown as `headword` and read as `reading`."""
+        if wid not in self._words:
+            raise ValueError(f"JMdict has no word {wid} ({headword})")
+        kana = to_hiragana(reading)
         gloss_en = _glosses(self._words[wid], "eng")
         if wid in self._spanish:
             gloss_es, source = self._spanish[wid], "jmdict"
@@ -143,7 +150,7 @@ def _load(path: Path) -> list[dict[str, Any]]:
 
 
 def course_entries(
-    jmdict: Jmdict, words: list[BundleWord], sentences: list[BundleSentence],
+    jmdict: Jmdict, words: list[BundleWord], sentences: list[BundleSentence], pins: dict[str, str] | None = None,
 ) -> tuple[list[BundleEntry], list[BundleSentence]]:
     """Dictionary entries for a course, and its sentences with every token linked to one.
 
@@ -151,12 +158,22 @@ def course_entries(
     Spanish comes from JMdict, else from the course's own reviewed meaning. A word JMdict lacks gets
     an entry made from the course meanings. Tokens outside the course (people's names) get a name entry.
     Entries have no audio yet: the caller voices them.
+
+    `pins` maps a word id to the JMdict id it means, for words the lookup gets wrong (the ending ます is
+    not "mass"), or to "none" when no JMdict sense fits and the course meanings are better.
     """
+    pins = pins or {}
     entries: dict[str, BundleEntry] = {}
     by_word: dict[str, str] = {}
     for w in words:
         spanish = lambda _h, _r, _en, w=w: w.meaning_es  # noqa: E731
-        entry = jmdict.entry_for(w.id, w.reading, spanish) or jmdict.entry_for(w.display, w.reading, spanish)
+        pin = pins.get(w.id)
+        if pin == "none":
+            entry = None
+        elif pin:
+            entry = jmdict.entry_by_id(pin, w.display, w.reading, spanish)
+        else:
+            entry = jmdict.entry_for(w.id, w.reading, spanish) or jmdict.entry_for(w.display, w.reading, spanish)
         if entry is None:
             entry = BundleEntry(id=f"course:{w.id}", headword=w.display, reading=to_hiragana(w.reading),
                                 gloss_en=w.meaning_en, gloss_es=w.meaning_es, gloss_es_source="ai")

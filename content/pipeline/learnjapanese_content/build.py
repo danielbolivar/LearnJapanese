@@ -17,6 +17,8 @@ from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
+import yaml
+
 from .bundle import Bundle, Credit, write_bundle
 from .course import load_course
 from .dictionary import JMDICT_CREDIT, Jmdict, course_entries
@@ -50,7 +52,9 @@ def main(argv: list[str] | None = None) -> int:
     credits = list(TEXT_CREDITS)
     sentences, entries = course.sentences, []
     if opts.jmdict_eng:
-        entries, sentences = course_entries(Jmdict(opts.jmdict_eng, opts.jmdict_spa), course.words, course.sentences)
+        source = yaml.safe_load(opts.course.read_text(encoding="utf-8"))
+        pins = {w["id"]: str(w["jmdict"]) for w in source["words"] if "jmdict" in w}
+        entries, sentences = course_entries(Jmdict(opts.jmdict_eng, opts.jmdict_spa), course.words, course.sentences, pins)
         credits.append(JMDICT_CREDIT)
         sources = {e.gloss_es_source for e in entries}
         print(f"{len(entries)} dictionary entries; Spanish from: " +
