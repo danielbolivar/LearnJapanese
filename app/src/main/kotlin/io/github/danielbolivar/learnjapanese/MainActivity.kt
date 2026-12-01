@@ -148,7 +148,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     modifier = modifier,
                 )
             }
-            is Screen.LessonDone -> LessonDoneScreen(s, onHome = model::goHome, modifier = modifier)
+            is Screen.LessonDone -> LessonDoneScreen(s, onKeepGoing = model::keepGoing, onHome = model::goHome, modifier = modifier)
         }
     }
 }

@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
+import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 
 /** How a piece of the line looks: travelled (solid) or still ahead (dashed). */
@@ -104,7 +105,9 @@ fun HomeScreen(
 private fun Line(state: Screen.Home, preview: List<LessonItem>, onContinue: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val heard = state.progress?.wordsHeard ?: 0
-    val ahead = (state.progress?.courseWords ?: 0) - heard - preview.size
+    val newWords = preview.filter { it.kind == ItemKind.New }.map { it.word }
+    val reviews = preview.count { it.kind == ItemKind.Review }
+    val ahead = (state.progress?.courseWords ?: 0) - heard - newWords.size
     val travelled = Rail(colors.onBackground)
     val current = Rail(colors.primary)
     val future = Rail(colors.outlineVariant, dashed = true)
@@ -146,21 +149,31 @@ private fun Line(state: Screen.Home, preview: List<LessonItem>, onContinue: () -
                 Text(stringResource(R.string.home_all_done), fontSize = 18.sp, fontWeight = FontWeight.Bold)
             } else {
                 Text(
-                    pluralStringResource(R.plurals.home_new_words, preview.size, preview.size),
+                    if (newWords.isNotEmpty()) {
+                        pluralStringResource(R.plurals.home_new_words, newWords.size, newWords.size)
+                    } else {
+                        pluralStringResource(R.plurals.home_reviews_only, reviews, reviews)
+                    },
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    preview.take(3).forEach { item ->
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(item.newWord.reading, fontSize = 11.sp, color = colors.onSurfaceVariant)
-                            Text(item.newWord.lemma, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                if (newWords.isNotEmpty()) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        newWords.take(3).forEach { word ->
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(word.reading, fontSize = 11.sp, color = colors.onSurfaceVariant)
+                                Text(word.lemma, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                            }
                         }
                     }
                 }
-                if (preview.size > 3) {
+                val more = newWords.size - 3
+                if (more > 0 || (newWords.isNotEmpty() && reviews > 0)) {
                     Text(
-                        stringResource(R.string.home_more_words, preview.size - 3),
+                        listOfNotNull(
+                            if (more > 0) stringResource(R.string.home_more_words, more) else null,
+                            if (newWords.isNotEmpty() && reviews > 0) pluralStringResource(R.plurals.home_plus_reviews, reviews, reviews) else null,
+                        ).joinToString(" · "),
                         fontSize = 13.sp,
                         color = colors.onSurfaceVariant,
                     )

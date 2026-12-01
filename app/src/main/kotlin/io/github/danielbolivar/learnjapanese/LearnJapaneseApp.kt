@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import java.time.ZoneId
 import java.util.concurrent.atomic.AtomicBoolean
 
 class LearnJapaneseApp : Application() {
@@ -61,7 +62,9 @@ class LearnJapaneseApp : Application() {
         checkForUpdates()
         // Also covers settings restored from a backup on a new phone.
         DailyReminder.schedule(this)
-        engine = scope.async { LearningEngine(ContentBundle.load(this@LearnJapaneseApp), learnerStore) }
+        engine = scope.async {
+            LearningEngine(ContentBundle.load(this@LearnJapaneseApp), learnerStore, zone = ZoneId.systemDefault())
+        }
     }
 
     private companion object {
