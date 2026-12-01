@@ -2,6 +2,7 @@ package io.github.danielbolivar.learnjapanese
 
 import android.app.Application
 import android.os.SystemClock
+import io.github.danielbolivar.learnjapanese.audio.AudioPacks
 import io.github.danielbolivar.learnjapanese.data.ContentBundle
 import io.github.danielbolivar.learnjapanese.data.DeviceLearnerStore
 import io.github.danielbolivar.learnjapanese.engine.ExerciseKind
@@ -52,6 +53,23 @@ class LearnJapaneseApp : Application() {
         }
     }
 
+    /** Audio that downloads once instead of shipping in the APK (ADR 0006). */
+    val audioPacks: AudioPacks by lazy { AudioPacks(this) }
+
+    private val syncingAudio = AtomicBoolean(false)
+
+    /** Downloads the audio packs not yet on the phone; at start and each time the learner comes back. */
+    fun syncAudio() {
+        if (!syncingAudio.compareAndSet(false, true)) return
+        scope.launch {
+            try {
+                audioPacks.sync()
+            } finally {
+                syncingAudio.set(false)
+            }
+        }
+    }
+
     /** The learner's history on this phone; the engine and export/import share it. */
     val learnerStore: DeviceLearnerStore by lazy { DeviceLearnerStore(this) }
 
@@ -61,6 +79,7 @@ class LearnJapaneseApp : Application() {
     override fun onCreate() {
         super.onCreate()
         checkForUpdates()
+        syncAudio()
         // Also covers settings restored from a backup on a new phone.
         DailyReminder.schedule(this)
         engine = scope.async {

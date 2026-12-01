@@ -3,6 +3,7 @@
     <string name="app_name">LearnJapanese</string>
     <string name="home_tagline">Listen. Understand a little more every day.</string>
     <string name="action_continue">Continue</string>
+    <string name="home_audio_downloading">Downloading the audio of later lessons: %1$d%%</string>
     <string name="action_update">Install the new version</string>
     <string name="home_all_done">You have heard every sentence available for now.</string>
     <string name="action_replay">Play again</string>

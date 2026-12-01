@@ -32,6 +32,21 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         if: env.HAS_KEY == 'true'
+      - name: Move the audio of later lessons into packs (ADR 0006)
+        if: env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 content/pipeline/learnjapanese_content/packs.py --content app/src/main/assets/content --out "$RUNNER_TEMP/packs"
+          # One prerelease holds every pack; it is never "latest", so the app updater ignores it.
+          gh release view audio-packs > /dev/null 2>&1 || gh release create audio-packs --prerelease --latest=false \
+            --title "Audio packs" --notes "Audio the app downloads once (ADR 0006). Not an app version; install the latest LearnJapanese release instead." \
+            --target "${{ github.sha }}"
+          existing=$(gh release view audio-packs --json assets --jq '.assets[].name')
+          for zip in "$RUNNER_TEMP"/packs/*.zip; do
+            name=$(basename "$zip")
+            grep -qxF "$name" <<< "$existing" || gh release upload audio-packs "$zip"
+          done
       - name: Build signed release APK
         if: env.HAS_KEY == 'true'
         env:

@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.danielbolivar.learnjapanese.audio.AudioPacks
 import io.github.danielbolivar.learnjapanese.audio.SentencePlayer
 import io.github.danielbolivar.learnjapanese.data.DeviceLearnerStore
 import io.github.danielbolivar.learnjapanese.reminder.DailyReminder
@@ -62,6 +63,7 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         // Coming back to the app is a good moment to look for a newer version.
         (application as LearnJapaneseApp).checkForUpdates()
+        (application as LearnJapaneseApp).syncAudio()
     }
 
     override fun onStop() {
@@ -194,6 +196,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
             is Screen.Home -> {
                 val confirmation by AppUpdater.confirmation.collectAsStateWithLifecycle()
                 val downloadedUpdate by AppUpdater.ready.collectAsStateWithLifecycle()
+                val audioDownload by AudioPacks.progress.collectAsStateWithLifecycle()
                 var updateAsked by remember { mutableStateOf(false) }
                 // After a tap, Android's confirmation opens as soon as the install session asks for it.
                 LaunchedEffect(confirmation, updateAsked) {
@@ -210,6 +213,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onOpenPodcast = { page = Page.Podcast },
                     onOpenProgress = model::openProgress,
                     updateReady = confirmation != null || downloadedUpdate,
+                    audioDownload = audioDownload,
                     onUpdate = {
                         val intent = confirmation
                         if (intent != null) {

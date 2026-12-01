@@ -34,6 +34,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -53,6 +54,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
+import io.github.danielbolivar.learnjapanese.audio.AudioPacks
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 
@@ -72,6 +74,7 @@ fun HomeScreen(
     onOpenPodcast: () -> Unit = {},
     updateReady: Boolean = false,
     onUpdate: () -> Unit = {},
+    audioDownload: AudioPacks.Progress? = null,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize().padding(horizontal = 22.dp)) {
@@ -100,6 +103,16 @@ fun HomeScreen(
             }
         }
 
+        if (audioDownload != null && audioDownload.total > 0) {
+            // The audio of later lessons arrives once after installing; the first lessons already have theirs.
+            val share = audioDownload.done.toFloat() / audioDownload.total
+            Text(
+                stringResource(R.string.home_audio_downloading, (share * 100).toInt()),
+                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            LinearProgressIndicator(progress = { share }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 16.dp))
+        }
         if (updateReady) {
             // A newer version is downloaded and Android needs a tap to install it.
             OutlinedButton(onClick = onUpdate, modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp).height(56.dp)) {
