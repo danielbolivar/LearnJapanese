@@ -5,10 +5,14 @@ import androidx.lifecycle.viewModelScope
 import io.github.danielbolivar.learnjapanese.engine.Answer
 import io.github.danielbolivar.learnjapanese.engine.LearningEngine
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
+import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.Progress
+import io.github.danielbolivar.learnjapanese.engine.Word
+import io.github.danielbolivar.learnjapanese.engine.WordId
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -27,7 +31,12 @@ sealed interface Screen {
     data class Lesson(val items: List<LessonItem>, val index: Int, val revealed: Boolean) : Screen {
         val item: LessonItem get() = items[index]
     }
-    data class LessonDone(val newWords: Int) : Screen
+    /** [nowKnown] is null until the last answer is saved and the known words are counted again. */
+    data class LessonDone(
+        val newWords: List<Word>,
+        val reviews: Int,
+        val nowKnown: List<Word>? = null,
+    ) : Screen
 }
 
 /** Thin state holder over the learning engine. The clock lives here, at the edge, never in the engine. */
@@ -40,6 +49,9 @@ class LessonViewModel(
 
     /** The last answer still being saved; Home waits for it so its preview is up to date. */
     private var saving: Job? = null
+
+    /** Words known when the current lesson started, to tell which ones became known during it. */
+    private var knownAtStart: Deferred<Set<WordId>>? = null
 
     init {
         loadHome()
@@ -60,7 +72,35 @@ class LessonViewModel(
     fun startLesson() {
         val home = _screen.value as? Screen.Home ?: return
         val items = home.preview ?: return
+        begin(items)
+    }
+
+    /** From the end-of-lesson screen straight into the next lesson; Home if there is nothing left. */
+    fun keepGoing() {
+        if (_screen.value !is Screen.LessonDone) return
+        _screen.value = Screen.Home()
+        viewModelScope.launch {
+            saving?.join()
+            val (lesson, progress) = withContext(Dispatchers.IO) {
+                val e = engine.await()
+                e.nextLesson(now()) to e.progress()
+            }
+            if (_screen.value !is Screen.Home) return@launch
+            if (lesson.items.isEmpty()) {
+                _screen.value = Screen.Home(preview = lesson.items, progress = progress)
+            } else {
+                begin(lesson.items)
+            }
+        }
+    }
+
+    private fun begin(items: List<LessonItem>) {
         if (items.isEmpty()) return
+        val previous = saving
+        knownAtStart = viewModelScope.async(Dispatchers.IO) {
+            previous?.join()
+            engine.await().knownWords()
+        }
         _screen.value = Screen.Lesson(items, index = 0, revealed = false)
     }
 
@@ -84,7 +124,26 @@ class LessonViewModel(
         _screen.value = if (next < lesson.items.size) {
             lesson.copy(index = next, revealed = false)
         } else {
-            Screen.LessonDone(newWords = lesson.items.size)
+            finished(lesson.items)
+        }
+    }
+
+    private fun finished(items: List<LessonItem>) {
+        val done = Screen.LessonDone(
+            newWords = items.filter { it.kind == ItemKind.New }.map { it.word },
+            reviews = items.count { it.kind == ItemKind.Review },
+        )
+        _screen.value = done
+        val before = knownAtStart
+        viewModelScope.launch {
+            saving?.join()
+            val nowKnown = withContext(Dispatchers.IO) {
+                val e = engine.await()
+                val known = e.knownWords() - (before?.await() ?: emptySet())
+                // Words of this lesson first, in the order they were heard.
+                items.map { it.word }.distinct().filter { it.id in known }
+            }
+            if (_screen.value == done) _screen.value = done.copy(nowKnown = nowKnown)
         }
     }
 

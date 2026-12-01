@@ -13,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import java.time.ZoneId
 import java.util.concurrent.atomic.AtomicBoolean
 
 class LearnJapaneseApp : Application() {
@@ -55,7 +56,13 @@ class LearnJapaneseApp : Application() {
     override fun onCreate() {
         super.onCreate()
         checkForUpdates()
-        engine = scope.async { LearningEngine(ContentBundle.load(this@LearnJapaneseApp), DeviceLearnerStore(this@LearnJapaneseApp)) }
+        engine = scope.async {
+            LearningEngine(
+                ContentBundle.load(this@LearnJapaneseApp),
+                DeviceLearnerStore(this@LearnJapaneseApp),
+                zone = ZoneId.systemDefault(),
+            )
+        }
     }
 
     private companion object {

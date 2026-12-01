@@ -18,7 +18,7 @@ class LearningEngineTest {
         ),
     )
 
-    private fun newWords(lesson: Lesson) = lesson.items.map { it.newWord.lemma }
+    private fun newWords(lesson: Lesson) = lesson.items.map { it.word.lemma }
     private fun sentenceIds(lesson: Lesson) = lesson.items.map { it.sentence.id.value }
 
     @Test
