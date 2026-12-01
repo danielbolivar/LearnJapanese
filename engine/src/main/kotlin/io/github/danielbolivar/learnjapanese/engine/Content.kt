@@ -6,6 +6,9 @@ value class WordId(val value: String)
 @JvmInline
 value class SentenceId(val value: String)
 
+@JvmInline
+value class EntryId(val value: String)
+
 /** An entry in the frequency list. `rank` 1 is the most frequent word of spoken Japanese. */
 data class Word(
     val id: WordId,
@@ -18,11 +21,28 @@ data class Word(
     val frequencyShare: Double = 0.0,
 )
 
-/** One token of a sentence as it is shown on reveal. `wordId` is null for tokens outside the frequency list. */
+/**
+ * One token of a sentence as it is shown on reveal. `wordId` is null for tokens outside the frequency list;
+ * `entryId` is its dictionary entry, null only for punctuation (and in bundles made before the dictionary).
+ */
 data class Token(
     val surface: String,
     val reading: String,
     val wordId: WordId?,
+    val entryId: EntryId? = null,
+)
+
+/** A dictionary entry (JMdict, with Spanish glosses from JMdict or AI-filled). */
+data class DictionaryEntry(
+    val id: EntryId,
+    /** The spelling shown to the learner. */
+    val headword: String,
+    /** Reading in kana. */
+    val reading: String,
+    /** Meaning per app language code ("es", "en"). */
+    val glosses: Map<String, String>,
+    /** Audio file name inside the content bundle: the word said on its own. Null if the bundle has none. */
+    val audio: String?,
 )
 
 data class Sentence(
@@ -46,4 +66,7 @@ interface ContentSource {
 
     /** All sentences, in the bundle's order. */
     fun sentences(): List<Sentence>
+
+    /** Dictionary entries the tokens point to. Empty for bundles made before the dictionary. */
+    fun entries(): List<DictionaryEntry> = emptyList()
 }
