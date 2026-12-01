@@ -5,9 +5,13 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
+import kotlin.random.Random
 
-/** Why a sentence is in a lesson: to teach its [LessonItem.word] for the first time, or to bring it back. */
-enum class ItemKind { New, Review }
+/**
+ * Why a sentence is in a lesson: to teach its [LessonItem.word] for the first time, to bring it back, or to
+ * check a word taught earlier in the same lesson (a quick retrieval a few items later).
+ */
+enum class ItemKind { New, Review, Check }
 
 /**
  * One sentence of a lesson. For [ItemKind.New] every other word in it has been heard already and [word]
@@ -17,6 +21,8 @@ data class LessonItem(
     val sentence: Sentence,
     val word: Word,
     val kind: ItemKind = ItemKind.New,
+    /** The exercise to do with [word] in [sentence]; null means listen and pass the meaning check. */
+    val exercise: ExerciseKind? = null,
 )
 
 /**
@@ -25,7 +31,7 @@ data class LessonItem(
  */
 data class Lesson(
     val items: List<LessonItem>,
-    val repeats: List<Sentence> = items.takeLast(REPEATS_PER_LESSON).map { it.sentence },
+    val repeats: List<Sentence> = items.filter { it.kind != ItemKind.Check }.takeLast(REPEATS_PER_LESSON).map { it.sentence },
 ) {
     val newWords: List<Word> get() = items.filter { it.kind == ItemKind.New }.map { it.word }
     val reviews: Int get() = items.count { it.kind == ItemKind.Review }
@@ -55,7 +61,13 @@ data class Progress(
  * word in it. "Understood" counts as good for all of them; "Didn't understand" counts as again for the
  * words in it the learner doesn't know yet (or, if all are known, for the weakest one), and as good for the rest.
  *
+ * Exercises ([exercise], [recordExercise]) grade only their target word: right is good, wrong is again.
+ *
  * @param zone where "a different day" is measured for the known-word rule (the phone's time zone).
+ * @param exerciseKinds the exercises the app can show. Due reviews become one of them, picked by how strong the
+ *   word's memory is, and each new word is checked again a few items later. Empty: reviews are listened to.
+ * @param knownNeedsProduction a known word must also have been recalled right in a productive exercise
+ *   (Build it or Say it). Off until the app offers productive exercises.
  */
 class LearningEngine(
     private val content: ContentSource,
@@ -64,11 +76,14 @@ class LearningEngine(
     private val maxReviewsPerLesson: Int = 10,
     private val maxItemsPerLesson: Int = 15,
     private val zone: ZoneId = ZoneOffset.UTC,
+    private val knownNeedsProduction: Boolean = false,
+    private val exerciseKinds: Set<ExerciseKind> = emptySet(),
 ) {
     private val sentencesById by lazy { content.sentences().associateBy { it.id } }
     private val wordsById by lazy { content.words().associateBy { it.id } }
     private val repeatScorer by lazy { RepeatScorer(content) }
     private val dictionary = Dictionary(content)
+    private val exerciseMaker = ExerciseMaker(content)
 
     fun nextLesson(at: Instant): Lesson {
         val memory = replay()
@@ -99,8 +114,55 @@ class LearningEngine(
             heard += word.id
             newWords++
         }
-        return Lesson(items)
+        return if (exerciseKinds.isEmpty()) Lesson(items) else Lesson(withExercises(items, memory, used))
     }
+
+    /**
+     * Reviews become exercises picked by memory strength, reviews and new words alternate, and each new word comes
+     * back as a [ItemKind.Check] [CHECK_GAP] items after it was taught.
+     */
+    private fun withExercises(
+        items: List<LessonItem>,
+        memory: Map<WordId, WordState>,
+        used: MutableSet<SentenceId>,
+    ): List<LessonItem> {
+        val reviews = items.filter { it.kind == ItemKind.Review }
+            .map { it.copy(exercise = available(stepFor(memory.getValue(it.word.id)))) }
+        val news = items.filter { it.kind == ItemKind.New }
+        val mixed = mutableListOf<LessonItem>()
+        for (i in 0 until maxOf(reviews.size, news.size)) {
+            reviews.getOrNull(i)?.let(mixed::add)
+            news.getOrNull(i)?.let(mixed::add)
+        }
+        // Checks go in from the last new word back, so earlier positions don't move.
+        news.withIndex().reversed().forEach { (n, item) ->
+            // Words heard by the time of the check: before the lesson, plus this lesson's new words up to this one.
+            val heard = memory.keys + news.take(n + 1).map { it.word.id }
+            val sentence = content.sentences()
+                .firstOrNull { it.id !in used && item.word.id in it.wordIds && heard.containsAll(it.wordIds) }
+                ?: item.sentence
+            used += sentence.id
+            val kind = available(if (n % 2 == 0) ExerciseKind.MeaningPick else ExerciseKind.FillGap)
+            val at = minOf(mixed.indexOf(item) + 1 + CHECK_GAP, mixed.size)
+            mixed.add(at, LessonItem(sentence, item.word, ItemKind.Check, kind))
+        }
+        return mixed
+    }
+
+    /** The exercise a word is ready for: the stronger its memory, the closer to producing it. */
+    private fun stepFor(state: WordState): ExerciseKind {
+        val stability = state.memory?.stability ?: 0.0
+        return when {
+            state.failedLast || stability < 1.0 -> ExerciseKind.MeaningPick
+            stability < 4.0 -> ExerciseKind.FillGap
+            stability < 14.0 -> ExerciseKind.BuildIt
+            else -> ExerciseKind.SayIt
+        }
+    }
+
+    /** [wanted] if the app offers it, else the hardest offered one below it, else the easiest offered. */
+    private fun available(wanted: ExerciseKind): ExerciseKind =
+        exerciseKinds.filter { it <= wanted }.maxOrNull() ?: exerciseKinds.min()
 
     /** A fresh placement test over the path (see [PlacementTest]); pass its result to [applyPlacement]. */
     fun placementTest(): PlacementTest {
@@ -139,6 +201,30 @@ class LearningEngine(
     fun scoreRepeat(sentenceId: SentenceId, transcripts: List<String>): RepeatScore {
         val sentence = requireNotNull(sentencesById[sentenceId]) { "Unknown sentence $sentenceId" }
         return repeatScorer.score(sentence, transcripts)
+    }
+
+    /**
+     * An exercise of [kind] about [wordId] in [sentenceId]. Wrong options come from words the learner has heard;
+     * [random] shuffles options and tiles.
+     */
+    fun exercise(kind: ExerciseKind, sentenceId: SentenceId, wordId: WordId, random: Random = Random.Default): Exercise {
+        val sentence = requireNotNull(sentencesById[sentenceId]) { "Unknown sentence $sentenceId" }
+        val word = requireNotNull(wordsById[wordId]) { "Unknown word $wordId" }
+        return exerciseMaker.make(kind, sentence, word, replay().keys, random)
+    }
+
+    /** The meaning check after hearing [sentenceId]; log its [MeaningCheck.answerFor] with [recordAnswer]. */
+    fun meaningCheck(sentenceId: SentenceId, random: Random = Random.Default): MeaningCheck {
+        val sentence = requireNotNull(sentencesById[sentenceId]) { "Unknown sentence $sentenceId" }
+        return meaningCheckFor(sentence, content.sentences(), random)
+    }
+
+    /** How a Say it attempt went, scored like Repeat. Good and Close count as right. */
+    fun scoreSayIt(exercise: Exercise, transcripts: List<String>): RepeatScore =
+        repeatScorer.score(exercise.sentence, transcripts)
+
+    fun recordExercise(result: ExerciseResult) {
+        store.appendExerciseResult(result)
     }
 
     /** The dictionary entry of a tapped token and where the learner stands with it; null for punctuation. */
@@ -208,6 +294,9 @@ class LearningEngine(
 
     private companion object {
         const val ZIPF_VOCABULARY = 20_000
+
+        /** How many items after a new word its in-lesson check comes. */
+        const val CHECK_GAP = 3
     }
 
     /** Records a finished lesson on the local date it is in [zone] at [at]; that date never moves afterwards. */
@@ -228,10 +317,20 @@ class LearningEngine(
     private fun Sentence.teachesOnly(newWord: WordId, heard: Set<WordId>): Boolean =
         newWord in wordIds && (wordIds - heard) == setOf(newWord)
 
-    /** Rebuilds every word's memory from the answer log, in time order. */
+    /** Rebuilds every word's memory from the answer log and exercise results, in time order. */
     private fun replay(): Map<WordId, WordState> {
         val states = linkedMapOf<WordId, WordState>()
-        for (record in store.answers().sortedBy { it.at }) {
+        val events: List<Pair<Instant, Any>> =
+            (store.answers().map { it.at to it } + store.exerciseResults().map { it.at to it }).sortedBy { it.first }
+        for ((_, event) in events) {
+            if (event is ExerciseResult) {
+                if (event.wordId !in wordsById || event.sentenceId !in sentencesById) continue
+                val day = event.at.atZone(zone).toLocalDate()
+                states.getOrPut(event.wordId) { WordState(knownNeedsProduction) }
+                    .review(if (event.right) Grade.Good else Grade.Again, event.sentenceId, day, event.at, produced = event.kind.productive)
+                continue
+            }
+            val record = event as AnswerRecord
             val sentence = sentencesById[record.sentenceId] ?: continue
             val words = sentence.wordIds.filter { it in wordsById }
             if (words.isEmpty()) continue
@@ -246,7 +345,7 @@ class LearningEngine(
             }
             val day = record.at.atZone(zone).toLocalDate()
             for (wordId in words) {
-                val state = states.getOrPut(wordId) { WordState() }
+                val state = states.getOrPut(wordId) { WordState(knownNeedsProduction) }
                 state.review(if (wordId in failed) Grade.Again else Grade.Good, sentence.id, day, record.at)
             }
         }
@@ -255,27 +354,34 @@ class LearningEngine(
 }
 
 /** What the engine remembers about one word while replaying the answer log. */
-private class WordState {
+private class WordState(private val needsProduction: Boolean) {
     var memory: Memory? = null
         private set
     private var lastReview: Instant = Instant.EPOCH
     private val sentencesUnderstood = mutableSetOf<SentenceId>()
     private val daysUnderstood = mutableSetOf<LocalDate>()
     private var failsInARow = 0
+    val failedLast: Boolean get() = failsInARow > 0
+    private var producedRight = false
     val timesHeard = mutableMapOf<SentenceId, Int>()
     var known = false
         private set
 
-    fun review(grade: Grade, sentence: SentenceId, day: LocalDate, at: Instant) {
+    fun review(grade: Grade, sentence: SentenceId, day: LocalDate, at: Instant, produced: Boolean = false) {
         val current = memory
         memory = if (current == null) Fsrs.first(grade) else Fsrs.review(current, grade, daysBetween(lastReview, at))
         lastReview = at
         timesHeard[sentence] = (timesHeard[sentence] ?: 0) + 1
         if (grade == Grade.Good) {
             failsInARow = 0
+            if (produced) producedRight = true
             sentencesUnderstood += sentence
             daysUnderstood += day
-            if (sentencesUnderstood.size >= 3 && daysUnderstood.size >= 3 && Fsrs.intervalDays(memory!!) >= 21) known = true
+            if (sentencesUnderstood.size >= 3 && daysUnderstood.size >= 3 && Fsrs.intervalDays(memory!!) >= 21 &&
+                (producedRight || !needsProduction)
+            ) {
+                known = true
+            }
         } else {
             failsInARow++
             if (failsInARow >= 2) known = false

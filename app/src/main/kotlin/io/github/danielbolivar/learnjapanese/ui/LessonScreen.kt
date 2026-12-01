@@ -4,6 +4,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -11,6 +13,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -20,7 +30,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -38,11 +47,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
-import io.github.danielbolivar.learnjapanese.engine.Answer
+import io.github.danielbolivar.learnjapanese.engine.Sentence
+import io.github.danielbolivar.learnjapanese.engine.Exercise
+import io.github.danielbolivar.learnjapanese.engine.ExerciseKind
+import io.github.danielbolivar.learnjapanese.engine.Word
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.Token
@@ -57,13 +68,15 @@ fun LessonScreen(
     state: Screen.Lesson,
     onReplay: () -> Unit,
     onSlow: () -> Unit,
-    onReveal: () -> Unit,
-    onAnswer: (Answer) -> Unit,
+    onPick: (Sentence?) -> Unit,
+    onNext: () -> Unit,
+    onPickWord: (Word?) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     onLookUp: (Token) -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
+    val language = appLanguage()
     Column(modifier = modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) {
@@ -78,50 +91,162 @@ fun LessonScreen(
         }
 
         Column(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
+            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
         ) {
-            if (state.revealed) {
+            if (state.item.exercise != null) {
+                state.exercise?.let { ExerciseBody(it, state.revealed, state.pickedWord, onReplay, onSlow, onPickWord, onLookUp) }
+            } else if (state.revealed) {
+                CheckFeedback(right = state.right, translation = state.item.sentence.translations[language].orEmpty())
                 Revealed(state.item, onLookUp)
             } else {
-                Text(
-                    stringResource(R.string.lesson_listen_prompt),
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                )
+                Text(stringResource(R.string.check_prompt), fontSize = 22.sp, fontWeight = FontWeight.Bold)
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                FilledIconButton(
-                    onClick = onReplay,
-                    colors = IconButtonDefaults.filledIconButtonColors(containerColor = colors.onBackground, contentColor = colors.background),
-                    modifier = Modifier.size(width = 64.dp, height = 56.dp),
-                ) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.action_replay), modifier = Modifier.size(28.dp))
-                }
-                // Word group by word group, with pauses: helps hear where each word ends.
-                OutlinedButton(onClick = onSlow, modifier = Modifier.height(56.dp)) {
-                    Text(stringResource(R.string.action_slow), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            if (state.item.exercise == null) PlayRow(onReplay, onSlow)
+            if (!state.revealed && state.item.exercise == null) {
+                Text(stringResource(R.string.check_hint), fontSize = 15.sp, color = colors.onSurfaceVariant)
+                state.check?.let { check ->
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        check.options.forEach { option ->
+                            OutlinedButton(
+                                onClick = { onPick(option) },
+                                shape = RoundedCornerShape(20.dp),
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
+                            ) {
+                                Text(
+                                    option.translations[language].orEmpty(),
+                                    fontSize = 17.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
 
         if (state.revealed) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedButton(onClick = { onAnswer(Answer.NotUnderstood) }, modifier = Modifier.weight(1f).height(64.dp)) {
-                    Text(stringResource(R.string.action_not_understood), fontSize = 17.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                }
-                Button(onClick = { onAnswer(Answer.Understood) }, modifier = Modifier.weight(1f).height(64.dp)) {
-                    Text(stringResource(R.string.action_understood), fontSize = 17.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                }
+            Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(64.dp)) {
+                Text(stringResource(R.string.action_keep_going), fontSize = 17.sp, fontWeight = FontWeight.Bold)
             }
         } else {
-            Button(
-                onClick = onReveal,
-                colors = ButtonDefaults.buttonColors(containerColor = colors.onBackground, contentColor = colors.background),
-                modifier = Modifier.fillMaxWidth().height(64.dp),
-            ) {
-                Text(stringResource(R.string.action_reveal), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            // Guessing is fine, but saying so is honest: it counts as not understood.
+            val ready = if (state.item.exercise != null) state.exercise != null else state.check != null
+            TextButton(onClick = { if (state.item.exercise != null) onPickWord(null) else onPick(null) }, enabled = ready, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                Text(stringResource(R.string.action_dont_know), fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
+        }
+    }
+}
+
+/**
+ * A Meaning pick or Fill the gap: hear the sentence, pick one of four words. Once answered, the right option is
+ * marked, a wrong pick is shown calmly, and the whole sentence is revealed.
+ */
+@Composable
+private fun ExerciseBody(
+    exercise: Exercise,
+    answered: Boolean,
+    picked: Word?,
+    onReplay: () -> Unit,
+    onSlow: () -> Unit,
+    onPickWord: (Word?) -> Unit,
+    onLookUp: (Token) -> Unit,
+) {
+    val language = appLanguage()
+    val colors = MaterialTheme.colorScheme
+    val target = exercise.target
+    if (answered) {
+        val right = picked?.id == target.id
+        CheckFeedback(
+            right = right,
+            translation = "${target.lemma} (${target.reading}) · ${target.meanings[language].orEmpty()}",
+            wrongTitle = stringResource(R.string.exercise_wrong_title),
+        )
+        Furigana(exercise.sentence.tokens, highlight = { it.wordId == target.id }, onTap = onLookUp)
+        Text(exercise.sentence.translations[language].orEmpty(), fontSize = 19.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+        PlayRow(onReplay, onSlow)
+        return
+    }
+    when (exercise.kind) {
+        ExerciseKind.FillGap -> {
+            Text(stringResource(R.string.exercise_gap_prompt), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            PlayRow(onReplay, onSlow)
+            Furigana(exercise.sentence.tokens, highlight = { false }, gap = exercise.gap)
+        }
+        else -> {
+            PlayRow(onReplay, onSlow)
+            Text(stringResource(R.string.exercise_meaning_prompt, target.reading), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        exercise.options.forEach { option ->
+            OutlinedButton(
+                onClick = { onPickWord(option) },
+                shape = RoundedCornerShape(20.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
+            ) {
+                if (exercise.kind == ExerciseKind.FillGap) {
+                    Text(
+                        if (option.lemma != option.reading) "${option.lemma}（${option.reading}）" else option.lemma,
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
+                    Text(option.meanings[language].orEmpty(), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.fillMaxWidth())
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlayRow(onReplay: () -> Unit, onSlow: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        FilledIconButton(
+            onClick = onReplay,
+            colors = IconButtonDefaults.filledIconButtonColors(containerColor = colors.onBackground, contentColor = colors.background),
+            modifier = Modifier.size(width = 64.dp, height = 56.dp),
+        ) {
+            Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.action_replay), modifier = Modifier.size(28.dp))
+        }
+        // Word group by word group, with pauses: helps hear where each word ends.
+        OutlinedButton(onClick = onSlow, modifier = Modifier.height(56.dp)) {
+            Text(stringResource(R.string.action_slow), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+/** How the meaning check went: calm either way, never a penalty. */
+@Composable
+private fun CheckFeedback(right: Boolean, translation: String, wrongTitle: String = stringResource(R.string.check_wrong_title)) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth().background(colors.surfaceContainer, RoundedCornerShape(20.dp))
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+    ) {
+        Icon(
+            if (right) Icons.Filled.Check else Icons.Filled.Refresh,
+            contentDescription = null,
+            tint = if (right) colors.primary else colors.onSurfaceVariant,
+        )
+        Column {
+            Text(
+                if (right) stringResource(R.string.check_right_title) else wrongTitle,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                if (right) stringResource(R.string.check_right_body) else "$translation\n" + stringResource(R.string.check_wrong_body),
+                fontSize = 15.sp,
+                color = colors.onSurfaceVariant,
+            )
         }
     }
 }
@@ -196,10 +321,19 @@ private fun Char.isKanji() = this in '一'..'鿿' || this in '㐀'..'䶿' || thi
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Furigana(tokens: List<Token>, highlight: (Token) -> Boolean, onTap: (Token) -> Unit = {}) {
+internal fun Furigana(tokens: List<Token>, highlight: (Token) -> Boolean, onTap: (Token) -> Unit = {}, gap: Int = -1) {
     val colors = MaterialTheme.colorScheme
+    val blank = stringResource(R.string.exercise_gap_blank)
     FlowRow(verticalArrangement = Arrangement.Bottom) {
-        tokens.forEach { token ->
+        tokens.forEachIndexed { index, token ->
+            if (index == gap) {
+                Box(
+                    Modifier.padding(horizontal = 4.dp).width(64.dp).height(48.dp)
+                        .drawBehind { drawLine(colors.primary, Offset(0f, size.height), Offset(size.width, size.height), 4.dp.toPx()) }
+                        .semantics { contentDescription = blank },
+                )
+                return@forEachIndexed
+            }
             val highlighted = highlight(token)
             val shape = RoundedCornerShape(10.dp)
             val tappable = if (token.isWord()) Modifier.clip(shape).clickable { onTap(token) } else Modifier

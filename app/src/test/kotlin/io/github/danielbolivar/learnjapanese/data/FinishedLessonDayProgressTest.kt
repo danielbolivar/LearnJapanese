@@ -1,6 +1,7 @@
 package io.github.danielbolivar.learnjapanese.data
 
 import io.github.danielbolivar.learnjapanese.engine.AnswerRecord
+import io.github.danielbolivar.learnjapanese.engine.ExerciseResult
 import io.github.danielbolivar.learnjapanese.engine.FinishedLesson
 import io.github.danielbolivar.learnjapanese.engine.LearnerStore
 import java.time.Instant
@@ -17,6 +18,8 @@ class FinishedLessonDayProgressTest {
         override fun append(record: AnswerRecord) = error("read only")
         override fun finishedLessons() = lessons
         override fun appendFinishedLesson(record: FinishedLesson) = error("read only")
+        override fun exerciseResults() = emptyList<ExerciseResult>()
+        override fun appendExerciseResult(result: ExerciseResult) = error("read only")
     }
 
     @Test

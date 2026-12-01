@@ -63,7 +63,10 @@ class ContentBundle private constructor(
             // Bundles from the content pipeline carry each word's share of spoken Japanese; the fixture doesn't.
             val hasShare = db.rawQuery("SELECT 1 FROM pragma_table_info('word') WHERE name = 'freq_share'", null).use { it.moveToFirst() }
             val share = if (hasShare) "freq_share" else "0.0"
-            return db.rawQuery("SELECT id, rank, lemma, reading, meaning_en, meaning_es, $share FROM word ORDER BY rank", null).use { c ->
+            // Parts of speech, for plausible exercise options (bundles from M8 on).
+            val hasPos = db.rawQuery("SELECT 1 FROM pragma_table_info('word') WHERE name = 'pos'", null).use { it.moveToFirst() }
+            val pos = if (hasPos) "pos" else "''"
+            return db.rawQuery("SELECT id, rank, lemma, reading, meaning_en, meaning_es, $share, $pos FROM word ORDER BY rank", null).use { c ->
                 buildList {
                     while (c.moveToNext()) {
                         add(
@@ -74,6 +77,7 @@ class ContentBundle private constructor(
                                 reading = c.getString(3),
                                 meanings = mapOf("en" to c.getString(4), "es" to c.getString(5)),
                                 frequencyShare = c.getDouble(6),
+                                partOfSpeech = c.getString(7),
                             ),
                         )
                     }

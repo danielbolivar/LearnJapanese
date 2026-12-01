@@ -19,7 +19,28 @@ data class Word(
     val meanings: Map<String, String>,
     /** Share of all spoken Japanese tokens that are this word (0 to 1); 0 when the bundle doesn't say. */
     val frequencyShare: Double = 0.0,
-)
+    /** UniDic part of speech (e.g. 名詞-普通名詞-一般); empty when the bundle doesn't say. */
+    val partOfSpeech: String = "",
+) {
+    /**
+     * The word's broad class (名詞, 動詞, 形容詞, 助詞…): the first part of [partOfSpeech], or a guess from its
+     * shape when the bundle has none.
+     */
+    val wordClass: String
+        get() = partOfSpeech.substringBefore('-').ifEmpty { guessClass(lemma) }
+}
+
+/** A rough class from the spelling, for bundles without parts of speech. */
+private fun guessClass(lemma: String): String {
+    val hasKanji = lemma.any { it in '一'..'鿿' }
+    val allKana = lemma.all { it in 'ぁ'..'ゖ' }
+    return when {
+        allKana && lemma.length <= 2 -> "助詞"
+        hasKanji && lemma.last() == 'い' -> "形容詞"
+        hasKanji && lemma.last() in "うくぐすつぬぶむる" -> "動詞"
+        else -> "名詞"
+    }
+}
 
 /**
  * One token of a sentence as it is shown on reveal. `wordId` is null for tokens outside the frequency list;

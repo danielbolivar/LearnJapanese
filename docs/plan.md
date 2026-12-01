@@ -83,7 +83,23 @@ The one test that matters for every milestone: **does listening to it make me un
 **Build:**
 1. **Daily reminder** (#16): one gentle notification at a chosen time, only if today isn't done.
 2. **Backup, export/import and settings** (#17): Android auto backup, export and import, app language.
-3. Release **v1.0** on GitHub Releases.
+3. Release **v1.0** on GitHub Releases (after M8).
+
+### M8. Practice that makes words stick
+
+**Goal:** a word I learn comes back often enough, and in enough ways, that I can understand it *and* recall it, not only recognize it once.
+**Why now:** the owner's feedback after M3-M5: one self-graded hearing per day doesn't feel like enough repetition to learn a word. The research ([`docs/research/practice-and-repetition.md`](research/practice-and-repetition.md)) agrees: retrieval beats re-listening, self-grades are overconfident, a word needs ~10 spaced encounters, and production needs its own practice.
+**When:** right after the open M4-M5 work and before podcast mode (#15). It runs alongside the 2,000-word content of M6 (#14, #38): exercises are built from the same sentences, so they need no new content.
+**Build** (parent #40):
+1. **Exercises in the engine** (#41): exercise kinds with an objectively right answer and one target word, results logged with answers and fed to FSRS, distractors, known-word rule also needs one productive recall.
+2. **Meaning check replaces "Understood"** (#48): after hearing a sentence the learner picks its meaning from 3 translations before the reveal; the self-grade buttons go away (the owner's decision: the app takes full control of learning).
+3. **Lesson mix** (#42): due reviews become exercises picked by memory strength, each new word comes back once in the same lesson, kinds and words interleaved, aiming at ~85% right.
+4. **Design pass** (#43) for all exercise screens and the right/wrong feedback, in Línea Clásica.
+5. **Meaning pick and Fill the gap by ear** (#44): recognition by ear.
+6. **Build it** (#45): translate into Japanese with word tiles.
+7. **Say it** (#46): say the Japanese sentence from its meaning, scored on-device.
+
+**Done when:** after a week of daily use, the owner says words feel learned, and about 85% of exercises are answered right.
 
 ## Audio rules
 
@@ -116,3 +132,11 @@ These apply to the fixture now and to the real content pipeline later.
 | #15 | Podcast mode | M6 | |
 | #16 | Daily reminder | M7 | Done: off by default, set in Settings; "today done" = any answer today until #8 lands |
 | #17 | Backup, export/import and settings | M7 | Done: settings page, app language, auto backup rules, export/import file (credits screen comes with #14) |
+| #40 | Practice that makes words stick (parent) | M8 | Research done; design in the canvas, round 7 |
+| #41 | Exercises in the engine | M8 | Done: kinds, distractors, results feed FSRS, learner.db v3, progress file v3 |
+| #48 | Meaning check replaces "Understood" | M8 | Done: pick the meaning from 3 translations (or "I don't know") before the reveal |
+| #42 | Lesson mix with exercises and in-lesson checks | M8 | Done: reviews become exercises by memory strength, each new word checked 3 items later; ~85% tuning still to do |
+| #43 | Exercise screens design pass | M8 | In review: canvas round 7 |
+| #44 | Meaning pick and Fill the gap by ear | M8 | Done |
+| #45 | Build it | M8 | |
+| #46 | Say it | M8 | |

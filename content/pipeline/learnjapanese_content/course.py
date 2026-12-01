@@ -108,6 +108,7 @@ def load_course(source: Path | list[Path], frequency: list[Entry]) -> Course:
             id=w["id"], path_index=i, display=w["display"], reading=w["reading"],
             meaning_en=w["en"], meaning_es=w["es"],
             freq_rank=entry.rank if entry else 0, freq_share=entry.share if entry else 0.0,
+            pos=entry.pos if entry else "",
         ))
     ids = {w.id for w in words}
 
