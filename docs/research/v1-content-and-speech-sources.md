@@ -314,6 +314,11 @@ Otherwise, Repeat stays off and everything else works. The exact menu path diffe
 - (d) Vosk adds about 48 MB.
 - (e) The user-guidance wording depends on the OEM and Google app version.
 
+**Fallback APIs, checked 2026-12-01 (for M5, in case the Poco test fails):**
+- **ML Kit GenAI Speech Recognition** `com.google.mlkit:genai-speech-recognition:1.0.0-alpha2` (the version the guide names). Client: `SpeechRecognition.getClient(speechRecognizerOptions { locale = Locale.JAPAN; preferredMode = MODE_BASIC })`; `checkStatus()` returns `FeatureStatus` (UNAVAILABLE, DOWNLOADABLE, DOWNLOADING, AVAILABLE); `download()` is a `Flow<DownloadStatus>`; `startRecognition(speechRecognizerRequest { audioSource = AudioSource.fromMic() })` is a `Flow<SpeechRecognizerResponse>` (PartialTextResponse, FinalTextResponse, ErrorResponse, CompletedResponse); `stopRecognition()`, `close()`. Basic mode is listed for API 31+, ja-JP in beta; advanced mode needs Gemini Nano chips (SM8750, the Poco's SoC, is on the list). It depends on the AICore app (errors 601/606 when missing), which Xiaomi may not ship. Sources: https://developers.google.com/ml-kit/genai/speech-recognition/android and its Kotlin reference.
+- **Vosk** `com.alphacephei:vosk-android:0.3.75` plus `net.java.dev.jna:jna:5.18.1@aar` (Maven Central, Apache-2.0). `StorageService.unpack(context, "model-ja", "model", onModel, onError)` copies the model from assets (needs a `uuid` file); `Recognizer(model, 16000f)`, `SpeechService(recognizer, 16000f).startListening(listener)`; results are JSON (`{"partial": …}`, `{"text": …}`), and Japanese words come space-separated. R8: keep `com.sun.jna.*` and `org.vosk.**`, `-dontwarn java.awt.**`. Model `vosk-model-small-ja-0.22`, 48 MB, Apache-2.0; arm64 `libvosk.so` adds about 10 MB (use `abiFilters "arm64-v8a"`). Both native libraries are 16 KB page aligned. Sources: https://repo1.maven.org/maven2/com/alphacephei/vosk-android/0.3.75/, https://alphacephei.com/vosk/models, https://raw.githubusercontent.com/alphacep/vosk-android-demo/master/app/proguard-rules.pro.
+- Order if the platform path fails: ML Kit when `checkStatus()` isn't UNAVAILABLE, otherwise Vosk. Vosk is the only option guaranteed to work on any phone, at the cost of APK size.
+
 ---
 
 ## 5. Dictionary (JMdict)

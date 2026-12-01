@@ -65,6 +65,25 @@
     <string name="progress_import_replace">Reemplazar</string>
     <string name="progress_imported">Progreso importado.</string>
     <string name="progress_import_failed">No se pudo importar. Tu progreso no cambió.</string>
+    <string name="repeat_title">Dilo en voz alta</string>
+    <string name="repeat_progress">Frase para repetir %1$d de %2$d</string>
+    <string name="repeat_tap_mic">Toca el micrófono y repite la frase</string>
+    <string name="repeat_privacy">Tu voz se reconoce en el teléfono y nunca sale de él.</string>
+    <string name="repeat_listening">Te escucho…</string>
+    <string name="repeat_good">¡Muy bien!</string>
+    <string name="repeat_close">¡Casi!</string>
+    <string name="repeat_try_again">Inténtalo otra vez</string>
+    <string name="repeat_heard">Escuché: %1$s</string>
+    <string name="repeat_heard_nothing">No escuché nada.</string>
+    <string name="repeat_failed">No pude escucharte. Inténtalo otra vez.</string>
+    <string name="repeat_no_permission">Sin el micrófono no puedo escucharte. Puedes saltar esta parte.</string>
+    <string name="repeat_downloading">Tu teléfono está descargando el japonés para reconocer tu voz sin internet. Pruébalo en tu próxima lección.</string>
+    <string name="repeat_unavailable">Tu teléfono no reconoce japonés sin internet, así que saltamos esta parte. Para activarlo, descarga el japonés para reconocimiento de voz sin conexión en los ajustes del teléfono.</string>
+    <string name="action_speak">Hablar</string>
+    <string name="action_stop_listening">Dejar de escuchar</string>
+    <string name="action_cant_speak">Ahora no puedo hablar</string>
+    <string name="action_next">Siguiente</string>
+    <string name="action_skip">Saltar</string>
     <string name="home_coverage">Entiendes el %1$s%%</string>
     <string name="home_coverage_hint">del japonés de todos los días · ver progreso</string>
     <string name="home_coverage_description">Entiendes el %1$s%% del japonés de todos los días. Abrir progreso y camino.</string>
@@ -148,4 +167,10 @@
         <item quantity="many">%d días congelados mantuvieron tu racha</item>
         <item quantity="other">%d días congelados mantuvieron tu racha</item>
     </plurals>
+    <string name="welcome_title">¿Ya sabes algo de japonés?</string>
+    <string name="welcome_body">Haz una prueba de 2 minutos: escuchas frases cortas y dices si las entendiste. Así empiezas donde vas. O empieza desde cero.</string>
+    <string name="welcome_take_test">Hacer la prueba</string>
+    <string name="welcome_from_zero">Empezar desde cero</string>
+    <string name="placement_prompt">¿La entendiste?</string>
+    <string name="placement_progress">Frase %1$d</string>
 </resources>

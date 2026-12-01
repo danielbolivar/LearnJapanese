@@ -38,11 +38,17 @@ import io.github.danielbolivar.learnjapanese.ui.LearnJapaneseTheme
 import io.github.danielbolivar.learnjapanese.ui.LessonDoneScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
+import io.github.danielbolivar.learnjapanese.ui.PlacementOffer
+import io.github.danielbolivar.learnjapanese.ui.PlacementScreen
+import io.github.danielbolivar.learnjapanese.ui.WelcomeScreen
 import io.github.danielbolivar.learnjapanese.ui.ProgressSection
+import io.github.danielbolivar.learnjapanese.ui.RepeatScreen
 import io.github.danielbolivar.learnjapanese.ui.ProgressScreen
 import io.github.danielbolivar.learnjapanese.ui.Screen
 import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
 import io.github.danielbolivar.learnjapanese.ui.SpeechTestScreen
+import io.github.danielbolivar.learnjapanese.speech.JapaneseSpeech
+import io.github.danielbolivar.learnjapanese.speech.SpeechAvailability
 import io.github.danielbolivar.learnjapanese.update.AppUpdater
 
 class MainActivity : ComponentActivity() {
@@ -55,9 +61,10 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         // Updates install when the learner leaves the app, never in the middle of a lesson.
+        // Only when Android installs without asking; otherwise Home offers the update and installs it on a tap.
         if (!isChangingConfigurations) {
             val updater = (application as LearnJapaneseApp).updater ?: return
-            Thread { updater.installIfReady() }.start()
+            Thread { if (updater.canUpdateSilently()) updater.installIfReady() }.start()
         }
     }
 
@@ -78,7 +85,7 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
             LearnJapaneseTheme(choice) {
-                val model: LessonViewModel = viewModel(factory = viewModelFactory { initializer { LessonViewModel(app.engine) } })
+                val model: LessonViewModel = viewModel(factory = viewModelFactory { initializer { LessonViewModel(app.engine, placementOffer = PlacementPrefs(app)) } })
                 App(model, choice, onThemeChange = app.themeSettings::set, store = app.learnerStore)
             }
         }
@@ -135,13 +142,31 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
         when (val s = screen) {
             is Screen.Home -> {
                 val confirmation by AppUpdater.confirmation.collectAsStateWithLifecycle()
+                val downloadedUpdate by AppUpdater.ready.collectAsStateWithLifecycle()
+                var updateAsked by remember { mutableStateOf(false) }
+                // After a tap, Android's confirmation opens as soon as the install session asks for it.
+                LaunchedEffect(confirmation, updateAsked) {
+                    val intent = confirmation
+                    if (updateAsked && intent != null) {
+                        updateAsked = false
+                        context.startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }
+                }
                 HomeScreen(
                     s,
                     onContinue = model::startLesson,
                     onOpenSettings = { page = Page.Settings },
                     onOpenProgress = model::openProgress,
-                    updateReady = confirmation != null,
-                    onUpdate = { confirmation?.let { context.startActivity(it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } },
+                    updateReady = confirmation != null || downloadedUpdate,
+                    onUpdate = {
+                        val intent = confirmation
+                        if (intent != null) {
+                            context.startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        } else {
+                            updateAsked = true
+                            (context.applicationContext as LearnJapaneseApp).updater?.let { updater -> Thread { updater.installIfReady() }.start() }
+                        }
+                    },
                     modifier = modifier,
                 )
             }
@@ -163,13 +188,56 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     DictionarySheet(found, onPlay = { player.play(it) }, onDismiss = model::closeLookup)
                 }
             }
+            is Screen.Repeat -> {
+                val speech = remember { JapaneseSpeech(context) }
+                var availability by remember { mutableStateOf<SpeechAvailability?>(null) }
+                LaunchedEffect(Unit) {
+                    availability = speech.availability().also {
+                        // Japanese is downloadable but missing: ask for it now, so the next lesson can listen.
+                        if (it == SpeechAvailability.NeedsDownload) speech.downloadJapanese()
+                    }
+                }
+                // Each sentence plays once more before the learner says it.
+                LaunchedEffect(s.sentence.id) { player.play(s.sentence.audio) }
+                BackHandler { player.stop(); model.goHome() }
+                RepeatScreen(
+                    state = s,
+                    speech = speech,
+                    availability = availability,
+                    score = model::scoreRepeat,
+                    onPlay = { player.play(s.sentence.audio) },
+                    onNext = { player.stop(); model.nextRepeat() },
+                    onCantSpeak = { player.stop(); model.cantSpeakNow() },
+                    onClose = { player.stop(); model.goHome() },
+                    modifier = modifier,
+                )
+            }
             is Screen.ProgressPage -> {
                 BackHandler { model.goHome() }
                 ProgressScreen(s, onBack = model::goHome, onStartStop = model::startStop, modifier = modifier)
             }
+            Screen.Welcome -> WelcomeScreen(onTakeTest = model::takePlacementTest, onSkip = model::skipPlacement, modifier = modifier)
+            is Screen.Placement -> {
+                LaunchedEffect(s.sentence.id) { player.play(s.sentence.audio) }
+                BackHandler { player.stop(); model.goHome() }
+                PlacementScreen(
+                    state = s,
+                    onReplay = { player.play(s.sentence.audio) },
+                    onAnswer = { player.stop(); model.answerPlacement(it) },
+                    onClose = { player.stop(); model.goHome() },
+                    modifier = modifier,
+                )
+            }
             is Screen.LessonDone -> LessonDoneScreen(s, onKeepGoing = model::keepGoing, onHome = model::goHome, modifier = modifier)
         }
     }
+}
+
+/** The placement test is offered once, on first launch. */
+private class PlacementPrefs(context: android.content.Context) : PlacementOffer {
+    private val prefs = context.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
+    override fun pending() = !prefs.getBoolean("placement_offered", false)
+    override fun done() = prefs.edit().putBoolean("placement_offered", true).apply()
 }
 
 /** Settings pages, shown over Home. */
