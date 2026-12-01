@@ -1,0 +1,134 @@
+"""The content bundle: the read-only SQLite database plus audio files that ship inside the app.
+
+This schema is the contract with the app (app/.../data/ContentBundle.kt).
+"""
+
+from __future__ import annotations
+
+import sqlite3
+from dataclasses import dataclass, field
+from pathlib import Path
+
+SCHEMA = """
+CREATE TABLE bundle (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE word (
+    id TEXT PRIMARY KEY,
+    rank INTEGER NOT NULL UNIQUE,      -- position on the path: the order words are taught in
+    lemma TEXT NOT NULL,               -- how the word is shown
+    reading TEXT NOT NULL,
+    meaning_en TEXT NOT NULL,
+    meaning_es TEXT NOT NULL,
+    freq_rank INTEGER NOT NULL,        -- rank in the spoken frequency list
+    freq_share REAL NOT NULL           -- share of spoken tokens this word covers (for coverage)
+);
+CREATE TABLE sentence (
+    id TEXT PRIMARY KEY,
+    position INTEGER NOT NULL UNIQUE,
+    slot INTEGER NOT NULL,             -- path position of the one word this sentence teaches
+    japanese TEXT NOT NULL,
+    translation_en TEXT NOT NULL,
+    translation_es TEXT NOT NULL,
+    audio TEXT NOT NULL,
+    audio_slow TEXT NOT NULL
+);
+CREATE TABLE token (
+    sentence_id TEXT NOT NULL REFERENCES sentence(id),
+    position INTEGER NOT NULL,
+    surface TEXT NOT NULL,
+    reading TEXT NOT NULL,
+    word_id TEXT,
+    PRIMARY KEY (sentence_id, position)
+);
+CREATE TABLE credit (subject TEXT NOT NULL, credit TEXT NOT NULL, license TEXT NOT NULL);
+"""
+
+
+@dataclass(frozen=True)
+class BundleWord:
+    id: str
+    path_index: int
+    display: str
+    reading: str
+    meaning_en: str
+    meaning_es: str
+    freq_rank: int
+    freq_share: float
+
+
+@dataclass(frozen=True)
+class BundleToken:
+    surface: str
+    reading: str
+    word_id: str | None
+
+
+@dataclass(frozen=True)
+class BundleSentence:
+    id: str
+    slot: int
+    japanese: str
+    translation_en: str
+    translation_es: str
+    tokens: list[BundleToken]
+    audio: str
+    audio_slow: str
+
+
+@dataclass(frozen=True)
+class Credit:
+    subject: str
+    credit: str
+    license: str
+
+
+@dataclass
+class Bundle:
+    words: list[BundleWord]
+    sentences: list[BundleSentence]
+    credits: list[Credit] = field(default_factory=list)
+    version: str = "dev"
+
+
+def write_bundle(bundle: Bundle, out: Path) -> None:
+    """Writes content.db into `out` and creates `out/audio/` (audio files are written separately)."""
+    (out / "audio").mkdir(parents=True, exist_ok=True)
+    db_path = out / "content.db"
+    db_path.unlink(missing_ok=True)
+    db = sqlite3.connect(db_path)
+    db.executescript(SCHEMA)
+    db.execute("INSERT INTO bundle VALUES ('version', ?)", (bundle.version,))
+    for w in bundle.words:
+        db.execute("INSERT INTO word VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                   (w.id, w.path_index, w.display, w.reading, w.meaning_en, w.meaning_es, w.freq_rank, w.freq_share))
+    for position, s in enumerate(bundle.sentences):
+        db.execute("INSERT INTO sentence VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                   (s.id, position, s.slot, s.japanese, s.translation_en, s.translation_es, s.audio, s.audio_slow))
+        for i, t in enumerate(s.tokens):
+            db.execute("INSERT INTO token VALUES (?, ?, ?, ?, ?)", (s.id, i, t.surface, t.reading, t.word_id))
+    for c in bundle.credits:
+        db.execute("INSERT INTO credit VALUES (?, ?, ?)", (c.subject, c.credit, c.license))
+    db.commit()
+    db.execute("VACUUM")
+    db.close()
+
+
+def read_bundle(path: Path) -> Bundle:
+    db = sqlite3.connect(path / "content.db")
+    try:
+        words = [BundleWord(*row) for row in db.execute(
+            "SELECT id, rank, lemma, reading, meaning_en, meaning_es, freq_rank, freq_share FROM word ORDER BY rank")]
+        tokens: dict[str, list[BundleToken]] = {}
+        for sid, surface, reading, word_id in db.execute(
+                "SELECT sentence_id, surface, reading, word_id FROM token ORDER BY sentence_id, position"):
+            tokens.setdefault(sid, []).append(BundleToken(surface, reading, word_id))
+        sentences = [
+            BundleSentence(id=sid, slot=slot, japanese=ja, translation_en=en, translation_es=es,
+                           tokens=tokens.get(sid, []), audio=audio, audio_slow=slow)
+            for sid, slot, ja, en, es, audio, slow in db.execute(
+                "SELECT id, slot, japanese, translation_en, translation_es, audio, audio_slow FROM sentence ORDER BY position")
+        ]
+        credits = [Credit(*row) for row in db.execute("SELECT subject, credit, license FROM credit")]
+        version = db.execute("SELECT value FROM bundle WHERE key = 'version'").fetchone()[0]
+    finally:
+        db.close()
+    return Bundle(words=words, sentences=sentences, credits=credits, version=version)

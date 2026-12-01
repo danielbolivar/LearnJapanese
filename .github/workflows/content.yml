@@ -1,0 +1,22 @@
+name: Content pipeline
+
+on:
+  pull_request:
+    paths: ["content/**", ".github/workflows/content.yml"]
+  push:
+    branches: [main]
+    paths: ["content/**", ".github/workflows/content.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: content/pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "fugashi>=1.3" "unidic-lite>=1.0.8" "pytest>=8"
+      - run: python -m pytest -q
