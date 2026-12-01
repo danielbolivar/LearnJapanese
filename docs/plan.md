@@ -12,7 +12,7 @@ The one test that matters for every milestone: **does listening to it make me un
 
 - **Milestones, not a ticket list.** Each milestone below has one goal the owner can feel on his phone. We finish a milestone before starting the next, except for work that runs in the background (research, content generation).
 - **Every milestone ends with an APK the owner installs and tries.** Feedback from that try is the input to the next milestone, and can reorder the plan.
-- **One pull request per ticket**, small enough to review. Each PR builds an APK on GitHub Actions; nothing runs on the owner's computer.
+- **One pull request per ticket**, small enough to review. Each PR builds an APK on GitHub Actions; nothing runs on the owner's computer. Each merge to `main` becomes a release that reaches the owner's phone by itself (ADR 0005).
 - **Engine first, test-first.** Learning rules are written in the pure-Kotlin engine with tests (`/tdd`); screens stay thin.
 - **Design before code** for every new screen: run it through the design skills (critique, accessibility, UX copy) first.
 - **This file is kept up to date.** When a ticket merges, its row in the status table changes, and when feedback changes priorities, the plan changes here first.
@@ -31,10 +31,10 @@ The one test that matters for every milestone: **does listening to it make me un
 **Why first:** every later feature is built on hearing sentences. If listening is unpleasant, nothing else matters.
 **Build:**
 1. **Clear audio** (part of #13, brought forward): natural sentences at a learner pace (slower than native speed), short silence before and after each sentence, and a **Slow** button that plays the sentence word group by word group with pauses in between. Audio rules are written down below so the real pipeline follows them too.
-2. **Signed APK on GitHub Releases** (#5): each release installs over the previous one, so trying a new version takes one tap. Needs the owner to create a signing key once (a guided step).
+2. **Automatic updates** (#5, extended by the owner's request; ADR 0005): every merge to `main` publishes a signed APK on GitHub Releases, and the installed app downloads and installs new versions by itself when the learner leaves it. No more installing APKs by hand. Needs the owner to add the signing key to the repository secrets once, and to install the first signed release by hand.
 3. **Home and Lesson design pass** (#3): a quick prototype of both screens reviewed with the design skills, then applied to the real screens: what the screen shows while listening, how reveal feels, big touch targets, progress through the lesson.
 
-**Done when:** the owner listens to a lesson and says he can follow it.
+**Done when:** the owner listens to a lesson and says he can follow it, and new versions reach his phone without him installing anything.
 
 ### M2. Real content for the first 100 words
 
@@ -102,7 +102,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #2 | Research | M0 | Done |
 | #4 | Walking skeleton | M0 | Done |
 | #13 | Clear audio and Slow button (first part) | M1 | In progress |
-| #5 | Signed APK on GitHub Releases | M1 | Next (needs the owner's signing key) |
+| #5 | Signed releases on every merge and automatic in-app updates | M1 | In progress (needs the owner's signing key in secrets) |
 | #3 | Home and Lesson design pass | M1 | Next |
 | #6 | Content pipeline and verifier (100 words) | M2 | |
 | #13 | Voices (rest) | M2 | |

@@ -1,0 +1,54 @@
+name: Release
+
+# Every merge to main publishes a signed APK on GitHub Releases. Installed apps
+# find it and update themselves (ADR 0005).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
+    steps:
+      - name: Check the signing key
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::No signing key in repository secrets (SIGNING_KEYSTORE_BASE64, SIGNING_PASSWORD). Skipping the release."
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+      - uses: actions/setup-java@v5
+        if: env.HAS_KEY == 'true'
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        if: env.HAS_KEY == 'true'
+      - name: Build signed release APK
+        if: env.HAS_KEY == 'true'
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          export SIGNING_KEYSTORE_FILE="$RUNNER_TEMP/release.p12"
+          echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_KEYSTORE_FILE"
+          ./gradlew -p engine test
+          ./gradlew :app:testReleaseUnitTest :app:assembleRelease -PversionCode=${{ github.run_number }}
+          cp app/build/outputs/apk/release/app-release.apk "learnjapanese-${{ github.run_number }}.apk"
+      - name: Publish the release
+        if: env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v0.1.${{ github.run_number }}" "learnjapanese-${{ github.run_number }}.apk" \
+            --title "LearnJapanese 0.1.${{ github.run_number }}" \
+            --notes "Built from ${{ github.sha }}. Installed apps update themselves; to install for the first time, download the APK below." \
+            --target "${{ github.sha }}"
