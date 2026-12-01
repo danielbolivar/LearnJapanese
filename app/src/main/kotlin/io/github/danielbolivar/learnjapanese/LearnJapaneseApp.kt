@@ -55,7 +55,7 @@ class LearnJapaneseApp : Application() {
     override fun onCreate() {
         super.onCreate()
         checkForUpdates()
-        engine = scope.async { LearningEngine(ContentBundle.load(this@LearnJapaneseApp), DeviceLearnerStore(this@LearnJapaneseApp)) }
+        engine = scope.async { LearningEngine(ContentBundle.load(this@LearnJapaneseApp), DeviceLearnerStore(this@LearnJapaneseApp), zone = java.time.ZoneId.systemDefault()) }
     }
 
     private companion object {

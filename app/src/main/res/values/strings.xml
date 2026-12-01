@@ -32,6 +32,11 @@
     <string name="palette_sakura">Sakura</string>
     <string name="palette_gold">Gold</string>
     <string name="palette_violet">Violet</string>
+    <string name="dictionary_hint">Tap a word to see what it means</string>
+    <string name="dictionary_play_word">Hear the word</string>
+    <string name="dictionary_status_new">New to you</string>
+    <string name="dictionary_status_heard">You have heard it</string>
+    <string name="dictionary_status_known">You know it</string>
     <plurals name="home_words_heard">
         <item quantity="one">%d word</item>
         <item quantity="other">%d words</item>

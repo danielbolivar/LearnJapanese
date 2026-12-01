@@ -32,6 +32,11 @@
     <string name="palette_sakura">Sakura</string>
     <string name="palette_gold">Dorado</string>
     <string name="palette_violet">Violeta</string>
+    <string name="dictionary_hint">Toca una palabra para ver qué significa</string>
+    <string name="dictionary_play_word">Escuchar la palabra</string>
+    <string name="dictionary_status_new">Nueva para ti</string>
+    <string name="dictionary_status_heard">Ya la has oído</string>
+    <string name="dictionary_status_known">Ya la sabes</string>
     <plurals name="home_words_heard">
         <item quantity="one">%d palabra</item>
         <item quantity="many">%d palabras</item>

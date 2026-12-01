@@ -26,6 +26,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.danielbolivar.learnjapanese.audio.SentencePlayer
 import io.github.danielbolivar.learnjapanese.ui.ColorsScreen
+import io.github.danielbolivar.learnjapanese.ui.DictionarySheet
 import io.github.danielbolivar.learnjapanese.ui.HomeScreen
 import io.github.danielbolivar.learnjapanese.ui.ThemeChoice
 import io.github.danielbolivar.learnjapanese.ui.isDark
@@ -82,6 +83,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     val player = remember { SentencePlayer(context) }
     DisposableEffect(player) { onDispose { player.release() } }
     val screen by model.screen.collectAsStateWithLifecycle()
+    val lookup by model.lookup.collectAsStateWithLifecycle()
     var showColors by rememberSaveable { mutableStateOf(false) }
 
     Scaffold { padding ->
@@ -115,7 +117,11 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onAnswer = model::answer,
                     onClose = { player.stop(); model.goHome() },
                     modifier = modifier,
+                    onLookUp = model::lookUp,
                 )
+                lookup?.let { found ->
+                    DictionarySheet(found, onPlay = { player.play(it) }, onDismiss = model::closeLookup)
+                }
             }
             is Screen.LessonDone -> LessonDoneScreen(s, onHome = model::goHome, modifier = modifier)
         }
