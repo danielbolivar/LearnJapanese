@@ -111,7 +111,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #9 | Coverage, progress and path | M3 | |
 | #10 | Dictionary | M4 | |
 | #12 | Placement test | M4 | |
-| #11 | Repeat out loud | M5 | |
+| #11 | Repeat out loud | M5 | In progress: hidden speech test (long-press the Colors title) to check offline Japanese on the owner's phone |
 | #14 | Full content: 2,000 words | M6 | |
 | #15 | Podcast mode | M6 | |
 | #16 | Daily reminder | M7 | |

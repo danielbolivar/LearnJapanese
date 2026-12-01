@@ -2,6 +2,7 @@ package io.github.danielbolivar.learnjapanese.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +44,7 @@ fun ColorsScreen(
     onChange: (ThemeChoice) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenSpeechTest: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val dark = choice.isDark()
@@ -51,7 +53,13 @@ fun ColorsScreen(
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
             }
-            Text(stringResource(R.string.colors_title), fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 4.dp))
+            Text(
+                stringResource(R.string.colors_title),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                // Long-pressing the title opens the hidden speech test (developer diagnostic for M5).
+                modifier = Modifier.padding(start = 4.dp).combinedClickable(onClick = {}, onLongClick = onOpenSpeechTest),
+            )
         }
 
         Text(

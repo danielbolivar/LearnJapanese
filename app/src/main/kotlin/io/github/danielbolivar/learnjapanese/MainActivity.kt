@@ -34,6 +34,7 @@ import io.github.danielbolivar.learnjapanese.ui.LessonDoneScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
 import io.github.danielbolivar.learnjapanese.ui.Screen
+import io.github.danielbolivar.learnjapanese.ui.SpeechTestScreen
 import io.github.danielbolivar.learnjapanese.update.AppUpdater
 
 class MainActivity : ComponentActivity() {
@@ -83,12 +84,24 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     DisposableEffect(player) { onDispose { player.release() } }
     val screen by model.screen.collectAsStateWithLifecycle()
     var showColors by rememberSaveable { mutableStateOf(false) }
+    var showSpeechTest by rememberSaveable { mutableStateOf(false) }
 
     Scaffold { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
+        if (showSpeechTest) {
+            BackHandler { showSpeechTest = false }
+            SpeechTestScreen(onBack = { showSpeechTest = false }, modifier = modifier)
+            return@Scaffold
+        }
         if (showColors) {
             BackHandler { showColors = false }
-            ColorsScreen(choice, onChange = onThemeChange, onBack = { showColors = false }, modifier = modifier)
+            ColorsScreen(
+                choice,
+                onChange = onThemeChange,
+                onBack = { showColors = false },
+                modifier = modifier,
+                onOpenSpeechTest = { showSpeechTest = true },
+            )
             return@Scaffold
         }
         when (val s = screen) {
