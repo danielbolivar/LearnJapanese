@@ -1,0 +1,1830 @@
+# Course batch 14: frequency ranks 2288-2481 of spoken Japanese (TUBELEX-JA), in path order.
+#
+# Every sentence uses only words taught before it plus the word it teaches (i+1). Sentences and
+# translations were written for this course with AI help at build time (ADR 0003).
+
+readings:
+  丸い: まるい
+  民: たみ
+
+skipped:
+  ナ: katakana fragment tagged as a symbol, not a word
+  存知: only used as ご存知, which needs the honorific prefix ご (not a course word yet)
+  ぐっ: sound-effect filler
+  ははは: laughter filler
+  積極: only used in 積極的, and 的 is not a course word yet
+  パ: katakana fragment tagged as a symbol, not a word
+  クロース-cloth: the tokenizer reads クロース as a foreign name, cannot produce this lemma
+  アン-anne: a person's name
+  糞: vulgar word
+
+words:
+  - id: 向上
+    display: 向上
+    reading: こうじょう
+    en: improvement
+    es: mejora
+    sentences:
+      - {ja: 毎日練習して、技術が向上した。, en: "I practiced every day and my skills improved.", es: "Practiqué todos los días y mi técnica mejoró."}
+      - {ja: 性能が大きく向上しました。, en: "The performance improved a lot.", es: "El rendimiento mejoró mucho."}
+      - {ja: 生活の質を向上したい。, en: "I want to improve my quality of life.", es: "Quiero mejorar mi calidad de vida."}
+
+  - id: 思考
+    display: 思考
+    reading: しこう
+    en: thinking, thought
+    es: pensamiento
+    sentences:
+      - {ja: 思考を止めないで。, en: "Don't stop thinking.", es: "No dejes de pensar."}
+      - {ja: 疲れて思考が回らない。, en: "I'm so tired my brain isn't working.", es: "Estoy tan cansado que no puedo pensar."}
+      - {ja: 彼の思考は本当に面白い。, en: "The way he thinks is really interesting.", es: "Su forma de pensar es muy interesante."}
+
+  - id: 戦略
+    display: 戦略
+    reading: せんりゃく
+    en: strategy
+    es: estrategia
+    sentences:
+      - {ja: 次の試合の戦略を考えよう。, en: "Let's think of a strategy for the next match.", es: "Pensemos una estrategia para el próximo partido."}
+      - {ja: この戦略はうまくいかなかった。, en: "This strategy didn't work.", es: "Esta estrategia no funcionó."}
+      - {ja: 会社の戦略が変わった。, en: "The company's strategy changed.", es: "La estrategia de la empresa cambió."}
+
+  - id: 地図
+    display: 地図
+    reading: ちず
+    en: map
+    es: mapa
+    sentences:
+      - {ja: 地図を見せて。, en: "Show me the map.", es: "Muéstrame el mapa."}
+      - {ja: スマホの地図で駅を探した。, en: "I looked for the station on my phone's map.", es: "Busqué la estación en el mapa del celular."}
+      - {ja: この地図、ちょっと古いね。, en: "This map is a bit old, huh.", es: "Este mapa está un poco viejo, ¿no?"}
+
+  - id: サーバー-server
+    display: サーバー
+    reading: サーバー
+    en: server
+    es: servidor
+    sentences:
+      - {ja: サーバーが落ちてる。, en: "The server is down.", es: "El servidor está caído."}
+      - {ja: ゲームのサーバーに入れない。, en: "I can't get into the game server.", es: "No puedo entrar al servidor del juego."}
+      - {ja: 新しいサーバーを用意しました。, en: "We set up a new server.", es: "Preparamos un servidor nuevo."}
+
+  - id: 証明
+    display: 証明
+    reading: しょうめい
+    en: proof
+    es: prueba, demostración
+    sentences:
+      - {ja: それを証明できる？, en: "Can you prove that?", es: "¿Puedes demostrarlo?"}
+      - {ja: 自分が正しいと証明したい。, en: "I want to prove I'm right.", es: "Quiero demostrar que tengo razón."}
+      - {ja: 証明する方法がない。, en: "There's no way to prove it.", es: "No hay forma de demostrarlo."}
+
+  - id: 一定
+    display: 一定
+    reading: いってい
+    en: fixed, constant, certain
+    es: constante, fijo
+    sentences:
+      - {ja: 温度を一定にしてください。, en: "Please keep the temperature constant.", es: "Mantén la temperatura constante, por favor."}
+      - {ja: 一定の時間が過ぎると止まる。, en: "It stops after a set amount of time.", es: "Se detiene después de cierto tiempo."}
+      - {ja: スピードが一定じゃない。, en: "The speed isn't constant.", es: "La velocidad no es constante."}
+
+  - id: 闇
+    display: 闇
+    reading: やみ
+    en: darkness
+    es: oscuridad
+    sentences:
+      - {ja: 闇の中で何か動いた。, en: "Something moved in the darkness.", es: "Algo se movió en la oscuridad."}
+      - {ja: 子供の頃、闇が怖かった。, en: "As a kid I was scared of the dark.", es: "De niño le tenía miedo a la oscuridad."}
+      - {ja: この話には深い闇がある。, en: "There's a dark side to this story.", es: "Esta historia tiene un lado oscuro."}
+
+  - id: 斜め
+    display: 斜め
+    reading: ななめ
+    en: diagonal, slanted
+    es: diagonal, inclinado
+    sentences:
+      - {ja: 写真が斜めになってるよ。, en: "The picture is crooked.", es: "La foto está torcida."}
+      - {ja: 斜めに切ってください。, en: "Please cut it diagonally.", es: "Córtalo en diagonal, por favor."}
+      - {ja: 駅は斜め前にあります。, en: "The station is diagonally across.", es: "La estación está en diagonal enfrente."}
+
+  - id: オリジナル-original
+    display: オリジナル
+    reading: オリジナル
+    en: original
+    es: original
+    sentences:
+      - {ja: これは僕のオリジナルの曲です。, en: "This is my original song.", es: "Esta es una canción original mía."}
+      - {ja: オリジナルの方が好き。, en: "I like the original better.", es: "Me gusta más la original."}
+      - {ja: この店はオリジナルの商品が多い。, en: "This shop has a lot of original products.", es: "Esta tienda tiene muchos productos originales."}
+
+  - id: クラブ-club
+    display: クラブ
+    reading: クラブ
+    en: club
+    es: club
+    sentences:
+      - {ja: 高校でクラブに入ってた。, en: "I was in a club in high school.", es: "En la prepa estaba en un club."}
+      - {ja: 昨日の夜、クラブで友達に会った。, en: "I met a friend at a club last night.", es: "Anoche me encontré a un amigo en un club."}
+      - {ja: 新しいクラブを作りたい。, en: "I want to start a new club.", es: "Quiero crear un club nuevo."}
+
+  - id: ブログ-blog
+    display: ブログ
+    reading: ブログ
+    en: blog
+    es: blog
+    sentences:
+      - {ja: 毎日ブログを書いてます。, en: "I write a blog every day.", es: "Escribo un blog todos los días."}
+      - {ja: そのブログ、読んだことある？, en: "Have you ever read that blog?", es: "¿Alguna vez leíste ese blog?"}
+      - {ja: 旅行のことをブログに書いた。, en: "I wrote about the trip on my blog.", es: "Escribí sobre el viaje en mi blog."}
+
+  - id: 発展
+    display: 発展
+    reading: はってん
+    en: development, growth
+    es: desarrollo
+    sentences:
+      - {ja: この町は最近すごく発展した。, en: "This town has developed a lot recently.", es: "Este pueblo se ha desarrollado mucho últimamente."}
+      - {ja: 経済の発展が大事です。, en: "Economic development is important.", es: "El desarrollo económico es importante."}
+      - {ja: 技術はどんどん発展している。, en: "Technology keeps developing.", es: "La tecnología avanza cada vez más."}
+
+  - id: 快適
+    display: 快適
+    reading: かいてき
+    en: comfortable
+    es: cómodo
+    sentences:
+      - {ja: この部屋は快適ですね。, en: "This room is comfortable, isn't it?", es: "Este cuarto es cómodo, ¿no?"}
+      - {ja: 新しいベッドで快適に寝てる。, en: "I sleep comfortably in the new bed.", es: "Duermo cómodo en la cama nueva."}
+      - {ja: 電車の旅は快適だった。, en: "The train trip was comfortable.", es: "El viaje en tren fue cómodo."}
+
+  - id: 牛
+    display: 牛
+    reading: うし
+    en: cow, cattle
+    es: vaca
+    sentences:
+      - {ja: 牛が草を食べてる。, en: "The cows are eating grass.", es: "Las vacas están comiendo pasto."}
+      - {ja: 牛の肉が好きです。, en: "I like beef.", es: "Me gusta la carne de res."}
+      - {ja: 子供の頃、牛を見に行った。, en: "As a kid I went to see the cows.", es: "De niño fui a ver las vacas."}
+
+  - id: 高級
+    display: 高級
+    reading: こうきゅう
+    en: high-class, luxury
+    es: de lujo
+    sentences:
+      - {ja: 高級なホテルに行ってみたい。, en: "I'd like to try a luxury hotel.", es: "Quiero probar un hotel de lujo."}
+      - {ja: この店、高級すぎる。, en: "This place is way too fancy.", es: "Este lugar es demasiado elegante."}
+      - {ja: 高級な肉はやっぱり旨い。, en: "Expensive meat really is delicious.", es: "La carne fina sí que es sabrosa."}
+
+  - id: ハート-heart
+    display: ハート
+    reading: ハート
+    en: heart (shape)
+    es: corazón (forma)
+    sentences:
+      - {ja: ハートの形の箱を貰った。, en: "I got a heart-shaped box.", es: "Me dieron una caja en forma de corazón."}
+      - {ja: メッセージにハートが付いてた。, en: "The message had a heart on it.", es: "El mensaje tenía un corazón."}
+      - {ja: 手でハートを作って。, en: "Make a heart with your hands.", es: "Haz un corazón con las manos."}
+
+  - id: 保つ
+    display: 保つ
+    reading: たもつ
+    en: to keep, to maintain
+    es: mantener
+    sentences:
+      - {ja: 部屋を奇麗に保ちたい。, en: "I want to keep the room clean.", es: "Quiero mantener limpio el cuarto."}
+      - {ja: 健康を保つのは難しい。, en: "Staying healthy is hard.", es: "Mantenerse sano es difícil."}
+      - {ja: 距離を保ってください。, en: "Please keep your distance.", es: "Por favor, mantengan la distancia."}
+
+  - id: 裁判
+    display: 裁判
+    reading: さいばん
+    en: trial, court case
+    es: juicio
+    sentences:
+      - {ja: 裁判で勝った。, en: "We won the trial.", es: "Ganamos el juicio."}
+      - {ja: 裁判はまだ続いてる。, en: "The trial is still going on.", es: "El juicio todavía sigue."}
+      - {ja: 裁判になるらしい。, en: "Apparently it's going to court.", es: "Parece que va a terminar en juicio."}
+
+  - id: トレンド-trend
+    display: トレンド
+    reading: トレンド
+    en: trend
+    es: tendencia
+    sentences:
+      - {ja: 今年のトレンドは何？, en: "What's the trend this year?", es: "¿Cuál es la tendencia este año?"}
+      - {ja: その色は今トレンドだよ。, en: "That color is trendy right now.", es: "Ese color está de moda ahora."}
+      - {ja: トレンドを追うのは疲れる。, en: "Following trends is tiring.", es: "Seguir las tendencias cansa."}
+
+  - id: 螺子
+    display: ねじ
+    reading: ねじ
+    en: screw
+    es: tornillo
+    sentences:
+      - {ja: ねじが足りない。, en: "There aren't enough screws.", es: "Faltan tornillos."}
+      - {ja: ねじをしっかり締めて。, en: "Tighten the screw well.", es: "Aprieta bien el tornillo."}
+      - {ja: このねじ、どこに使うの？, en: "Where does this screw go?", es: "¿Dónde va este tornillo?"}
+
+  - id: 修正
+    display: 修正
+    reading: しゅうせい
+    en: correction, fix
+    es: corrección
+    sentences:
+      - {ja: 間違いを修正しました。, en: "I fixed the mistake.", es: "Corregí el error."}
+      - {ja: ここ、ちょっと修正してくれる？, en: "Can you fix this part a bit?", es: "¿Puedes corregir esta parte un poco?"}
+      - {ja: 修正は明日までに終わります。, en: "The fixes will be done by tomorrow.", es: "Las correcciones estarán listas para mañana."}
+
+  - id: 噛む
+    display: 噛む
+    reading: かむ
+    en: to bite, to chew
+    es: morder, masticar
+    sentences:
+      - {ja: よく噛んで食べてね。, en: "Chew well when you eat.", es: "Mastica bien al comer."}
+      - {ja: 犬が手を噛んだ。, en: "The dog bit my hand.", es: "Un perro me mordió la mano."}
+      - {ja: 緊張して何度も噛んだ。, en: "I was nervous and kept stumbling over my words.", es: "Estaba nervioso y me trabé varias veces."}
+
+  - id: 夫
+    display: 夫
+    reading: おっと
+    en: husband
+    es: esposo
+    sentences:
+      - {ja: 夫は料理が上手です。, en: "My husband is a good cook.", es: "Mi esposo cocina muy bien."}
+      - {ja: 夫と映画を見に行った。, en: "I went to see a movie with my husband.", es: "Fui al cine con mi esposo."}
+      - {ja: 夫は今、仕事で海外にいる。, en: "My husband is abroad for work right now.", es: "Mi esposo está en el extranjero por trabajo."}
+
+  - id: 手紙
+    display: 手紙
+    reading: てがみ
+    en: letter
+    es: carta
+    sentences:
+      - {ja: 母に手紙を書いた。, en: "I wrote a letter to my mom.", es: "Le escribí una carta a mi mamá."}
+      - {ja: 友達から手紙が届いた。, en: "A letter came from a friend.", es: "Me llegó una carta de un amigo."}
+      - {ja: 手紙を読んで泣いた。, en: "I cried reading the letter.", es: "Lloré al leer la carta."}
+
+  - id: 核
+    display: 核
+    reading: かく
+    en: nuclear; core
+    es: nuclear; núcleo
+    sentences:
+      - {ja: 核の問題について話した。, en: "We talked about the nuclear issue.", es: "Hablamos del problema nuclear."}
+      - {ja: 核は絶対に使っちゃ駄目だ。, en: "Nuclear weapons must never be used.", es: "Las armas nucleares nunca deben usarse."}
+      - {ja: それが計画の核です。, en: "That's the core of the plan.", es: "Ese es el núcleo del plan."}
+
+  - id: 買い物
+    display: 買い物
+    reading: かいもの
+    en: shopping
+    es: compras
+    sentences:
+      - {ja: 買い物に行ってくるね。, en: "I'm going shopping.", es: "Voy de compras."}
+      - {ja: 昨日は母と買い物した。, en: "I went shopping with my mom yesterday.", es: "Ayer fui de compras con mi mamá."}
+      - {ja: ネットで買い物するのは便利だ。, en: "Shopping online is convenient.", es: "Comprar por internet es práctico."}
+
+  - id: 恐ろしい
+    display: 恐ろしい
+    reading: おそろしい
+    en: terrifying, frightening
+    es: aterrador
+    sentences:
+      - {ja: 恐ろしい夢を見た。, en: "I had a terrifying dream.", es: "Tuve un sueño aterrador."}
+      - {ja: それは恐ろしい話だね。, en: "That's a frightening story.", es: "Esa es una historia aterradora."}
+      - {ja: 地震は本当に恐ろしい。, en: "Earthquakes are really frightening.", es: "Los terremotos dan mucho miedo."}
+
+  - id: 主に
+    display: 主に
+    reading: おもに
+    en: mainly
+    es: principalmente
+    sentences:
+      - {ja: 主に夜、仕事をしてます。, en: "I mainly work at night.", es: "Trabajo principalmente de noche."}
+      - {ja: 客は主に若い人です。, en: "The customers are mainly young people.", es: "Los clientes son principalmente jóvenes."}
+      - {ja: この店は主に魚を売ってる。, en: "This shop mainly sells fish.", es: "Esta tienda vende principalmente pescado."}
+
+  - id: 想定
+    display: 想定
+    reading: そうてい
+    en: assumption, expectation
+    es: suposición, previsión
+    sentences:
+      - {ja: それは想定してなかった。, en: "I didn't see that coming.", es: "No me esperaba eso."}
+      - {ja: 想定より時間が掛かった。, en: "It took longer than expected.", es: "Tardó más de lo previsto."}
+      - {ja: 色んな場合を想定しておこう。, en: "Let's plan for all kinds of cases.", es: "Consideremos varios casos posibles."}
+
+  - id: アジア-asia
+    display: アジア
+    reading: アジア
+    en: Asia
+    es: Asia
+    sentences:
+      - {ja: アジアを旅行したい。, en: "I want to travel around Asia.", es: "Quiero viajar por Asia."}
+      - {ja: アジアの料理が大好き。, en: "I love Asian food.", es: "Me encanta la comida asiática."}
+      - {ja: このゲームはアジアで人気がある。, en: "This game is popular in Asia.", es: "Este juego es popular en Asia."}
+
+  - id: コピー-copy
+    display: コピー
+    reading: コピー
+    en: copy
+    es: copia
+    sentences:
+      - {ja: この資料、コピーしてくれる？, en: "Can you copy these documents?", es: "¿Me sacas copia de este material?"}
+      - {ja: ファイルのコピーを作った。, en: "I made a copy of the file.", es: "Hice una copia del archivo."}
+      - {ja: それはただのコピーだよ。, en: "That's just a copy.", es: "Eso es solo una copia."}
+
+  - id: ミニ-mini
+    display: ミニ
+    reading: ミニ
+    en: mini
+    es: mini
+    sentences:
+      - {ja: ミニサイズのもありますか？, en: "Do you have a mini size too?", es: "¿También hay tamaño mini?"}
+      - {ja: ミニの車が欲しい。, en: "I want a mini car.", es: "Quiero un carro mini."}
+      - {ja: ミニの方が可愛いね。, en: "The mini one is cuter.", es: "La mini es más bonita."}
+
+  - id: 友人
+    display: 友人
+    reading: ゆうじん
+    en: friend
+    es: amigo
+    sentences:
+      - {ja: 友人と食事をしました。, en: "I had a meal with a friend.", es: "Comí con un amigo."}
+      - {ja: 彼は大学の友人です。, en: "He's a friend from university.", es: "Él es un amigo de la universidad."}
+      - {ja: 友人に相談してみた。, en: "I tried asking a friend for advice.", es: "Le pedí consejo a un amigo."}
+
+  - id: 我慢
+    display: 我慢
+    reading: がまん
+    en: patience, putting up with
+    es: aguantar
+    sentences:
+      - {ja: もう我慢できない。, en: "I can't take it anymore.", es: "Ya no aguanto más."}
+      - {ja: 痛いけど我慢して。, en: "It hurts, but bear with it.", es: "Duele, pero aguanta."}
+      - {ja: 甘い物を我慢してる。, en: "I'm holding back on sweets.", es: "Me estoy aguantando los dulces."}
+
+  - id: 抵抗
+    display: 抵抗
+    reading: ていこう
+    en: resistance
+    es: resistencia
+    sentences:
+      - {ja: ちょっと抵抗がある。, en: "I feel a bit reluctant about it.", es: "Me da un poco de reparo."}
+      - {ja: 最後まで抵抗した。, en: "They resisted to the end.", es: "Resistieron hasta el final."}
+      - {ja: 皆の前で歌うのは抵抗がある。, en: "I'm hesitant to sing in front of people.", es: "Me cuesta cantar delante de la gente."}
+
+  - id: プラン-plan
+    display: プラン
+    reading: プラン
+    en: plan
+    es: plan
+    sentences:
+      - {ja: 今年の夏のプランはある？, en: "Got any plans for this summer?", es: "¿Tienes planes para este verano?"}
+      - {ja: 安いプランに変えた。, en: "I switched to a cheaper plan.", es: "Me cambié a un plan más barato."}
+      - {ja: このプランでいこう。, en: "Let's go with this plan.", es: "Vamos con este plan."}
+
+  - id: 大きめ
+    display: 大きめ
+    reading: おおきめ
+    en: on the large side
+    es: algo grande
+    sentences:
+      - {ja: 大きめのサイズを買った。, en: "I bought a slightly bigger size.", es: "Compré una talla un poco más grande."}
+      - {ja: 野菜は大きめに切ってください。, en: "Cut the vegetables into largish pieces.", es: "Corta las verduras en trozos grandes."}
+      - {ja: この服はちょっと大きめだね。, en: "These clothes are a bit big.", es: "Esta ropa queda un poco grande."}
+
+  - id: 生物
+    display: 生物
+    reading: せいぶつ
+    en: living thing, organism
+    es: ser vivo
+    sentences:
+      - {ja: 海には色んな生物がいる。, en: "There are all kinds of creatures in the sea.", es: "En el mar hay todo tipo de seres vivos."}
+      - {ja: 高校で生物を勉強した。, en: "I studied biology in high school.", es: "Estudié biología en la prepa."}
+      - {ja: 新しい生物が見付かった。, en: "A new organism was found.", es: "Se descubrió un nuevo ser vivo."}
+
+  - id: ランキング-ranking
+    display: ランキング
+    reading: ランキング
+    en: ranking
+    es: ranking, clasificación
+    sentences:
+      - {ja: 人気ランキングで一番になった。, en: "It came first in the popularity ranking.", es: "Quedó primero en el ranking de popularidad."}
+      - {ja: ランキングを見てから選ぼう。, en: "Let's pick after checking the ranking.", es: "Elijamos después de ver el ranking."}
+      - {ja: このランキング、本当かな？, en: "I wonder if this ranking is accurate.", es: "¿Será cierto este ranking?"}
+
+  - id: 苦しい
+    display: 苦しい
+    reading: くるしい
+    en: painful, hard (to bear)
+    es: doloroso, duro
+    sentences:
+      - {ja: 息が苦しい。, en: "It's hard to breathe.", es: "Me cuesta respirar."}
+      - {ja: あの頃は本当に苦しかった。, en: "Those days were really hard.", es: "Esa época fue muy dura."}
+      - {ja: 食べすぎてお腹が苦しい。, en: "I ate too much and my stomach hurts.", es: "Comí demasiado y me duele la panza."}
+
+  - id: トラック-truck
+    display: トラック
+    reading: トラック
+    en: truck
+    es: camión
+    sentences:
+      - {ja: 大きなトラックが通った。, en: "A big truck went by.", es: "Pasó un camión grande."}
+      - {ja: 父はトラックの運転手です。, en: "My dad is a truck driver.", es: "Mi papá es camionero."}
+      - {ja: 荷物をトラックに乗せて。, en: "Load the luggage onto the truck.", es: "Sube el equipaje al camión."}
+
+  - id: 高値
+    display: 高値
+    reading: たかね
+    en: high price
+    es: precio alto
+    sentences:
+      - {ja: 株が高値を付けた。, en: "The stock hit a high.", es: "La acción alcanzó un precio alto."}
+      - {ja: 高値で売れたよ。, en: "It sold for a high price.", es: "Se vendió a buen precio."}
+      - {ja: 今は高値だから買わない方がいい。, en: "Prices are high now, so better not to buy.", es: "Ahora el precio está alto, mejor no comprar."}
+
+  - id: 魔
+    display: 魔
+    reading: ま
+    en: demon, evil spirit
+    es: demonio, mal
+    sentences:
+      - {ja: 魔が差した。, en: "I just gave in to temptation.", es: "Caí en la tentación."}
+      - {ja: ここは魔の場所だって。, en: "They say this place is cursed.", es: "Dicen que este lugar está maldito."}
+      - {ja: 魔の力を持つ王の話だ。, en: "It's a story about a king with demonic power.", es: "Es la historia de un rey con poder demoníaco."}
+
+  - id: 資金
+    display: 資金
+    reading: しきん
+    en: funds, capital
+    es: fondos, capital
+    sentences:
+      - {ja: 資金が足りない。, en: "We don't have enough funds.", es: "No tenemos suficientes fondos."}
+      - {ja: 新しい事業の資金を集めてる。, en: "I'm raising funds for a new business.", es: "Estoy juntando capital para un negocio nuevo."}
+      - {ja: 資金はどこから来たの？, en: "Where did the money come from?", es: "¿De dónde salió el dinero?"}
+
+  - id: 輪
+    display: 輪
+    reading: わ
+    en: ring, circle
+    es: círculo, aro
+    sentences:
+      - {ja: 皆で輪になって座った。, en: "We all sat in a circle.", es: "Nos sentamos todos en círculo."}
+      - {ja: 友達の輪が広がった。, en: "My circle of friends grew.", es: "Mi círculo de amigos creció."}
+      - {ja: 糸で小さな輪を作って。, en: "Make a small loop with the thread.", es: "Haz un aro pequeño con el hilo."}
+
+  - id: 防止
+    display: 防止
+    reading: ぼうし
+    en: prevention
+    es: prevención
+    sentences:
+      - {ja: 事故を防止しよう。, en: "Let's prevent accidents.", es: "Prevengamos los accidentes."}
+      - {ja: これは感染防止の対策です。, en: "This is a measure to prevent infection.", es: "Esta es una medida para prevenir contagios."}
+      - {ja: 感染防止にマスクを付けて。, en: "Wear a mask as a precaution.", es: "Ponte el cubrebocas como prevención."}
+
+  - id: 唯一
+    display: 唯一
+    reading: ゆいいつ
+    en: the only, sole
+    es: único
+    sentences:
+      - {ja: これが唯一の方法だ。, en: "This is the only way.", es: "Esta es la única forma."}
+      - {ja: 彼は唯一の友達です。, en: "He's my only friend.", es: "Él es mi único amigo."}
+      - {ja: 料理が唯一できることかな。, en: "Cooking is about the only thing I can do.", es: "Cocinar es casi lo único que sé hacer."}
+
+  - id: 仕方無い
+    display: 仕方ない
+    reading: しかたない
+    en: it can't be helped
+    es: no hay remedio
+    sentences:
+      - {ja: 仕方ないね。, en: "Oh well, it can't be helped.", es: "Ni modo, qué se le va a hacer."}
+      - {ja: 雨だから仕方ない。, en: "It's raining, so there's nothing we can do.", es: "Está lloviendo, no hay remedio."}
+      - {ja: 終わったことは仕方ないよ。, en: "What's done is done.", es: "Lo hecho, hecho está."}
+
+  - id: 繋げる
+    display: 繋げる
+    reading: つなげる
+    en: to connect, to link
+    es: conectar, unir
+    sentences:
+      - {ja: このケーブルをパソコンに繋げて。, en: "Connect this cable to the computer.", es: "Conecta este cable a la computadora."}
+      - {ja: 二人で手を繋げて歩いた。, en: "The two of them walked holding hands.", es: "Los dos caminaron tomados de la mano."}
+      - {ja: この経験を次に繋げたい。, en: "I want to use this experience for next time.", es: "Quiero aprovechar esta experiencia para la próxima."}
+
+  - id: 他人
+    display: 他人
+    reading: たにん
+    en: other people, stranger
+    es: los demás, extraño
+    sentences:
+      - {ja: 他人と比べなくていいよ。, en: "You don't have to compare yourself to others.", es: "No tienes que compararte con los demás."}
+      - {ja: 他人の話は気にしない。, en: "I don't worry about what others say.", es: "No me importa lo que digan los demás."}
+      - {ja: 彼とはもう他人だ。, en: "He and I are strangers now.", es: "Él y yo ya somos unos extraños."}
+
+  - id: タイ-thailand
+    display: タイ
+    reading: タイ
+    en: Thailand
+    es: Tailandia
+    sentences:
+      - {ja: タイに旅行に行った。, en: "I went on a trip to Thailand.", es: "Fui de viaje a Tailandia."}
+      - {ja: タイの料理は辛いけど旨い。, en: "Thai food is spicy but tasty.", es: "La comida tailandesa es picante pero rica."}
+      - {ja: タイは今、暑いらしいよ。, en: "Apparently it's hot in Thailand now.", es: "Parece que en Tailandia hace calor ahora."}
+
+  - id: 売り上げ
+    display: 売り上げ
+    reading: うりあげ
+    en: sales, revenue
+    es: ventas
+    sentences:
+      - {ja: 今年の売り上げはどう？, en: "How are sales this year?", es: "¿Cómo van las ventas este año?"}
+      - {ja: 売り上げが少しずつ増えてる。, en: "Sales are slowly going up.", es: "Las ventas están subiendo poco a poco."}
+      - {ja: 去年より売り上げが下がった。, en: "Sales dropped compared to last year.", es: "Las ventas bajaron respecto al año pasado."}
+
+  - id: 間に合う
+    display: 間に合う
+    reading: まにあう
+    en: to make it in time
+    es: llegar a tiempo
+    sentences:
+      - {ja: 電車に間に合った！, en: "I made the train!", es: "¡Alcancé el tren!"}
+      - {ja: 急がないと間に合わないよ。, en: "If we don't hurry, we won't make it.", es: "Si no nos apuramos, no llegamos."}
+      - {ja: 明日までに間に合いますか？, en: "Will it be ready by tomorrow?", es: "¿Estará listo para mañana?"}
+
+  - id: 肢
+    display: 肢
+    reading: し
+    en: option (in 選択肢, choices)
+    es: opción (en 選択肢, alternativas)
+    sentences:
+      - {ja: 選択肢が多すぎる。, en: "There are too many options.", es: "Hay demasiadas opciones."}
+      - {ja: 他の選択肢はないの？, en: "Isn't there any other option?", es: "¿No hay otra opción?"}
+      - {ja: それもいい選択肢だね。, en: "That's a good option too.", es: "Esa también es una buena opción."}
+
+  - id: 醤油
+    display: 醤油
+    reading: しょうゆ
+    en: soy sauce
+    es: salsa de soya
+    sentences:
+      - {ja: 醤油を取ってくれる？, en: "Can you pass the soy sauce?", es: "¿Me pasas la salsa de soya?"}
+      - {ja: 醤油を少し足して。, en: "Add a little soy sauce.", es: "Agrega un poco de salsa de soya."}
+      - {ja: このラーメンは醤油の味だ。, en: "This ramen is soy sauce flavored.", es: "Este ramen es de sabor a salsa de soya."}
+
+  - id: 分かれる
+    display: 分かれる
+    reading: わかれる
+    en: to split, to be divided
+    es: dividirse, separarse
+    sentences:
+      - {ja: 意見が分かれた。, en: "Opinions were divided.", es: "Las opiniones estaban divididas."}
+      - {ja: ここで道が分かれてる。, en: "The road splits here.", es: "Aquí el camino se divide."}
+      - {ja: グループに分かれてください。, en: "Please split into groups.", es: "Divídanse en grupos, por favor."}
+
+  - id: ブラシ-brush
+    display: ブラシ
+    reading: ブラシ
+    en: brush
+    es: cepillo
+    sentences:
+      - {ja: ブラシで髪を整えた。, en: "I brushed my hair.", es: "Me cepillé el pelo."}
+      - {ja: 新しい歯のブラシを買った。, en: "I bought a new toothbrush.", es: "Compré un cepillo de dientes nuevo."}
+      - {ja: ブラシで靴を洗って。, en: "Wash the shoes with a brush.", es: "Lava los zapatos con un cepillo."}
+
+  - id: たっぷり
+    display: たっぷり
+    reading: たっぷり
+    en: plenty, generously
+    es: bastante, abundante
+    sentences:
+      - {ja: チーズをたっぷり乗せた。, en: "I put plenty of cheese on it.", es: "Le puse mucho queso."}
+      - {ja: 時間はたっぷりあるよ。, en: "We have plenty of time.", es: "Tenemos tiempo de sobra."}
+      - {ja: 昨日はたっぷり寝た。, en: "I slept a lot yesterday.", es: "Ayer dormí muchísimo."}
+
+  - id: 掘る
+    display: 掘る
+    reading: ほる
+    en: to dig
+    es: cavar
+    sentences:
+      - {ja: 犬が穴を掘ってる。, en: "The dog is digging a hole.", es: "El perro está cavando un hoyo."}
+      - {ja: 子供と土を掘って遊んだ。, en: "I played digging in the dirt with the kids.", es: "Jugué a cavar en la tierra con los niños."}
+      - {ja: もっと深く掘ってみよう。, en: "Let's try digging deeper.", es: "Intentemos cavar más hondo."}
+
+  - id: 整理
+    display: 整理
+    reading: せいり
+    en: sorting out, tidying up
+    es: ordenar, organizar
+    sentences:
+      - {ja: 部屋を整理しなきゃ。, en: "I have to tidy up my room.", es: "Tengo que ordenar mi cuarto."}
+      - {ja: ちょっと頭を整理したい。, en: "Let me get my thoughts in order.", es: "Déjame ordenar mis ideas."}
+      - {ja: 写真を整理してたら昔のが出てきた。, en: "While sorting photos, I found some old ones.", es: "Ordenando fotos, encontré unas viejas."}
+
+  - id: 禁止
+    display: 禁止
+    reading: きんし
+    en: prohibition, banned
+    es: prohibido
+    sentences:
+      - {ja: ここは撮影禁止です。, en: "No photos allowed here.", es: "Aquí está prohibido tomar fotos."}
+      - {ja: スマホの使用は禁止です。, en: "Using phones is prohibited.", es: "Está prohibido usar el celular."}
+      - {ja: その言葉は禁止！, en: "That word is banned!", es: "¡Esa palabra está prohibida!"}
+
+  - id: 吹く
+    display: 吹く
+    reading: ふく
+    en: to blow
+    es: soplar
+    sentences:
+      - {ja: 今日は風が強く吹いてる。, en: "The wind is blowing hard today.", es: "Hoy sopla mucho viento."}
+      - {ja: 強い風が吹いて窓が開いた。, en: "A strong wind blew and the window opened.", es: "Sopló un viento fuerte y se abrió la ventana."}
+      - {ja: 夏の夜、気持ちいい風が吹いてた。, en: "On that summer night, a nice breeze was blowing.", es: "Esa noche de verano soplaba una brisa agradable."}
+
+  - id: 医者
+    display: 医者
+    reading: いしゃ
+    en: doctor
+    es: médico, doctor
+    sentences:
+      - {ja: 医者に行った方がいいよ。, en: "You should go to the doctor.", es: "Deberías ir al médico."}
+      - {ja: 兄は医者です。, en: "My older brother is a doctor.", es: "Mi hermano mayor es médico."}
+      - {ja: 将来は医者になりたい。, en: "I want to be a doctor in the future.", es: "En el futuro quiero ser médico."}
+
+  - id: 勿体
+    display: もったいない
+    reading: もったい
+    en: (in もったいない) wasteful, what a waste
+    es: (en もったいない) qué desperdicio
+    sentences:
+      - {ja: 捨てるのはもったいない。, en: "It's a waste to throw it away.", es: "Es un desperdicio tirarlo."}
+      - {ja: 時間がもったいないよ。, en: "That's a waste of time.", es: "Es una pérdida de tiempo."}
+      - {ja: 使わないのはもったいないね。, en: "It's a shame not to use it.", es: "Es una lástima no usarlo."}
+
+  - id: 文章
+    display: 文章
+    reading: ぶんしょう
+    en: writing, text
+    es: texto, redacción
+    sentences:
+      - {ja: 彼は文章が上手だ。, en: "He's a good writer.", es: "Él escribe muy bien."}
+      - {ja: この文章、ちょっと長いね。, en: "This text is a bit long.", es: "Este texto es un poco largo."}
+      - {ja: 文章を読んで質問に答えてください。, en: "Read the passage and answer the questions.", es: "Lee el texto y responde las preguntas."}
+
+  - id: 妹
+    display: 妹
+    reading: いもうと
+    en: younger sister
+    es: hermana menor
+    sentences:
+      - {ja: 妹は大学生です。, en: "My younger sister is a college student.", es: "Mi hermana menor es universitaria."}
+      - {ja: 妹と買い物に行った。, en: "I went shopping with my little sister.", es: "Fui de compras con mi hermana menor."}
+      - {ja: 妹がいるの？, en: "You have a younger sister?", es: "¿Tienes una hermana menor?"}
+
+  - id: てらっしゃる
+    display: てらっしゃる
+    reading: てらっしゃる
+    en: (polite) is ...ing (short for ていらっしゃる)
+    es: (cortés) está ...ndo (forma corta de ていらっしゃる)
+    sentences:
+      - {ja: 何してらっしゃるんですか？, en: "What are you doing?", es: "¿Qué está haciendo usted?"}
+      - {ja: 先生は今、何を読んでらっしゃるの？, en: "What are you reading now, sensei?", es: "¿Qué está leyendo ahora, profesor?"}
+      - {ja: どこに住んでらっしゃるんですか？, en: "Where do you live?", es: "¿Dónde vive usted?"}
+
+  - id: オプション-option
+    display: オプション
+    reading: オプション
+    en: option, extra
+    es: opción, extra
+    sentences:
+      - {ja: これはオプションで付けることができます。, en: "You can add this as an option.", es: "Esto se puede agregar como opción."}
+      - {ja: オプションは全部いらない。, en: "I don't need any of the extras.", es: "No necesito ninguno de los extras."}
+      - {ja: 設定のオプションを見てみて。, en: "Take a look at the settings options.", es: "Mira las opciones de configuración."}
+
+  - id: 思い出
+    display: 思い出
+    reading: おもいで
+    en: memory (of the past)
+    es: recuerdo
+    sentences:
+      - {ja: いい思い出になったね。, en: "It became a good memory.", es: "Quedó como un lindo recuerdo."}
+      - {ja: 子供の頃の思い出は大切だ。, en: "Childhood memories are precious.", es: "Los recuerdos de la infancia son valiosos."}
+      - {ja: この写真には色んな思い出がある。, en: "This photo holds a lot of memories.", es: "Esta foto guarda muchos recuerdos."}
+
+  - id: 涙
+    display: 涙
+    reading: なみだ
+    en: tear(s)
+    es: lágrima
+    sentences:
+      - {ja: 涙が止まらない。, en: "I can't stop crying.", es: "No puedo parar de llorar."}
+      - {ja: その映画を見て涙が出た。, en: "That movie brought tears to my eyes.", es: "Esa película me hizo llorar."}
+      - {ja: 彼女は涙を流した。, en: "She shed tears.", es: "Ella derramó lágrimas."}
+
+  - id: 宣言
+    display: 宣言
+    reading: せんげん
+    en: declaration
+    es: declaración
+    sentences:
+      - {ja: 彼は優勝を宣言した。, en: "He declared he would win.", es: "Él declaró que ganaría."}
+      - {ja: 今年は毎日運動すると宣言します！, en: "I declare that I'll exercise every day this year!", es: "¡Declaro que este año haré ejercicio todos los días!"}
+      - {ja: 政府が宣言を出した。, en: "The government issued a declaration.", es: "El gobierno emitió una declaración."}
+
+  - id: レンジ-range
+    display: レンジ
+    reading: レンジ
+    en: microwave (oven)
+    es: microondas
+    sentences:
+      - {ja: 電子レンジを使ってもいい？, en: "Can I use the microwave?", es: "¿Puedo usar el microondas?"}
+      - {ja: これ、レンジに入れて。, en: "Put this in the microwave.", es: "Mete esto al microondas."}
+      - {ja: レンジが壊れた。, en: "The microwave broke.", es: "Se descompuso el microondas."}
+
+  - id: 基礎
+    display: 基礎
+    reading: きそ
+    en: basics, foundation
+    es: base, fundamentos
+    sentences:
+      - {ja: 基礎から勉強しよう。, en: "Let's study from the basics.", es: "Estudiemos desde lo básico."}
+      - {ja: 基礎が一番大事です。, en: "The basics are the most important thing.", es: "Lo básico es lo más importante."}
+      - {ja: 家の基礎を作ってる。, en: "They're building the house's foundation.", es: "Están haciendo los cimientos de la casa."}
+
+  - id: ミサイル-missile
+    display: ミサイル
+    reading: ミサイル
+    en: missile
+    es: misil
+    sentences:
+      - {ja: ミサイルが飛んだらしい。, en: "Apparently a missile was fired.", es: "Parece que lanzaron un misil."}
+      - {ja: ニュースでミサイルの話をしてた。, en: "The news was talking about missiles.", es: "En las noticias hablaban de misiles."}
+      - {ja: ミサイルが海に落ちた。, en: "The missile fell into the sea.", es: "El misil cayó al mar."}
+
+  - id: 兄弟
+    display: 兄弟
+    reading: きょうだい
+    en: siblings, brothers
+    es: hermanos
+    sentences:
+      - {ja: 兄弟はいますか？, en: "Do you have any siblings?", es: "¿Tienes hermanos?"}
+      - {ja: 兄弟でよく遊んだ。, en: "We siblings played together a lot.", es: "Los hermanos jugábamos mucho juntos."}
+      - {ja: 兄弟と一緒に住んでる。, en: "I live with my siblings.", es: "Vivo con mis hermanos."}
+
+  - id: 金融
+    display: 金融
+    reading: きんゆう
+    en: finance
+    es: finanzas
+    sentences:
+      - {ja: 兄は金融の仕事をしてる。, en: "My brother works in finance.", es: "Mi hermano trabaja en finanzas."}
+      - {ja: 金融の知識が必要だ。, en: "You need financial knowledge.", es: "Hace falta saber de finanzas."}
+      - {ja: 金融の市場が不安定だ。, en: "The financial markets are unstable.", es: "Los mercados financieros están inestables."}
+
+  - id: 栄養
+    display: 栄養
+    reading: えいよう
+    en: nutrition
+    es: nutrición
+    sentences:
+      - {ja: 野菜は栄養がたっぷりある。, en: "Vegetables are packed with nutrients.", es: "Las verduras tienen muchos nutrientes."}
+      - {ja: ちゃんと栄養を取ってね。, en: "Make sure you eat well.", es: "Aliméntate bien, ¿eh?"}
+      - {ja: 栄養のバランスを考えて料理してる。, en: "I cook with a balanced diet in mind.", es: "Cocino pensando en una dieta equilibrada."}
+
+  - id: 溜める
+    display: 溜める
+    reading: ためる
+    en: to save up, to accumulate
+    es: acumular, ahorrar
+    sentences:
+      - {ja: ストレスを溜めないでね。, en: "Don't let stress build up.", es: "No acumules estrés."}
+      - {ja: 旅行に行きたいから金を溜めてる。, en: "I'm saving money because I want to travel.", es: "Estoy ahorrando porque quiero viajar."}
+      - {ja: 風呂に湯を溜めておいて。, en: "Fill the bath with hot water.", es: "Llena la tina con agua caliente."}
+
+  - id: 季節
+    display: 季節
+    reading: きせつ
+    en: season
+    es: estación (del año)
+    sentences:
+      - {ja: どの季節が一番好き？, en: "Which season do you like best?", es: "¿Qué estación te gusta más?"}
+      - {ja: 今の季節は桜が奇麗だよ。, en: "The cherry blossoms are beautiful this time of year.", es: "En esta época los cerezos están preciosos."}
+      - {ja: 季節で味が変わる。, en: "The taste changes with the season.", es: "El sabor cambia según la estación."}
+
+  - id: 埋める
+    display: 埋める
+    reading: うめる
+    en: to bury, to fill in
+    es: enterrar, rellenar
+    sentences:
+      - {ja: 犬が骨を埋めた。, en: "The dog buried a bone.", es: "El perro enterró un hueso."}
+      - {ja: 空いてる所を埋めてください。, en: "Please fill in the blanks.", es: "Llena los espacios vacíos, por favor."}
+      - {ja: 穴を土で埋めよう。, en: "Let's fill the hole with dirt.", es: "Rellenemos el hoyo con tierra."}
+
+  - id: 体制
+    display: 体制
+    reading: たいせい
+    en: system, structure (of an organization)
+    es: sistema, estructura
+    sentences:
+      - {ja: 会社の体制が変わった。, en: "The company's structure changed.", es: "Cambió la estructura de la empresa."}
+      - {ja: サポートの体制を作りたい。, en: "We want to set up a support system.", es: "Queremos armar un sistema de apoyo."}
+      - {ja: 今の体制じゃ無理だよ。, en: "It's impossible with the current setup.", es: "Con el sistema actual es imposible."}
+
+  - id: 祭り
+    display: 祭り
+    reading: まつり
+    en: festival
+    es: festival
+    sentences:
+      - {ja: 祭りに行こうよ。, en: "Let's go to the festival.", es: "Vamos al festival."}
+      - {ja: 町の祭りはいつ？, en: "When is the town festival?", es: "¿Cuándo es el festival del pueblo?"}
+      - {ja: 祭りの夜は人がすごく多い。, en: "The night of the festival is really crowded.", es: "La noche del festival hay muchísima gente."}
+
+  - id: 果たす
+    display: 果たす
+    reading: はたす
+    en: to fulfill, to carry out
+    es: cumplir
+    sentences:
+      - {ja: 約束を果たした。, en: "I kept my promise.", es: "Cumplí mi promesa."}
+      - {ja: 自分の役割を果たしたい。, en: "I want to do my part.", es: "Quiero cumplir con mi papel."}
+      - {ja: 大事な役を果たしてくれた。, en: "You played an important role.", es: "Cumpliste un papel importante."}
+
+  - id: エンド-end
+    display: エンド
+    reading: エンド
+    en: end, ending
+    es: final
+    sentences:
+      - {ja: いいエンドだったね。, en: "That was a nice ending.", es: "Fue un buen final."}
+      - {ja: このゲームはエンドが沢山あるらしい。, en: "Apparently this game has lots of endings.", es: "Parece que este juego tiene muchos finales."}
+      - {ja: 悲しいエンドだった。, en: "It was a sad ending.", es: "Fue un final triste."}
+
+  - id: 否定
+    display: 否定
+    reading: ひてい
+    en: denial
+    es: negación
+    sentences:
+      - {ja: 彼はすぐ否定した。, en: "He denied it right away.", es: "Él lo negó enseguida."}
+      - {ja: 人の意見を否定しないで。, en: "Don't shoot down other people's opinions.", es: "No rechaces las opiniones de los demás."}
+      - {ja: 否定はできないね。, en: "I can't deny it.", es: "No lo puedo negar."}
+
+  - id: 拠点
+    display: 拠点
+    reading: きょてん
+    en: base (of operations)
+    es: base
+    sentences:
+      - {ja: 東京を拠点に活動してます。, en: "I'm based in Tokyo.", es: "Trabajo con base en Tokio."}
+      - {ja: 新しい拠点を作った。, en: "We set up a new base.", es: "Creamos una nueva base."}
+      - {ja: 敵の拠点を攻撃しよう。, en: "Let's attack the enemy base.", es: "Ataquemos la base enemiga."}
+
+  - id: 社員
+    display: 社員
+    reading: しゃいん
+    en: employee
+    es: empleado
+    sentences:
+      - {ja: 彼はこの会社の社員です。, en: "He's an employee of this company.", es: "Él es empleado de esta empresa."}
+      - {ja: 社員が皆、集まった。, en: "All the employees gathered.", es: "Se reunieron todos los empleados."}
+      - {ja: 新しい社員を探してる。, en: "We're looking for new employees.", es: "Estamos buscando empleados nuevos."}
+
+  - id: 避難
+    display: 避難
+    reading: ひなん
+    en: evacuation, taking shelter
+    es: evacuación
+    sentences:
+      - {ja: 地震の後、学校に避難した。, en: "After the earthquake we took shelter at the school.", es: "Después del terremoto nos refugiamos en la escuela."}
+      - {ja: すぐに避難してください。, en: "Please evacuate immediately.", es: "Evacúen de inmediato, por favor."}
+      - {ja: 避難する場所を確認しておこう。, en: "Let's check where to evacuate to.", es: "Revisemos a dónde evacuar."}
+
+  - id: 滑る
+    display: 滑る
+    reading: すべる
+    en: to slip, to slide
+    es: resbalar
+    sentences:
+      - {ja: 雪で滑ったら危ないよ。, en: "It's dangerous if you slip on the snow.", es: "Es peligroso resbalar en la nieve."}
+      - {ja: 床が滑るから注意して。, en: "The floor is slippery, be careful.", es: "El piso resbala, ten cuidado."}
+      - {ja: 階段で滑って腰を打った。, en: "I slipped on the stairs and hit my back.", es: "Me resbalé en las escaleras y me golpeé la espalda."}
+
+  - id: 増加
+    display: 増加
+    reading: ぞうか
+    en: increase
+    es: aumento
+    sentences:
+      - {ja: 観光客が増加してる。, en: "The number of tourists is increasing.", es: "Los turistas están aumentando."}
+      - {ja: 去年より売り上げが増加した。, en: "Sales increased compared to last year.", es: "Las ventas aumentaron respecto al año pasado."}
+      - {ja: 感染の増加が心配だ。, en: "The rise in infections is worrying.", es: "Preocupa el aumento de contagios."}
+
+  - id: 寄せる
+    display: 寄せる
+    reading: よせる
+    en: to bring closer, to pull over
+    es: acercar, arrimar
+    sentences:
+      - {ja: 車を左に寄せて。, en: "Pull the car over to the left.", es: "Orilla el carro a la izquierda."}
+      - {ja: 椅子をこっちに寄せてくれる？, en: "Can you move the chair over here?", es: "¿Puedes acercar la silla para acá?"}
+      - {ja: 皆の期待を寄せてる。, en: "Everyone's hopes are on him.", es: "Todos tienen puestas sus esperanzas en él."}
+
+  - id: 部隊
+    display: 部隊
+    reading: ぶたい
+    en: unit, troops
+    es: tropa, unidad
+    sentences:
+      - {ja: 部隊が町に着いた。, en: "The troops arrived in town.", es: "La tropa llegó al pueblo."}
+      - {ja: 彼は特別な部隊にいた。, en: "He was in a special unit.", es: "Él estaba en una unidad especial."}
+      - {ja: 部隊を前に進めろ！, en: "Move the troops forward!", es: "¡Hagan avanzar la tropa!"}
+
+  - id: 流行る
+    display: 流行る
+    reading: はやる
+    en: to be popular, to be in fashion
+    es: estar de moda
+    sentences:
+      - {ja: 今これが流行ってるよ。, en: "This is really popular right now.", es: "Esto está de moda ahora."}
+      - {ja: このゲーム、学校で流行ってる。, en: "This game is popular at school.", es: "Este juego está de moda en la escuela."}
+      - {ja: 昔、この曲がすごく流行った。, en: "This song was a huge hit back in the day.", es: "Antes esta canción estuvo muy de moda."}
+
+  - id: 噂
+    display: 噂
+    reading: うわさ
+    en: rumor
+    es: rumor
+    sentences:
+      - {ja: 変な噂を聞いた。, en: "I heard a weird rumor.", es: "Escuché un rumor raro."}
+      - {ja: それはただの噂だよ。, en: "That's just a rumor.", es: "Eso es solo un rumor."}
+      - {ja: 二人が付き合ってるって噂がある。, en: "There's a rumor the two of them are dating.", es: "Dicen que esos dos andan juntos."}
+
+  - id: 関数
+    display: 関数
+    reading: かんすう
+    en: function (math, programming)
+    es: función (matemáticas, programación)
+    sentences:
+      - {ja: この関数を使えば簡単だよ。, en: "It's easy if you use this function.", es: "Es fácil si usas esta función."}
+      - {ja: 関数は難しいけど面白い。, en: "Functions are hard but interesting.", es: "Las funciones son difíciles pero interesantes."}
+      - {ja: 新しい関数を作った。, en: "I wrote a new function.", es: "Escribí una función nueva."}
+
+  - id: 野球
+    display: 野球
+    reading: やきゅう
+    en: baseball
+    es: béisbol
+    sentences:
+      - {ja: 野球が好きですか？, en: "Do you like baseball?", es: "¿Te gusta el béisbol?"}
+      - {ja: 子供の頃、野球をやってた。, en: "I played baseball as a kid.", es: "De niño jugaba béisbol."}
+      - {ja: 明日、野球の試合を見に行く。, en: "Tomorrow I'm going to see a baseball game.", es: "Mañana voy a ver un partido de béisbol."}
+
+  - id: 勤める
+    display: 勤める
+    reading: つとめる
+    en: to work for (a company)
+    es: trabajar en (una empresa)
+    sentences:
+      - {ja: 父は銀行に勤めてます。, en: "My father works at a bank.", es: "Mi papá trabaja en un banco."}
+      - {ja: どこに勤めてるの？, en: "Where do you work?", es: "¿Dónde trabajas?"}
+      - {ja: この会社に勤めてもう長い。, en: "I've worked at this company a long time.", es: "Ya llevo mucho tiempo en esta empresa."}
+
+  - id: 地上
+    display: 地上
+    reading: ちじょう
+    en: ground level, on the ground
+    es: superficie, nivel del suelo
+    sentences:
+      - {ja: 地下から地上に出た。, en: "We came up from underground to street level.", es: "Salimos del subterráneo a la superficie."}
+      - {ja: 地上はすごく暑いね。, en: "It's really hot up on the surface.", es: "Afuera, en la superficie, hace mucho calor."}
+      - {ja: 鳥が地上に下りてきた。, en: "A bird came down to the ground.", es: "Un pájaro bajó al suelo."}
+
+  - id: 発電
+    display: 発電
+    reading: はつでん
+    en: power generation
+    es: generación de electricidad
+    sentences:
+      - {ja: 太陽の光で発電してる。, en: "It generates power from sunlight.", es: "Genera electricidad con la luz del sol."}
+      - {ja: 風で発電する方法もある。, en: "There's also a way to generate power with wind.", es: "También se puede generar electricidad con el viento."}
+      - {ja: この発電は環境に優しい。, en: "This kind of power generation is eco-friendly.", es: "Esta forma de generar energía es ecológica."}
+
+  - id: 製造
+    display: 製造
+    reading: せいぞう
+    en: manufacturing
+    es: fabricación
+    sentences:
+      - {ja: この工場で車を製造してる。, en: "They make cars at this factory.", es: "En esta fábrica producen carros."}
+      - {ja: 製造に時間が掛かる。, en: "Manufacturing takes time.", es: "La fabricación toma tiempo."}
+      - {ja: 製造の現場で働いてる。, en: "I work on the production floor.", es: "Trabajo en la planta de producción."}
+
+  - id: 結論
+    display: 結論
+    reading: けつろん
+    en: conclusion
+    es: conclusión
+    sentences:
+      - {ja: 結論から言うと、無理です。, en: "To get to the point, it's impossible.", es: "Para ir al grano, es imposible."}
+      - {ja: まだ結論は出てない。, en: "We haven't reached a conclusion yet.", es: "Todavía no hay una conclusión."}
+      - {ja: 結論を急がないで。, en: "Don't jump to conclusions.", es: "No te apresures a sacar conclusiones."}
+
+  - id: 応ずる
+    display: 応じる
+    reading: おうじる
+    en: to respond to, to accept
+    es: responder a, aceptar
+    sentences:
+      - {ja: 質問に応じてくれた。, en: "They answered our questions.", es: "Respondieron a nuestras preguntas."}
+      - {ja: 相談に応じます。, en: "I'm happy to give advice.", es: "Estoy disponible para consultas."}
+      - {ja: 状況に応じて変えよう。, en: "Let's change it depending on the situation.", es: "Cambiémoslo según la situación."}
+
+  - id: 寿司
+    display: 寿司
+    reading: すし
+    en: sushi
+    es: sushi
+    sentences:
+      - {ja: 寿司を食べに行こう。, en: "Let's go eat sushi.", es: "Vamos a comer sushi."}
+      - {ja: この店の寿司は最高だ。, en: "The sushi here is the best.", es: "El sushi de este lugar es lo máximo."}
+      - {ja: 寿司は好きだけど、高いよね。, en: "I like sushi, but it's expensive.", es: "Me gusta el sushi, pero es caro."}
+
+  - id: 優秀
+    display: 優秀
+    reading: ゆうしゅう
+    en: excellent, outstanding
+    es: excelente, sobresaliente
+    sentences:
+      - {ja: 彼女はすごく優秀な学生だ。, en: "She's a really excellent student.", es: "Ella es una estudiante sobresaliente."}
+      - {ja: 優秀な人が多い会社です。, en: "It's a company with many talented people.", es: "Es una empresa con mucha gente talentosa."}
+      - {ja: このアプリは本当に優秀。, en: "This app is really great.", es: "Esta app es buenísima."}
+
+  - id: 煩い
+    display: うるさい
+    reading: うるさい
+    en: noisy, annoying
+    es: ruidoso, molesto
+    sentences:
+      - {ja: 外がうるさいね。, en: "It's noisy outside.", es: "Hay mucho ruido afuera."}
+      - {ja: うるさい！静かにして！, en: "Shut up! Be quiet!", es: "¡Cállate! ¡Haz silencio!"}
+      - {ja: 母は勉強にうるさい。, en: "My mom is strict about studying.", es: "Mi mamá es muy exigente con el estudio."}
+
+  - id: チップ-chip
+    display: チップ
+    reading: チップ
+    en: chip; tip
+    es: chip; propina
+    sentences:
+      - {ja: アメリカではチップを払う。, en: "In America you pay a tip.", es: "En Estados Unidos se deja propina."}
+      - {ja: 新しいチップで性能が上がった。, en: "The new chip boosted performance.", es: "El nuevo chip mejoró el rendimiento."}
+      - {ja: チップはいくら置けばいい？, en: "How much should I leave as a tip?", es: "¿Cuánto debo dejar de propina?"}
+
+  - id: 同じく
+    display: 同じく
+    reading: おなじく
+    en: likewise, similarly
+    es: igualmente, del mismo modo
+    sentences:
+      - {ja: 僕も同じく、そう思います。, en: "I think so too.", es: "Yo también pienso lo mismo."}
+      - {ja: 兄と同じく、医者になった。, en: "Like my brother, I became a doctor.", es: "Igual que mi hermano, me hice médico."}
+      - {ja: 去年と同じく、今年も雪が多い。, en: "Like last year, there's lots of snow this year.", es: "Igual que el año pasado, este año hay mucha nieve."}
+
+  - id: 広告
+    display: 広告
+    reading: こうこく
+    en: advertisement
+    es: anuncio, publicidad
+    sentences:
+      - {ja: 広告が多すぎる。, en: "There are too many ads.", es: "Hay demasiados anuncios."}
+      - {ja: 新聞に広告を出した。, en: "We put an ad in the newspaper.", es: "Pusimos un anuncio en el periódico."}
+      - {ja: この広告、面白いね。, en: "This ad is funny.", es: "Este anuncio está chistoso."}
+
+  - id: 前提
+    display: 前提
+    reading: ぜんてい
+    en: premise, assumption
+    es: premisa
+    sentences:
+      - {ja: 結婚を前提に付き合ってます。, en: "We're dating with marriage in mind.", es: "Salimos con la idea de casarnos."}
+      - {ja: その前提が間違ってる。, en: "That premise is wrong.", es: "Esa premisa está mal."}
+      - {ja: 皆が来る前提で準備しよう。, en: "Let's prepare assuming everyone will come.", es: "Preparemos todo suponiendo que vienen todos."}
+
+  - id: インド-india
+    display: インド
+    reading: インド
+    en: India
+    es: India
+    sentences:
+      - {ja: インドのカレーが大好き。, en: "I love Indian curry.", es: "Me encanta el curry de la India."}
+      - {ja: インドに行ったことある？, en: "Have you been to India?", es: "¿Has ido a la India?"}
+      - {ja: インドは人がすごく多い。, en: "India has so many people.", es: "En la India hay muchísima gente."}
+
+  - id: 交通
+    display: 交通
+    reading: こうつう
+    en: traffic, transportation
+    es: tráfico, transporte
+    sentences:
+      - {ja: この町は交通が便利だ。, en: "Getting around this town is easy.", es: "En este pueblo el transporte es práctico."}
+      - {ja: 交通の事故があったらしい。, en: "Apparently there was a traffic accident.", es: "Parece que hubo un accidente de tránsito."}
+      - {ja: 交通のルールを守ろう。, en: "Let's follow the traffic rules.", es: "Respetemos las reglas de tránsito."}
+
+  - id: 副
+    display: 副
+    reading: ふく
+    en: vice-, deputy-, sub-
+    es: vice-, sub-
+    sentences:
+      - {ja: 彼は副社長です。, en: "He's the vice president.", es: "Él es el vicepresidente."}
+      - {ja: 副社長と話した。, en: "I talked with the vice president.", es: "Hablé con el vicepresidente."}
+      - {ja: 副大統領が発言した。, en: "The vice president made a statement.", es: "El vicepresidente hizo una declaración."}
+
+  - id: 踊る
+    display: 踊る
+    reading: おどる
+    en: to dance
+    es: bailar
+    sentences:
+      - {ja: 一緒に踊ろう！, en: "Let's dance together!", es: "¡Bailemos juntos!"}
+      - {ja: 祭りで皆が踊ってた。, en: "Everyone was dancing at the festival.", es: "Todos bailaban en el festival."}
+      - {ja: 踊るのは苦手です。, en: "I'm not good at dancing.", es: "No soy bueno bailando."}
+
+  - id: キッチン-kitchen
+    display: キッチン
+    reading: キッチン
+    en: kitchen
+    es: cocina
+    sentences:
+      - {ja: 母はキッチンにいるよ。, en: "Mom's in the kitchen.", es: "Mi mamá está en la cocina."}
+      - {ja: キッチンが広い家がいい。, en: "I want a house with a big kitchen.", es: "Quiero una casa con cocina grande."}
+      - {ja: キッチンを掃除した。, en: "I cleaned the kitchen.", es: "Limpié la cocina."}
+
+  - id: 怪我
+    display: 怪我
+    reading: けが
+    en: injury
+    es: herida, lesión
+    sentences:
+      - {ja: 怪我はない？, en: "Are you hurt?", es: "¿Estás herido?"}
+      - {ja: 試合で足を怪我した。, en: "I hurt my leg in the game.", es: "Me lastimé la pierna en el partido."}
+      - {ja: 怪我に気を付けて。, en: "Be careful not to get hurt.", es: "Cuídate de no lastimarte."}
+
+  - id: 鍋
+    display: 鍋
+    reading: なべ
+    en: pot; hot pot
+    es: olla; guiso en olla
+    sentences:
+      - {ja: 寒い夜は鍋が一番。, en: "Hot pot is the best on cold nights.", es: "En días fríos, lo mejor es un guiso en olla."}
+      - {ja: 鍋に水を入れて。, en: "Put water in the pot.", es: "Pon agua en la olla."}
+      - {ja: 夜は皆で鍋を食べよう。, en: "Let's all have hot pot tonight.", es: "En la noche comamos guiso en olla todos juntos."}
+
+  - id: 事前
+    display: 事前
+    reading: じぜん
+    en: beforehand, in advance
+    es: previo, de antemano
+    sentences:
+      - {ja: 事前に連絡してください。, en: "Please contact us in advance.", es: "Avísenos con anticipación, por favor."}
+      - {ja: 事前の準備が大事だ。, en: "Advance preparation is important.", es: "La preparación previa es importante."}
+      - {ja: 事前に予約しておいた。, en: "I booked ahead of time.", es: "Reservé con anticipación."}
+
+  - id: 出来事
+    display: 出来事
+    reading: できごと
+    en: event, incident
+    es: suceso, acontecimiento
+    sentences:
+      - {ja: 昨日の出来事を話して。, en: "Tell me what happened yesterday.", es: "Cuéntame lo que pasó ayer."}
+      - {ja: 本当に不思議な出来事だった。, en: "It was a really strange event.", es: "Fue un suceso muy extraño."}
+      - {ja: 今年一番の出来事は何？, en: "What was the biggest event of your year?", es: "¿Qué fue lo más importante de tu año?"}
+
+  - id: 生命
+    display: 生命
+    reading: せいめい
+    en: life
+    es: vida
+    sentences:
+      - {ja: 生命はどこから来たんだろう。, en: "Where did life come from, I wonder.", es: "¿De dónde habrá venido la vida?"}
+      - {ja: 宇宙に生命はいるのかな。, en: "I wonder if there's life in space.", es: "¿Habrá vida en el espacio?"}
+      - {ja: 生命の危険がある。, en: "Lives are in danger.", es: "Hay peligro de muerte."}
+
+  - id: 減少
+    display: 減少
+    reading: げんしょう
+    en: decrease
+    es: disminución
+    sentences:
+      - {ja: 人が減少してる。, en: "The population is declining.", es: "La población está disminuyendo."}
+      - {ja: 売り上げの減少が続いてる。, en: "Sales keep dropping.", es: "Las ventas siguen bajando."}
+      - {ja: 感染は減少したらしい。, en: "Apparently infections have gone down.", es: "Parece que los contagios bajaron."}
+
+  - id: 食品
+    display: 食品
+    reading: しょくひん
+    en: food (products)
+    es: alimentos
+    sentences:
+      - {ja: 食品の値段が上がってる。, en: "Food prices are going up.", es: "Los precios de los alimentos están subiendo."}
+      - {ja: この食品は体にいい。, en: "This food is good for you.", es: "Este alimento es bueno para la salud."}
+      - {ja: 食品の会社に勤めてる。, en: "I work for a food company.", es: "Trabajo en una empresa de alimentos."}
+
+  - id: マスター-master
+    display: マスター
+    reading: マスター
+    en: master; (bar/café) owner
+    es: dominar; dueño (de bar o café)
+    sentences:
+      - {ja: 日本語をマスターしたい。, en: "I want to master Japanese.", es: "Quiero dominar el japonés."}
+      - {ja: この技をマスターした。, en: "I mastered this technique.", es: "Dominé esta técnica."}
+      - {ja: カフェのマスターと話した。, en: "I chatted with the café owner.", es: "Hablé con el dueño del café."}
+
+  - id: 疑問
+    display: 疑問
+    reading: ぎもん
+    en: question, doubt
+    es: duda
+    sentences:
+      - {ja: 疑問があります。, en: "I have a question.", es: "Tengo una duda."}
+      - {ja: それはちょっと疑問だね。, en: "That's a bit doubtful.", es: "Eso es un poco dudoso."}
+      - {ja: 疑問に思ったら聞いてね。, en: "If something puzzles you, just ask.", es: "Si tienes dudas, pregunta."}
+
+  - id: たり-断定
+    display: たる
+    reading: たる
+    en: (formal) as a ..., being a ... (たるもの)
+    es: (formal) como ..., siendo ... (たるもの)
+    sentences:
+      - {ja: プロたるもの、毎日練習しなきゃ。, en: "As a pro, you have to practice every day.", es: "Un profesional tiene que practicar todos los días."}
+      - {ja: 先生たるもの、生徒を守らなきゃ。, en: "A teacher has to protect their students.", es: "Un maestro debe proteger a sus alumnos."}
+      - {ja: 親たるもの、子供を信じるべきだ。, en: "A parent should believe in their child.", es: "Un padre debe confiar en sus hijos."}
+
+  - id: 総合
+    display: 総合
+    reading: そうごう
+    en: overall, comprehensive
+    es: general, integral
+    sentences:
+      - {ja: 総合で一番になった。, en: "I came first overall.", es: "Quedé primero en general."}
+      - {ja: 総合して考えると、これがいい。, en: "All things considered, this is best.", es: "Considerando todo, esto es lo mejor."}
+      - {ja: 総合の評価は高い。, en: "The overall rating is high.", es: "La evaluación general es alta."}
+
+  - id: 先日
+    display: 先日
+    reading: せんじつ
+    en: the other day
+    es: el otro día
+    sentences:
+      - {ja: 先日はありがとうございました。, en: "Thank you for the other day.", es: "Gracias por lo del otro día."}
+      - {ja: 先日、駅で田中さんに会った。, en: "The other day I ran into Tanaka at the station.", es: "El otro día me encontré a Tanaka en la estación."}
+      - {ja: 先日の話、考えてみた？, en: "Did you think about what we talked about the other day?", es: "¿Pensaste en lo que hablamos el otro día?"}
+
+  - id: ぽん
+    display: ぽん
+    reading: ぽん
+    en: with a pop, lightly (pat, tap)
+    es: (sonido de golpecito), de un toque
+    sentences:
+      - {ja: 肩をぽんと叩いた。, en: "I patted him on the shoulder.", es: "Le di una palmadita en el hombro."}
+      - {ja: ボタンをぽんと押すだけ。, en: "You just tap the button.", es: "Solo aprietas el botón y ya."}
+      - {ja: 荷物をぽんと置いた。, en: "I plopped the bag down.", es: "Solté el equipaje así nomás."}
+
+  - id: 生える
+    display: 生える
+    reading: はえる
+    en: to grow (hair, plants), to sprout
+    es: crecer, brotar
+    sentences:
+      - {ja: 草がいっぱい生えてる。, en: "There's a lot of grass growing.", es: "Hay mucho pasto creciendo."}
+      - {ja: 子供の歯が生えてきた。, en: "My kid's teeth are coming in.", es: "A mi hijo le están saliendo los dientes."}
+      - {ja: 髪が白く生えてきた。, en: "My hair is coming in white.", es: "Me está saliendo el pelo blanco."}
+
+  - id: 幸い
+    display: 幸い
+    reading: さいわい
+    en: fortunately; happiness
+    es: por suerte; felicidad
+    sentences:
+      - {ja: 幸い、怪我はなかった。, en: "Fortunately, no one was hurt.", es: "Por suerte, nadie salió herido."}
+      - {ja: 幸いなことに、電車に間に合った。, en: "Luckily, I made the train.", es: "Por suerte, alcancé el tren."}
+      - {ja: 参考になれば幸いです。, en: "I hope this is helpful.", es: "Espero que les sirva."}
+
+  - id: ピース-piece
+    display: ピース
+    reading: ピース
+    en: piece; peace sign
+    es: pieza; señal de paz
+    sentences:
+      - {ja: 最後のピースが見付からない。, en: "I can't find the last piece.", es: "No encuentro la última pieza."}
+      - {ja: 写真でピースして。, en: "Make a peace sign for the photo.", es: "Haz la señal de paz para la foto."}
+      - {ja: このピース、どこに入るの？, en: "Where does this piece go?", es: "¿Dónde va esta pieza?"}
+
+  - id: 丸い
+    display: 丸い
+    reading: まるい
+    en: round
+    es: redondo
+    sentences:
+      - {ja: 丸いテーブルが欲しい。, en: "I want a round table.", es: "Quiero una mesa redonda."}
+      - {ja: 月が丸いね。, en: "The moon is round tonight.", es: "La luna está redonda."}
+      - {ja: 生地を丸い形にしてください。, en: "Shape the dough into a round.", es: "Dale forma redonda a la masa."}
+
+  - id: 出掛ける
+    display: 出掛ける
+    reading: でかける
+    en: to go out
+    es: salir
+    sentences:
+      - {ja: ちょっと出掛けてくるね。, en: "I'm heading out for a bit.", es: "Voy a salir un rato."}
+      - {ja: 明日はどこかに出掛けよう。, en: "Let's go somewhere tomorrow.", es: "Mañana salgamos a algún lado."}
+      - {ja: 母は今、出掛けてます。, en: "My mom is out right now.", es: "Mi mamá salió."}
+
+  - id: 回答
+    display: 回答
+    reading: かいとう
+    en: answer, response
+    es: respuesta
+    sentences:
+      - {ja: 質問に回答してください。, en: "Please answer the questions.", es: "Responda las preguntas, por favor."}
+      - {ja: まだ回答が来てない。, en: "We haven't gotten a response yet.", es: "Todavía no llega la respuesta."}
+      - {ja: 回答を待ってます。, en: "I'm waiting for an answer.", es: "Estoy esperando la respuesta."}
+
+  - id: ゴールド-gold
+    display: ゴールド
+    reading: ゴールド
+    en: gold
+    es: oro, dorado
+    sentences:
+      - {ja: ゴールドの時計が欲しい。, en: "I want a gold watch.", es: "Quiero un reloj dorado."}
+      - {ja: ゴールドの色が奇麗だね。, en: "The gold color is pretty.", es: "El color dorado está bonito."}
+      - {ja: ゴールドを集めてアイテムを買う。, en: "You collect gold and buy items.", es: "Juntas oro y compras objetos."}
+
+  - id: アドバイス-advice
+    display: アドバイス
+    reading: アドバイス
+    en: advice
+    es: consejo
+    sentences:
+      - {ja: 何かアドバイスある？, en: "Got any advice?", es: "¿Tienes algún consejo?"}
+      - {ja: 先生にアドバイスを貰った。, en: "I got advice from my teacher.", es: "Mi maestro me dio un consejo."}
+      - {ja: アドバイスありがとう、助かった。, en: "Thanks for the advice, it helped.", es: "Gracias por el consejo, me ayudó."}
+
+  - id: 最悪
+    display: 最悪
+    reading: さいあく
+    en: the worst
+    es: lo peor, pésimo
+    sentences:
+      - {ja: 最悪だ、鍵を忘れた。, en: "This is the worst, I forgot my keys.", es: "Qué horror, olvidé las llaves."}
+      - {ja: 最悪の場合、明日でもいいよ。, en: "Worst case, tomorrow is fine too.", es: "En el peor de los casos, mañana también está bien."}
+      - {ja: 今日は最悪だった。, en: "Today was the worst.", es: "Hoy fue pésimo."}
+
+  - id: スライド-slide
+    display: スライド
+    reading: スライド
+    en: slide (presentation); to slide
+    es: diapositiva; deslizar
+    sentences:
+      - {ja: 次のスライドを見てください。, en: "Please look at the next slide.", es: "Miren la siguiente diapositiva, por favor."}
+      - {ja: 画面を右にスライドして。, en: "Slide the screen to the right.", es: "Desliza la pantalla a la derecha."}
+      - {ja: 発表のスライドを作ってる。, en: "I'm making slides for the presentation.", es: "Estoy haciendo las diapositivas de la presentación."}
+
+  - id: わし
+    display: わし
+    reading: わし
+    en: I (used by older men)
+    es: yo (usado por hombres mayores)
+    sentences:
+      - {ja: わしはもう若くない。, en: "I'm not young anymore.", es: "Yo ya no soy joven."}
+      - {ja: わしの若い頃は大変だった。, en: "When I was young, things were tough.", es: "Cuando yo era joven, la vida era dura."}
+      - {ja: わしに任せなさい。, en: "Leave it to me.", es: "Déjamelo a mí."}
+
+  - id: 悪
+    display: 悪
+    reading: あく
+    en: bad-, ill- (prefix)
+    es: mal- (prefijo)
+    sentences:
+      - {ja: 子供に悪影響を与える。, en: "It has a bad influence on kids.", es: "Tiene mala influencia en los niños."}
+      - {ja: 寝ないのは体に悪影響だよ。, en: "Not sleeping is bad for your body.", es: "No dormir le hace daño al cuerpo."}
+      - {ja: 悪条件の中で頑張った。, en: "We did our best under bad conditions.", es: "Nos esforzamos en malas condiciones."}
+
+  - id: 指摘
+    display: 指摘
+    reading: してき
+    en: pointing out
+    es: señalar, observación
+    sentences:
+      - {ja: 間違いを指摘してくれてありがとう。, en: "Thanks for pointing out the mistake.", es: "Gracias por señalar el error."}
+      - {ja: 先生が指摘した所を直した。, en: "I fixed the parts the teacher pointed out.", es: "Corregí lo que señaló el maestro."}
+      - {ja: いい指摘ですね。, en: "That's a good point.", es: "Buena observación."}
+
+  - id: 世話
+    display: 世話
+    reading: せわ
+    en: care, looking after
+    es: cuidado, atender
+    sentences:
+      - {ja: 犬の世話をしてる。, en: "I'm looking after the dog.", es: "Estoy cuidando al perro."}
+      - {ja: 子供の世話は大変だ。, en: "Looking after kids is hard work.", es: "Cuidar niños es difícil."}
+      - {ja: 色々世話になったね。, en: "Thanks for everything you did for me.", es: "Gracias por todo lo que hiciste por mí."}
+
+  - id: 人口
+    display: 人口
+    reading: じんこう
+    en: population
+    es: población
+    sentences:
+      - {ja: 日本の人口は減ってる。, en: "Japan's population is shrinking.", es: "La población de Japón está bajando."}
+      - {ja: この町の人口は少ない。, en: "This town has a small population.", es: "Este pueblo tiene poca población."}
+      - {ja: インドの人口はすごく多い。, en: "India's population is huge.", es: "La India tiene muchísima población."}
+
+  - id: 葉っぱ
+    display: 葉っぱ
+    reading: はっぱ
+    en: leaf
+    es: hoja
+    sentences:
+      - {ja: 葉っぱが赤くなった。, en: "The leaves turned red.", es: "Las hojas se pusieron rojas."}
+      - {ja: 髪に葉っぱが付いてるよ。, en: "You have a leaf in your hair.", es: "Tienes una hoja en el pelo."}
+      - {ja: 秋は葉っぱが落ちる。, en: "Leaves fall in autumn.", es: "En otoño caen las hojas."}
+
+  - id: フォロー-follow
+    display: フォロー
+    reading: フォロー
+    en: follow; support, backup
+    es: seguir; apoyar
+    sentences:
+      - {ja: フォローしてくれてありがとう。, en: "Thanks for following me.", es: "Gracias por seguirme."}
+      - {ja: 困ったら僕がフォローするよ。, en: "If you get stuck, I'll back you up.", es: "Si tienes problemas, yo te apoyo."}
+      - {ja: 彼のブログをフォローしてる。, en: "I follow his blog.", es: "Sigo su blog."}
+
+  - id: タップ-tap
+    display: タップ
+    reading: タップ
+    en: tap (on a screen)
+    es: tocar (la pantalla)
+    sentences:
+      - {ja: ここをタップしてください。, en: "Please tap here.", es: "Toca aquí, por favor."}
+      - {ja: ボタンをタップすると始まる。, en: "It starts when you tap the button.", es: "Empieza cuando tocas el botón."}
+      - {ja: 画面を何回タップしても動かない。, en: "No matter how many times I tap the screen, nothing happens.", es: "Por más que toco la pantalla, no responde."}
+
+  - id: 定期
+    display: 定期
+    reading: ていき
+    en: regular; commuter pass
+    es: periódico; pase de transporte
+    sentences:
+      - {ja: 定期を忘れた！, en: "I forgot my commuter pass!", es: "¡Olvidé mi pase del tren!"}
+      - {ja: 定期の検査に行ってくる。, en: "I'm going for my regular checkup.", es: "Voy a mi revisión periódica."}
+      - {ja: 定期で電車に乗ってる。, en: "I ride the train with a commuter pass.", es: "Uso pase para el tren."}
+
+  - id: 取り出す
+    display: 取り出す
+    reading: とりだす
+    en: to take out
+    es: sacar
+    sentences:
+      - {ja: 箱から写真を取り出した。, en: "I took the photos out of the box.", es: "Saqué las fotos de la caja."}
+      - {ja: 鍋から肉を取り出してください。, en: "Take the meat out of the pot.", es: "Saca la carne de la olla."}
+      - {ja: 袋からスマホを取り出した。, en: "He took his phone out of the bag.", es: "Sacó el celular de la bolsa."}
+
+  - id: フクシマ
+    display: 福島
+    reading: ふくしま
+    en: Fukushima
+    es: Fukushima
+    sentences:
+      - {ja: 福島に行ったことある？, en: "Have you been to Fukushima?", es: "¿Has ido a Fukushima?"}
+      - {ja: 福島県は自然が奇麗だよ。, en: "Fukushima has beautiful nature.", es: "Fukushima tiene una naturaleza preciosa."}
+      - {ja: 福島に住んでる友達がいる。, en: "I have a friend who lives in Fukushima.", es: "Tengo un amigo que vive en Fukushima."}
+
+  - id: 攻める
+    display: 攻める
+    reading: せめる
+    en: to attack, to go on the offensive
+    es: atacar
+    sentences:
+      - {ja: もっと攻めていこう！, en: "Let's be more aggressive!", es: "¡Ataquemos más!"}
+      - {ja: 敵が右から攻めてきた。, en: "The enemy attacked from the right.", es: "El enemigo atacó por la derecha."}
+      - {ja: 攻めるか守るか決めよう。, en: "Let's decide whether to attack or defend.", es: "Decidamos si atacar o defender."}
+
+  - id: 仮想
+    display: 仮想
+    reading: かそう
+    en: virtual, imaginary
+    es: virtual
+    sentences:
+      - {ja: 仮想通貨を買ってみた。, en: "I tried buying cryptocurrency.", es: "Probé comprar criptomonedas."}
+      - {ja: 仮想の空間で会議をした。, en: "We held a meeting in a virtual space.", es: "Hicimos una reunión en un espacio virtual."}
+      - {ja: 仮想の敵を作って練習する。, en: "I practice against an imaginary opponent.", es: "Practico contra un rival imaginario."}
+
+  - id: 展示
+    display: 展示
+    reading: てんじ
+    en: exhibition, display
+    es: exhibición
+    sentences:
+      - {ja: 新しい車を展示してる。, en: "They're displaying the new car.", es: "Están exhibiendo el carro nuevo."}
+      - {ja: この展示、面白かったね。, en: "This exhibit was interesting.", es: "Esta exhibición estuvo interesante."}
+      - {ja: 作品を展示してます。, en: "We're exhibiting our work.", es: "Estamos exponiendo nuestras obras."}
+
+  - id: コンテンツ-contents
+    display: コンテンツ
+    reading: コンテンツ
+    en: content (media)
+    es: contenido
+    sentences:
+      - {ja: このアプリはコンテンツが多い。, en: "This app has a lot of content.", es: "Esta app tiene mucho contenido."}
+      - {ja: 無料のコンテンツもあります。, en: "There's free content too.", es: "También hay contenido gratis."}
+      - {ja: 面白いコンテンツを作りたい。, en: "I want to make fun content.", es: "Quiero crear contenido divertido."}
+
+  - id: 午後
+    display: 午後
+    reading: ごご
+    en: afternoon, p.m.
+    es: tarde, p. m.
+    sentences:
+      - {ja: 午後から雨らしい。, en: "Apparently it'll rain from the afternoon.", es: "Parece que va a llover en la tarde."}
+      - {ja: 午後は会議があります。, en: "I have a meeting in the afternoon.", es: "En la tarde tengo una reunión."}
+      - {ja: 明日の午後、空いてる？, en: "Are you free tomorrow afternoon?", es: "¿Estás libre mañana en la tarde?"}
+
+  - id: 人数
+    display: 人数
+    reading: にんずう
+    en: number of people
+    es: número de personas
+    sentences:
+      - {ja: 人数を確認してください。, en: "Please check how many people there are.", es: "Confirma cuántas personas son, por favor."}
+      - {ja: 人数が足りない。, en: "We don't have enough people.", es: "No tenemos suficiente gente."}
+      - {ja: 何人ぐらい来る？人数を教えて。, en: "About how many are coming? Let me know the number.", es: "¿Cuántos vienen? Dime el número."}
+
+  - id: アカウント-account
+    display: アカウント
+    reading: アカウント
+    en: account (online)
+    es: cuenta (en línea)
+    sentences:
+      - {ja: 新しいアカウントを作った。, en: "I made a new account.", es: "Creé una cuenta nueva."}
+      - {ja: アカウントに入れない。, en: "I can't log into my account.", es: "No puedo entrar a mi cuenta."}
+      - {ja: このアカウントをフォローして。, en: "Follow this account.", es: "Sigue esta cuenta."}
+
+  - id: 批判
+    display: 批判
+    reading: ひはん
+    en: criticism
+    es: crítica
+    sentences:
+      - {ja: 政府を批判する人が多い。, en: "Many people criticize the government.", es: "Mucha gente critica al gobierno."}
+      - {ja: 批判を気にしない方がいい。, en: "Better not to worry about criticism.", es: "Mejor no preocuparse por las críticas."}
+      - {ja: 批判するだけなら簡単だ。, en: "Just criticizing is easy.", es: "Solo criticar es fácil."}
+
+  - id: 事態
+    display: 事態
+    reading: じたい
+    en: situation, state of affairs
+    es: situación
+    sentences:
+      - {ja: 大変な事態になった。, en: "Things have gotten serious.", es: "La situación se puso grave."}
+      - {ja: 最悪の事態は避けたい。, en: "I want to avoid the worst-case scenario.", es: "Quiero evitar lo peor."}
+      - {ja: 事態は少しずつ良くなってる。, en: "Things are getting better little by little.", es: "La situación mejora poco a poco."}
+
+  - id: 緊急
+    display: 緊急
+    reading: きんきゅう
+    en: emergency, urgent
+    es: emergencia, urgente
+    sentences:
+      - {ja: 緊急の連絡です。, en: "This is an urgent message.", es: "Es un aviso urgente."}
+      - {ja: 緊急の時はここに電話して。, en: "In an emergency, call here.", es: "En caso de emergencia, llama aquí."}
+      - {ja: 緊急で会議をすることになった。, en: "We ended up having an emergency meeting.", es: "Tuvimos que hacer una reunión de emergencia."}
+
+  - id: 聖書
+    display: 聖書
+    reading: せいしょ
+    en: the Bible
+    es: la Biblia
+    sentences:
+      - {ja: 聖書を読んだことある？, en: "Have you ever read the Bible?", es: "¿Alguna vez leíste la Biblia?"}
+      - {ja: これは聖書の話です。, en: "This is a story from the Bible.", es: "Esta es una historia de la Biblia."}
+      - {ja: 母は毎日聖書を読んでる。, en: "My mom reads the Bible every day.", es: "Mi mamá lee la Biblia todos los días."}
+
+  - id: 発動
+    display: 発動
+    reading: はつどう
+    en: activation, invoking
+    es: activación
+    sentences:
+      - {ja: スキルを発動した！, en: "I activated the skill!", es: "¡Activé la habilidad!"}
+      - {ja: このカードはいつ発動できる？, en: "When can this card be activated?", es: "¿Cuándo se puede activar esta carta?"}
+      - {ja: 魔法が発動しない。, en: "The magic won't activate.", es: "La magia no se activa."}
+
+  - id: 餌
+    display: 餌
+    reading: えさ
+    en: (animal) food, bait
+    es: comida (para animales), carnada
+    sentences:
+      - {ja: 猫に餌をあげて。, en: "Feed the cat.", es: "Dale de comer al gato."}
+      - {ja: 魚が餌を食べてる。, en: "The fish are eating the food.", es: "Los peces están comiendo."}
+      - {ja: 犬の餌を買ってきた。, en: "I bought dog food.", es: "Compré comida para el perro."}
+
+  - id: トレード-trade
+    display: トレード
+    reading: トレード
+    en: trade
+    es: intercambio
+    sentences:
+      - {ja: このカードとトレードしない？, en: "Want to trade for this card?", es: "¿Cambiamos por esta carta?"}
+      - {ja: 選手がトレードで移動した。, en: "The player was traded.", es: "El jugador fue traspasado."}
+      - {ja: アイテムをトレードしよう。, en: "Let's trade items.", es: "Intercambiemos objetos."}
+
+  - id: 天井
+    display: 天井
+    reading: てんじょう
+    en: ceiling
+    es: techo (interior)
+    sentences:
+      - {ja: この部屋は天井が高い。, en: "This room has a high ceiling.", es: "Este cuarto tiene el techo alto."}
+      - {ja: 天井に虫がいる！, en: "There's a bug on the ceiling!", es: "¡Hay un bicho en el techo!"}
+      - {ja: 天井のライトを変えた。, en: "I changed the ceiling light.", es: "Cambié la luz del techo."}
+
+  - id: 徐々
+    display: 徐々に
+    reading: じょじょ
+    en: gradually (徐々に)
+    es: poco a poco (徐々に)
+    sentences:
+      - {ja: 徐々に慣れてきた。, en: "I'm gradually getting used to it.", es: "Poco a poco me estoy acostumbrando."}
+      - {ja: 温度を徐々に上げてください。, en: "Raise the temperature gradually.", es: "Sube la temperatura poco a poco."}
+      - {ja: 天気が徐々に良くなってる。, en: "The weather is gradually improving.", es: "El tiempo está mejorando poco a poco."}
+
+  - id: 用いる
+    display: 用いる
+    reading: もちいる
+    en: to use, to employ
+    es: emplear, utilizar
+    sentences:
+      - {ja: 新しい技術を用いて作った。, en: "It was made using new technology.", es: "Se hizo usando tecnología nueva."}
+      - {ja: この方法を用いると早い。, en: "It's quicker if you use this method.", es: "Si usas este método, es más rápido."}
+      - {ja: 色んな素材を用いてる。, en: "Various materials are used.", es: "Se usan materiales diversos."}
+
+  - id: 動産
+    display: 不動産
+    reading: どうさん
+    en: property (in 不動産, real estate)
+    es: bienes (en 不動産, bienes raíces)
+    sentences:
+      - {ja: 不動産の仕事をしてます。, en: "I work in real estate.", es: "Trabajo en bienes raíces."}
+      - {ja: 不動産屋で部屋を探した。, en: "I looked for an apartment at a real estate agency.", es: "Busqué departamento en una inmobiliaria."}
+      - {ja: 不動産に投資したい。, en: "I want to invest in real estate.", es: "Quiero invertir en bienes raíces."}
+
+  - id: 取得
+    display: 取得
+    reading: しゅとく
+    en: acquisition, obtaining
+    es: obtención
+    sentences:
+      - {ja: アカウントの取得は無料です。, en: "Getting an account is free.", es: "Obtener una cuenta es gratis."}
+      - {ja: データの取得に時間が掛かる。, en: "Getting the data takes time.", es: "Obtener los datos tarda."}
+      - {ja: 情報の取得に失敗した。, en: "Failed to retrieve the information.", es: "No se pudo obtener la información."}
+
+  - id: 無視
+    display: 無視
+    reading: むし
+    en: ignoring
+    es: ignorar
+    sentences:
+      - {ja: 無視しないでよ。, en: "Don't ignore me.", es: "No me ignores."}
+      - {ja: 彼は僕の話を無視した。, en: "He ignored what I said.", es: "Él ignoró lo que dije."}
+      - {ja: 変な人は無視していい。, en: "You can ignore weird people.", es: "Puedes ignorar a la gente rara."}
+
+  - id: 民
+    display: 民
+    reading: たみ
+    en: the people
+    es: el pueblo
+    sentences:
+      - {ja: 王は民を守った。, en: "The king protected his people.", es: "El rey protegió a su pueblo."}
+      - {ja: 民の声を聞くべきだ。, en: "They should listen to the voice of the people.", es: "Deberían escuchar la voz del pueblo."}
+      - {ja: 国の民は皆、喜んだ。, en: "All the people of the country rejoiced.", es: "Todo el pueblo se alegró."}
+
+  - id: 屋根
+    display: 屋根
+    reading: やね
+    en: roof
+    es: techo (exterior)
+    sentences:
+      - {ja: 屋根の上に猫がいる。, en: "There's a cat on the roof.", es: "Hay un gato en el techo."}
+      - {ja: 屋根を直さなきゃ。, en: "We have to fix the roof.", es: "Hay que arreglar el techo."}
+      - {ja: 赤い屋根の家が私の家です。, en: "The house with the red roof is mine.", es: "La casa del techo rojo es la mía."}
+
+  - id: マルチ-multi
+    display: マルチ
+    reading: マルチ
+    en: multi-
+    es: multi-
+    sentences:
+      - {ja: このゲームはマルチで遊べる。, en: "You can play this game in multiplayer.", es: "Este juego se puede jugar en multijugador."}
+      - {ja: 夜にマルチやろうよ。, en: "Let's play multiplayer tonight.", es: "Juguemos en multijugador esta noche."}
+      - {ja: 彼は本当にマルチな人だ。, en: "He's really a multi-talented person.", es: "Él es una persona muy versátil."}
+
+  - id: 装置
+    display: 装置
+    reading: そうち
+    en: device, equipment
+    es: aparato, dispositivo
+    sentences:
+      - {ja: この装置の使い方が分からない。, en: "I don't know how to use this device.", es: "No sé cómo usar este aparato."}
+      - {ja: 安全装置が付いてる。, en: "It has a safety device.", es: "Tiene un dispositivo de seguridad."}
+      - {ja: 装置が急に止まった。, en: "The machine suddenly stopped.", es: "El aparato se detuvo de repente."}
+
+  - id: バトル-battle
+    display: バトル
+    reading: バトル
+    en: battle
+    es: batalla
+    sentences:
+      - {ja: バトルに勝った！, en: "I won the battle!", es: "¡Gané la batalla!"}
+      - {ja: 次のバトルは厳しいよ。, en: "The next battle will be tough.", es: "La próxima batalla va a estar difícil."}
+      - {ja: ボスとのバトルが始まった。, en: "The boss battle started.", es: "Empezó la batalla contra el jefe."}
+
+  - id: こつ
+    display: コツ
+    reading: こつ
+    en: knack, trick
+    es: truco, maña
+    sentences:
+      - {ja: 何かコツがある？, en: "Is there a trick to it?", es: "¿Tiene algún truco?"}
+      - {ja: やっとコツが分かった。, en: "I finally got the hang of it.", es: "Por fin le agarré la onda."}
+      - {ja: 料理のコツを教えて。, en: "Teach me some cooking tips.", es: "Enséñame trucos de cocina."}
+
+  - id: グラフ-graph
+    display: グラフ
+    reading: グラフ
+    en: graph, chart
+    es: gráfica
+    sentences:
+      - {ja: このグラフを見てください。, en: "Please look at this graph.", es: "Miren esta gráfica, por favor."}
+      - {ja: 売り上げをグラフにした。, en: "I made a chart of the sales.", es: "Hice una gráfica de las ventas."}
+      - {ja: グラフが右に上がってるね。, en: "The graph is going up to the right.", es: "La gráfica va subiendo."}
+
+  - id: 下手
+    display: 下手
+    reading: へた
+    en: bad at, unskillful
+    es: malo para, torpe
+    sentences:
+      - {ja: 僕は歌が下手です。, en: "I'm bad at singing.", es: "Canto muy mal."}
+      - {ja: 下手でもいいから描いてみて。, en: "It's fine if it's bad, just try drawing.", es: "Aunque salga mal, intenta dibujar."}
+      - {ja: 料理は下手だけど好き。, en: "I'm bad at cooking, but I like it.", es: "Cocino mal, pero me gusta."}
+
+  - id: 未
+    display: 未
+    reading: み
+    en: un-, not yet (prefix)
+    es: no, aún no (prefijo)
+    sentences:
+      - {ja: 未経験でも大丈夫です。, en: "No experience is fine.", es: "No importa si no tienes experiencia."}
+      - {ja: この作品は未完成だ。, en: "This work is unfinished.", es: "Esta obra está sin terminar."}
+      - {ja: 未経験の仕事に挑戦したい。, en: "I want to try a job I've never done.", es: "Quiero intentar un trabajo nuevo para mí."}
+
+  - id: 医師
+    display: 医師
+    reading: いし
+    en: physician, doctor
+    es: médico
+    sentences:
+      - {ja: 医師に相談してください。, en: "Please consult a doctor.", es: "Consulte a un médico, por favor."}
+      - {ja: 姉は病院の医師です。, en: "My sister is a doctor at a hospital.", es: "Mi hermana es médica en un hospital."}
+      - {ja: 医師が足りないらしい。, en: "Apparently there aren't enough doctors.", es: "Parece que faltan médicos."}
+
+  - id: 着
+    display: 着
+    reading: ちゃく
+    en: counter for clothes; arrival
+    es: contador de prendas; llegada
+    sentences:
+      - {ja: 服を何着持ってる？, en: "How many outfits do you have?", es: "¿Cuántas prendas tienes?"}
+      - {ja: シャツを何着か買った。, en: "I bought a few shirts.", es: "Compré algunas camisas."}
+      - {ja: 何着ぐらい必要？, en: "About how many outfits do you need?", es: "¿Cuántas prendas necesitas?"}
+
+  - id: シェア-share
+    display: シェア
+    reading: シェア
+    en: share
+    es: compartir
+    sentences:
+      - {ja: この記事をシェアしてね。, en: "Please share this article.", es: "Comparte este artículo, porfa."}
+      - {ja: 友達と部屋をシェアしてる。, en: "I share a room with a friend.", es: "Comparto cuarto con un amigo."}
+      - {ja: 料理を皆でシェアしよう。, en: "Let's all share the food.", es: "Compartamos la comida entre todos."}

@@ -70,3 +70,15 @@ def test_the_first_100_words_are_the_most_frequent_ones_and_every_sentence_is_i_
     assert course.problems == []
     assert check_sentences(course.words, course.sentences) == []
     assert {w.id for w in course.words} == {e.lemma for e in next_words(frequency, set(), skipped, 100)}
+
+
+def test_a_word_added_later_takes_its_place_on_the_path_but_keeps_its_sentence_ids():
+    from learnjapanese_content.course import path_order
+
+    words = [{"id": "a"}, {"id": "b"}, {"id": "c"}, {"id": "x", "after": "a"}, {"id": "y", "after": "a"}, {"id": "z", "after": "q"}]
+    problems: list[str] = []
+
+    ordered = [w["id"] for w in path_order(words, problems)]
+
+    assert ordered == ["a", "x", "y", "b", "c", "z"]
+    assert problems == ["word z: after q, which is not a course word placed before it"]

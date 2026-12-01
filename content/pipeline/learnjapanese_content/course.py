@@ -84,6 +84,25 @@ def course_files(course_dir: Path) -> list[Path]:
     return [course_dir / "first-100.yaml", *sorted(course_dir.glob("batch-*.yaml"))]
 
 
+def path_order(words: list[dict], problems: list[str]) -> list[dict]:
+    """The words in path order: file order, except that a word with `after: X` comes right after X (and
+    after any word placed after X before it)."""
+    ordered = [w for w in words if "after" not in w]
+    for w in words:
+        if "after" not in w:
+            continue
+        anchor = next((i for i, o in enumerate(ordered) if o["id"] == w["after"]), None)
+        if anchor is None:
+            problems.append(f"word {w['id']}: after {w['after']}, which is not a course word placed before it")
+            ordered.append(w)
+            continue
+        end = anchor + 1
+        while end < len(ordered) and ordered[end].get("after") == w["after"]:
+            end += 1
+        ordered.insert(end, w)
+    return ordered
+
+
 def load_course(source: Path | list[Path], frequency: list[Entry]) -> Course:
     """Reads the course source: one file, or several whose words follow each other on the path.
     Problems found while reading (a token that is no course word, a word missing from the frequency
@@ -98,6 +117,12 @@ def load_course(source: Path | list[Path], frequency: list[Entry]) -> Course:
     by_lemma = {e.lemma: e for e in frequency}
     readings: dict[str, str] = data["readings"]
     problems: list[str] = []
+
+    # A sentence's id comes from its word's place in the files (`serial`), which never changes once
+    # published, since learners' answers point to it. A word added later can still take its place early on
+    # the path with `after: <word id>`, so the path order (`path_index`) may differ from the file order.
+    serial = {w["id"]: i for i, w in enumerate(data["words"], start=1)}
+    data["words"] = path_order(data["words"], problems)
 
     words: list[BundleWord] = []
     for i, w in enumerate(data["words"], start=1):
@@ -116,7 +141,7 @@ def load_course(source: Path | list[Path], frequency: list[Entry]) -> Course:
     speech: dict[str, str] = {}
     for word, w in zip(words, data["words"]):
         for n, s in enumerate(w.get("sentences", []), start=1):
-            sid = f"w{word.path_index:03d}-{n}"
+            sid = f"w{serial[word.id]:03d}-{n}"
             # `tts` spells a sentence for the voice when it would misread the written one.
             speech[sid] = s.get("tts", s["ja"])
             tokens = []

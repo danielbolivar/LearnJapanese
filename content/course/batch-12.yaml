@@ -1,0 +1,346 @@
+# Course batch 12: very frequent words of spoken Japanese (TUBELEX-JA) that the earlier batches missed:
+# prefixes, suffixes and grammar words. Each word takes its place early on the path with `after:`, right
+# after the word a learner needs before it, so the file order fixes only the sentence ids.
+#
+# Every sentence uses only words taught before it on the path plus the word it teaches (i+1). Sentences
+# and translations were written for this course with AI help at build time (ADR 0003).
+
+skipped:
+  第: ordinal prefix, always followed by a numeral (第一, 第二)
+  位: rank suffix, always after a numeral (一位); 何位 is read as くらい
+  師: its compounds need words not on the path (看護師, 美容師); 医師 and 教師 are their own lemmas
+
+words:
+  - id: 等
+    after: 彼
+    display: 〜ら
+    reading: ら
+    en: plural suffix for people (they, we)
+    es: sufijo de plural para personas (ellos, nosotros)
+    sentences:
+      - {ja: 彼らは誰？, en: "Who are they?", es: "¿Quiénes son ellos?"}
+      - {ja: 僕らも行くよ。, en: "We're going too.", es: "Nosotros también vamos."}
+      - {ja: 俺らも見たい。, en: "We want to see it too.", es: "Nosotros también queremos verlo."}
+
+  - id: 知れる
+    after: 多分
+    display: かもしれない
+    reading: かもしれない
+    en: maybe, might (かもしれない)
+    es: quizás, puede que (かもしれない)
+    sentences:
+      - {ja: そうかもしれない。, en: "Maybe so.", es: "Puede que sí."}
+      - {ja: 本当かもしれないね。, en: "It might be true.", es: "Quizás sea verdad."}
+      - {ja: 今日は来ないかもしれない。, en: "He might not come today.", es: "Puede que hoy no venga."}
+      - {ja: 多分、そうかもしれません。, en: "That may well be the case.", es: "Quizás sea así."}
+
+  - id: さ
+    after: 多い
+    display: 〜さ
+    reading: さ
+    en: "-ness (turns an adjective into a noun: 高さ height)"
+    es: "sufijo que vuelve sustantivo un adjetivo (高さ altura)"
+    sentences:
+      - {ja: この大きさ、いいね。, en: "This size is nice.", es: "Este tamaño está bien."}
+      - {ja: 長さは同じです。, en: "The length is the same.", es: "El largo es el mismo."}
+      - {ja: 強さが全然違う。, en: "The strength is totally different.", es: "La fuerza es totalmente distinta."}
+      - {ja: これの面白さが分かる？, en: "Do you get what's fun about this?", es: "¿Entiendes lo divertido de esto?"}
+
+  - id: 性
+    after: 必要
+    display: 〜性
+    reading: せい
+    en: "-ity, -ness (可能性 possibility)"
+    es: "-idad (可能性 posibilidad)"
+    sentences:
+      - {ja: 可能性はあります。, en: "There's a possibility.", es: "Existe la posibilidad."}
+      - {ja: その可能性は高いです。, en: "That's quite likely.", es: "Es bastante probable."}
+      - {ja: 必要性はないと思う。, en: "I don't think there's any need.", es: "No creo que haga falta."}
+
+  - id: 御
+    after: 金
+    display: お〜 / ご〜
+    reading: お / ご
+    en: polite prefix (お金, お水, ご飯)
+    es: prefijo de cortesía (お金, お水, ご飯)
+    sentences:
+      - {ja: お金がない。, en: "I have no money.", es: "No tengo dinero."}
+      - {ja: お水、ください。, en: "Water, please.", es: "Agua, por favor."}
+      - {ja: お仕事は何ですか？, en: "What do you do for work?", es: "¿A qué te dedicas?"}
+      - {ja: お話があります。, en: "There's something I need to tell you.", es: "Tengo algo que decirte."}
+
+  - id: 様
+    after: 御
+    display: 〜よう
+    reading: よう
+    en: "like, in the way of; seems (also 様 さま: Mr./Ms., very polite)"
+    es: "como, de la manera de; parece (también 様 さま: señor/señora, muy cortés)"
+    sentences:
+      - {ja: 同じようにやってください。, en: "Please do it the same way.", es: "Hazlo de la misma manera, por favor."}
+      - {ja: 本当のようですね。, en: "It seems to be true.", es: "Parece que es verdad."}
+      - {ja: 分かったようです。, en: "It seems he understood.", es: "Parece que entendió."}
+
+  - id: 易い
+    after: 食べる
+    display: 〜やすい
+    reading: やすい
+    en: easy to ... (after a verb stem)
+    es: fácil de ... (tras la raíz de un verbo)
+    sentences:
+      - {ja: これ、使いやすい。, en: "This is easy to use.", es: "Esto es fácil de usar."}
+      - {ja: この話、分かりやすいですね。, en: "This explanation is easy to follow.", es: "Esta explicación se entiende fácil."}
+      - {ja: これは食べやすいです。, en: "This is easy to eat.", es: "Esto es fácil de comer."}
+
+  - id: 目
+    after: 顔
+    display: 目
+    reading: め
+    en: "eye; also -th (二回目 the second time)"
+    es: "ojo; también ordinal (二回目 la segunda vez)"
+    sentences:
+      - {ja: 目が大きいね。, en: "You have big eyes.", es: "Tienes los ojos grandes."}
+      - {ja: 目を見て話して。, en: "Look me in the eye when you talk.", es: "Mírame a los ojos cuando hablas."}
+      - {ja: 目、大丈夫？, en: "Are your eyes okay?", es: "¿Estás bien de los ojos?"}
+
+  - id: れる
+    after: 呼ぶ
+    display: 〜れる
+    reading: れる
+    en: passive (godan verbs; also polite)
+    es: pasiva (verbos godan; también cortesía)
+    sentences:
+      - {ja: 先生に言われた。, en: "My teacher told me so.", es: "Me lo dijo el profesor."}
+      - {ja: 名前を呼ばれた。, en: "My name was called.", es: "Dijeron mi nombre."}
+      - {ja: それ、よく聞かれます。, en: "I get asked that a lot.", es: "Me lo preguntan mucho."}
+
+  - id: られる
+    after: れる
+    display: 〜られる
+    reading: られる
+    en: passive / can (ichidan verbs, 来る)
+    es: pasiva / poder (verbos ichidan, 来る)
+    sentences:
+      - {ja: これ、食べられる？, en: "Can you eat this?", es: "¿Puedes comer esto?"}
+      - {ja: 見られたくない。, en: "I don't want to be seen.", es: "No quiero que me vean."}
+      - {ja: 今日は来られないです。, en: "I can't come today.", es: "Hoy no puedo venir."}
+
+  - id: 動画
+    after: 見せる
+    display: 動画
+    reading: どうが
+    en: video
+    es: video
+    sentences:
+      - {ja: この動画、見た？, en: "Did you see this video?", es: "¿Viste este video?"}
+      - {ja: 面白い動画だね。, en: "That's a fun video.", es: "Qué video tan divertido."}
+      - {ja: 動画を見せて。, en: "Show me the video.", es: "Muéstrame el video."}
+
+  - id: 訳
+    after: 筈
+    display: わけ
+    reading: わけ
+    en: reason, the case (わけじゃない it's not that...)
+    es: razón, el caso (わけじゃない no es que...)
+    sentences:
+      - {ja: そういうわけじゃないよ。, en: "It's not like that.", es: "No es eso."}
+      - {ja: そんなわけない。, en: "No way.", es: "No puede ser."}
+      - {ja: 嫌なわけじゃない。, en: "It's not that I don't want to.", es: "No es que no quiera."}
+
+  - id: ちゃう
+    after: 忘れる
+    display: 〜ちゃう
+    reading: ちゃう
+    en: "end up doing, do completely (casual てしまう)"
+    es: "terminar haciendo, hacer por completo (てしまう coloquial)"
+    sentences:
+      - {ja: 忘れちゃった。, en: "I totally forgot.", es: "Se me olvidó."}
+      - {ja: あ、落ちちゃった。, en: "Oops, it fell.", es: "Ay, se cayó."}
+      - {ja: もう寝ちゃったの？, en: "Did you already fall asleep?", es: "¿Ya te dormiste?"}
+      - {ja: 全部食べちゃった。, en: "I ate it all.", es: "Me lo comí todo."}
+
+  - id: 真
+    after: 友達
+    display: 真
+    reading: しん
+    en: true, real (真の)
+    es: verdadero (真の)
+    sentences:
+      - {ja: 真の友達って何だろう。, en: "What is a true friend, I wonder.", es: "¿Qué será un verdadero amigo?"}
+      - {ja: それが真の意味です。, en: "That's the true meaning.", es: "Ese es el verdadero significado."}
+      - {ja: これが彼の真の力だ。, en: "This is his true power.", es: "Este es su verdadero poder."}
+
+  - id: 為
+    after: 勉強
+    display: ため
+    reading: ため
+    en: for, for the sake of (〜のために)
+    es: para, por (〜のために)
+    sentences:
+      - {ja: 何のために勉強するの？, en: "What are you studying for?", es: "¿Para qué estudias?"}
+      - {ja: 家族のために働いています。, en: "I work for my family.", es: "Trabajo por mi familia."}
+      - {ja: 子供のために頑張る。, en: "I do my best for my kids.", es: "Me esfuerzo por mis hijos."}
+
+  - id: 今回
+    after: 次回
+    display: 今回
+    reading: こんかい
+    en: this time
+    es: esta vez
+    sentences:
+      - {ja: 今回は大丈夫です。, en: "This time it's fine.", es: "Esta vez está bien."}
+      - {ja: 今回はありがとうございました。, en: "Thank you for this time.", es: "Gracias por esta vez."}
+      - {ja: 今回の話は面白かった。, en: "This time's story was interesting.", es: "La historia de esta vez estuvo interesante."}
+
+  - id: 世
+    after: 作品
+    display: 世
+    reading: よ
+    en: the world, society (世に出る come out into the world)
+    es: el mundo, la sociedad (世に出る salir al mundo)
+    sentences:
+      - {ja: この作品は世に出るべきだ。, en: "This work deserves to be out in the world.", es: "Esta obra merece salir al mundo."}
+      - {ja: 彼の作品が世に出た。, en: "His work came out into the world.", es: "Su obra salió al mundo."}
+      - {ja: 世のため人のために頑張る。, en: "I work hard for the good of society.", es: "Me esfuerzo por el bien de la sociedad."}
+
+  - id: 者
+    after: 参加
+    display: 〜者
+    reading: しゃ
+    en: "-er, person who (参加者 participant)"
+    es: "persona que (参加者 participante)"
+    sentences:
+      - {ja: 参加者は多いです。, en: "There are many participants.", es: "Hay muchos participantes."}
+      - {ja: 経験者はいますか？, en: "Is there anyone with experience?", es: "¿Hay alguien con experiencia?"}
+      - {ja: 利用者が増えています。, en: "The number of users is growing.", es: "Los usuarios están aumentando."}
+
+  - id: 的
+    after: 個人
+    display: 〜的
+    reading: てき
+    en: "-al, -ic (個人的に personally)"
+    es: "-al, -ico (個人的に personalmente)"
+    sentences:
+      - {ja: 個人的には好きです。, en: "Personally, I like it.", es: "Personalmente, me gusta."}
+      - {ja: 基本的に、毎日やってます。, en: "Basically, I do it every day.", es: "Básicamente, lo hago todos los días."}
+      - {ja: 結果的に、よかった。, en: "In the end, it worked out.", es: "Al final, salió bien."}
+
+  - id: 化
+    after: 自動
+    display: 〜化
+    reading: か
+    en: "-ization, turning into (自動化 automation)"
+    es: "-ización, volverse (自動化 automatización)"
+    sentences:
+      - {ja: 作業を自動化したい。, en: "I want to automate the work.", es: "Quiero automatizar el trabajo."}
+      - {ja: これ、自動化できる？, en: "Can this be automated?", es: "¿Esto se puede automatizar?"}
+      - {ja: その作品、映画化されるらしいよ。, en: "I hear that work is being made into a movie.", es: "Dicen que esa obra la van a llevar al cine."}
+
+  - id: 感
+    after: 安心
+    display: 〜感
+    reading: かん
+    en: "sense of, feeling (安心感 sense of security)"
+    es: "sensación de (安心感 sensación de seguridad)"
+    sentences:
+      - {ja: 安心感があるね。, en: "It gives you a sense of security.", es: "Da una sensación de seguridad."}
+      - {ja: 存在感がすごい。, en: "He has a strong presence.", es: "Tiene una presencia impresionante."}
+      - {ja: 距離感が大事です。, en: "Keeping the right distance matters.", es: "Es importante guardar la distancia justa."}
+
+  - id: チャンネル-channel
+    after: テレビ-television
+    display: チャンネル
+    reading: ちゃんねる
+    en: channel (TV, video)
+    es: canal (de TV, de videos)
+    sentences:
+      - {ja: チャンネルを変えて。, en: "Change the channel.", es: "Cambia el canal."}
+      - {ja: このチャンネル、面白いよ。, en: "This channel is fun.", es: "Este canal está divertido."}
+      - {ja: 好きなチャンネルは何？, en: "What's your favorite channel?", es: "¿Cuál es tu canal favorito?"}
+
+  - id: せる
+    after: させる
+    display: 〜せる
+    reading: せる
+    en: make / let someone do (causative, godan verbs)
+    es: hacer / dejar que alguien haga (causativo, verbos godan)
+    sentences:
+      - {ja: 待たせてごめん。, en: "Sorry to keep you waiting.", es: "Perdón por hacerte esperar."}
+      - {ja: 私にやらせてください。, en: "Please let me do it.", es: "Déjame hacerlo, por favor."}
+      - {ja: ちょっと言わせて。, en: "Let me say something.", es: "Déjame decir algo."}
+
+  - id: 期
+    after: 安定
+    display: 〜期
+    reading: き
+    en: "period, stage (成長期 growth period)"
+    es: "período, etapa (成長期 etapa de crecimiento)"
+    sentences:
+      - {ja: 子供は今、成長期だ。, en: "The kids are in a growth spurt right now.", es: "Los niños están en plena etapa de crecimiento."}
+      - {ja: 成長期だから、よく食べるね。, en: "He's growing, so he eats a lot.", es: "Está creciendo, por eso come mucho."}
+      - {ja: 今は安定期です。, en: "Things are in a stable period now.", es: "Ahora estamos en una etapa estable."}
+
+  - id: 約
+    after: 半分
+    display: 約〜
+    reading: やく
+    en: about, approximately (before a number or amount)
+    es: aproximadamente (antes de una cantidad)
+    sentences:
+      - {ja: 約半分が残った。, en: "About half was left.", es: "Quedó aproximadamente la mitad."}
+      - {ja: 約半分の人が来た。, en: "About half the people came.", es: "Vino aproximadamente la mitad de la gente."}
+      - {ja: 仕事は約半分終わった。, en: "About half the work is done.", es: "Ya terminé aproximadamente la mitad del trabajo."}
+
+  - id: 号
+    after: 室
+    display: 〜号
+    reading: ごう
+    en: "number (何号室 which room number)"
+    es: "número (何号室 qué número de habitación)"
+    sentences:
+      - {ja: 部屋は何号室ですか？, en: "What's the room number?", es: "¿Qué número es la habitación?"}
+      - {ja: 何号線に乗ればいい？, en: "Which line should I take?", es: "¿Qué línea debo tomar?"}
+      - {ja: 何号車に乗る？, en: "Which car (of the train) are you riding in?", es: "¿En qué vagón vas?"}
+
+  - id: 公
+    after: 主人
+    display: 〜公
+    reading: こう
+    en: "suffix in 主人公 (main character)"
+    es: "sufijo en 主人公 (protagonista)"
+    sentences:
+      - {ja: 主人公は誰？, en: "Who's the main character?", es: "¿Quién es el protagonista?"}
+      - {ja: この映画の主人公が好き。, en: "I like the main character of this movie.", es: "Me gusta el protagonista de esta película."}
+      - {ja: 主人公が最後に勝つ。, en: "The hero wins in the end.", es: "El protagonista gana al final."}
+
+  - id: じゃ
+    after: 爺
+    display: じゃ
+    reading: じゃ
+    en: "is (old man's speech, = だ)"
+    es: "es (habla de anciano, = だ)"
+    sentences:
+      - {ja: もう遅いんじゃ。, en: "It's already too late.", es: "Ya es demasiado tarde."}
+      - {ja: これでいいんじゃ。, en: "This is just fine.", es: "Así está bien."}
+      - {ja: 何も知らんのじゃ。, en: "I know nothing.", es: "No sé nada."}
+
+  - id: 機
+    after: 掃除
+    display: 〜機
+    reading: き
+    en: "machine (飛行機 airplane, 掃除機 vacuum cleaner)"
+    es: "máquina (飛行機 avión, 掃除機 aspiradora)"
+    sentences:
+      - {ja: 飛行機で行きます。, en: "I'm going by plane.", es: "Voy en avión."}
+      - {ja: 掃除機をかけて。, en: "Vacuum, please.", es: "Pasa la aspiradora."}
+      - {ja: 飛行機が好きです。, en: "I like airplanes.", es: "Me gustan los aviones."}
+
+  - id: 隊
+    after: 警察
+    display: 〜隊
+    reading: たい
+    en: "squad, team (調査隊 research team)"
+    es: "cuerpo, equipo (調査隊 equipo de investigación)"
+    sentences:
+      - {ja: 警察隊が来た。, en: "The police squad arrived.", es: "Llegó el cuerpo de policía."}
+      - {ja: 調査隊が山に入った。, en: "The research team went into the mountains.", es: "El equipo de investigación entró a la montaña."}
+      - {ja: 応援隊を作ろう。, en: "Let's form a cheering squad.", es: "Armemos un equipo de porristas."}
