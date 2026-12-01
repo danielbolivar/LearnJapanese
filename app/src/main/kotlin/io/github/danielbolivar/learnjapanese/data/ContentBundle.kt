@@ -38,6 +38,15 @@ class ContentBundle private constructor(
             }
         }
 
+        /** Who made each part of the content and under which license, as the bundle lists it. Blocking. */
+        fun credits(context: Context): List<Credit> =
+            SQLiteDatabase.openDatabase(copyFromAssets(context).path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+                if (!db.hasTable("credit")) return emptyList()
+                db.rawQuery("SELECT subject, credit, license FROM credit", null).use { c ->
+                    buildList { while (c.moveToNext()) add(Credit(c.getString(0), c.getString(1), c.getString(2))) }
+                }
+            }
+
         /** SQLite can't open a file inside the APK, so the bundle is copied out once per app update. */
         private fun copyFromAssets(context: Context): File {
             val target = File(context.noBackupFilesDir, "content.db")
@@ -133,3 +142,6 @@ class ContentBundle private constructor(
         }
     }
 }
+
+/** One line of the content's credits: what it covers, who made it, and its license. */
+data class Credit(val subject: String, val credit: String, val license: String)

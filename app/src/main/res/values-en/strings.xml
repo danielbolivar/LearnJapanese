@@ -161,4 +161,9 @@
     <string name="welcome_from_zero">Start from zero</string>
     <string name="placement_prompt">Did you understand it?</string>
     <string name="placement_progress">Sentence %1$d</string>
+    <string name="settings_about">ABOUT</string>
+    <string name="sources_title">Sources and licenses</string>
+    <string name="sources_intro">LearnJapanese is free software (MIT license). These are the sources of its content and their licenses.</string>
+    <string name="sources_app">App: LearnJapanese</string>
+    <string name="sources_font">Typeface: DM Sans</string>
 </resources>

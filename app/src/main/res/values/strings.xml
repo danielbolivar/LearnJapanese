@@ -173,4 +173,9 @@
     <string name="welcome_from_zero">Empezar desde cero</string>
     <string name="placement_prompt">¿La entendiste?</string>
     <string name="placement_progress">Frase %1$d</string>
+    <string name="settings_about">ACERCA DE</string>
+    <string name="sources_title">Fuentes y licencias</string>
+    <string name="sources_intro">LearnJapanese es software libre (licencia MIT). Estas son las fuentes del contenido y sus licencias.</string>
+    <string name="sources_app">App: LearnJapanese</string>
+    <string name="sources_font">Fuente tipográfica: DM Sans</string>
 </resources>

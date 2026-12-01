@@ -49,6 +49,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenSpeechTest: () -> Unit = {},
+    onOpenSources: () -> Unit = {},
 ) {
     Column(modifier = modifier.fillMaxSize().padding(horizontal = 22.dp).verticalScroll(rememberScrollState())) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
@@ -92,6 +93,11 @@ fun SettingsScreen(
         }
 
         progress()
+
+        SectionLabel(R.string.settings_about)
+        SettingsRow(title = stringResource(R.string.sources_title), onClick = onOpenSources) {
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+        }
         Spacer(Modifier.height(32.dp))
     }
 }
