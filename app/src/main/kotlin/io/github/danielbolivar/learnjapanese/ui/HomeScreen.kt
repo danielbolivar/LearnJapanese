@@ -1,6 +1,11 @@
 package io.github.danielbolivar.learnjapanese.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,19 +67,14 @@ fun HomeScreen(
     state: Screen.Home,
     onContinue: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenProgress: () -> Unit,
     updateReady: Boolean = false,
     onUpdate: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize().padding(horizontal = 22.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-            val heard = state.progress?.wordsHeard ?: 0
-            Text(
-                pluralStringResource(R.plurals.home_words_heard, heard, heard),
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f),
-            )
+            Coverage(state, onOpenProgress, Modifier.weight(1f))
             StreakChip(state.today)
             IconButton(onClick = onOpenSettings) {
                 Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
@@ -99,6 +99,35 @@ fun HomeScreen(
                 Text(stringResource(R.string.action_update))
             }
         }
+    }
+}
+
+/** "You understand 34% of everyday Japanese": one tap opens progress and the path. */
+@Composable
+private fun Coverage(state: Screen.Home, onOpenProgress: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val progress = state.progress
+    val percent = coverageText(progress?.coverage ?: 0.0)
+    val description = stringResource(R.string.home_coverage_description, percent)
+    Column(
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(enabled = progress != null, role = Role.Button, onClick = onOpenProgress)
+            .clearAndSetSemantics { contentDescription = description }
+            .padding(vertical = 4.dp),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(
+            stringResource(R.string.home_coverage, percent),
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            stringResource(R.string.home_coverage_hint),
+            fontSize = 12.sp,
+            color = colors.onSurfaceVariant,
+        )
     }
 }
 
