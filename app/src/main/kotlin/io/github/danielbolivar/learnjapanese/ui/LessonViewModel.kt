@@ -121,8 +121,8 @@ class LessonViewModel(
             engine.await().recordAnswer(sentenceId, answer, at)
         }
         val next = lesson.index + 1
-        _screen.value = if (next < lesson.items.size) {
-            lesson.copy(index = next, revealed = false)
+        if (next < lesson.items.size) {
+            _screen.value = lesson.copy(index = next, revealed = false)
         } else {
             finished(lesson.items)
         }
