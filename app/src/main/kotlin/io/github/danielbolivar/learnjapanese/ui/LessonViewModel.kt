@@ -6,6 +6,7 @@ import io.github.danielbolivar.learnjapanese.engine.Answer
 import io.github.danielbolivar.learnjapanese.engine.LearningEngine
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
+import io.github.danielbolivar.learnjapanese.engine.Path
 import io.github.danielbolivar.learnjapanese.engine.Progress
 import io.github.danielbolivar.learnjapanese.engine.RepeatScore
 import io.github.danielbolivar.learnjapanese.engine.Sentence
@@ -45,6 +46,13 @@ sealed interface Screen {
     data class Repeat(val sentences: List<Sentence>, val index: Int, val lessonItems: List<LessonItem>) : Screen {
         val sentence: Sentence get() = sentences[index]
     }
+    /** Coverage, known words, streak history and the path; null fields while loading. */
+    data class ProgressPage(
+        val progress: Progress? = null,
+        val path: Path? = null,
+        val today: Today? = null,
+    ) : Screen
+
     /** [nowKnown] is null until the last answer is saved and the known words are counted again. */
     data class LessonDone(
         val newWords: List<Word>,
@@ -119,6 +127,29 @@ class LessonViewModel(
             } else {
                 begin(lesson.items, lesson.repeats)
             }
+        }
+    }
+
+    fun openProgress() {
+        if (_screen.value !is Screen.Home) return
+        _screen.value = Screen.ProgressPage()
+        viewModelScope.launch {
+            saving?.join()
+            val loaded = withContext(Dispatchers.IO) {
+                val e = engine.await()
+                Screen.ProgressPage(e.progress(), e.path(), e.today(now(), ZoneId.systemDefault()))
+            }
+            if (_screen.value is Screen.ProgressPage) _screen.value = loaded
+        }
+    }
+
+    /** Starts any stop on the path, ahead or behind: nothing is locked. */
+    fun startStop(index: Int) {
+        if (_screen.value !is Screen.ProgressPage) return
+        viewModelScope.launch {
+            saving?.join()
+            val lesson = withContext(Dispatchers.IO) { engine.await().lessonAt(index, now()) }
+            if (_screen.value is Screen.ProgressPage) begin(lesson.items, lesson.repeats)
         }
     }
 

@@ -40,6 +40,7 @@ import io.github.danielbolivar.learnjapanese.ui.LessonScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
 import io.github.danielbolivar.learnjapanese.ui.ProgressSection
 import io.github.danielbolivar.learnjapanese.ui.RepeatScreen
+import io.github.danielbolivar.learnjapanese.ui.ProgressScreen
 import io.github.danielbolivar.learnjapanese.ui.Screen
 import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
 import io.github.danielbolivar.learnjapanese.ui.SpeechTestScreen
@@ -141,6 +142,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     s,
                     onContinue = model::startLesson,
                     onOpenSettings = { page = Page.Settings },
+                    onOpenProgress = model::openProgress,
                     updateReady = confirmation != null,
                     onUpdate = { confirmation?.let { context.startActivity(it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } },
                     modifier = modifier,
@@ -187,6 +189,10 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onClose = { player.stop(); model.goHome() },
                     modifier = modifier,
                 )
+            }
+            is Screen.ProgressPage -> {
+                BackHandler { model.goHome() }
+                ProgressScreen(s, onBack = model::goHome, onStartStop = model::startStop, modifier = modifier)
             }
             is Screen.LessonDone -> LessonDoneScreen(s, onKeepGoing = model::keepGoing, onHome = model::goHome, modifier = modifier)
         }

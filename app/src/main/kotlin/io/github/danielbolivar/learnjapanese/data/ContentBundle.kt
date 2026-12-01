@@ -50,8 +50,11 @@ class ContentBundle private constructor(
             return target
         }
 
-        private fun readWords(db: SQLiteDatabase): List<Word> =
-            db.rawQuery("SELECT id, rank, lemma, reading, meaning_en, meaning_es FROM word ORDER BY rank", null).use { c ->
+        private fun readWords(db: SQLiteDatabase): List<Word> {
+            // Bundles from the content pipeline carry each word's share of spoken Japanese; the fixture doesn't.
+            val hasShare = db.rawQuery("SELECT 1 FROM pragma_table_info('word') WHERE name = 'freq_share'", null).use { it.moveToFirst() }
+            val share = if (hasShare) "freq_share" else "0.0"
+            return db.rawQuery("SELECT id, rank, lemma, reading, meaning_en, meaning_es, $share FROM word ORDER BY rank", null).use { c ->
                 buildList {
                     while (c.moveToNext()) {
                         add(
@@ -61,11 +64,13 @@ class ContentBundle private constructor(
                                 lemma = c.getString(2),
                                 reading = c.getString(3),
                                 meanings = mapOf("en" to c.getString(4), "es" to c.getString(5)),
+                                frequencyShare = c.getDouble(6),
                             ),
                         )
                     }
                 }
             }
+        }
 
         private fun SQLiteDatabase.hasTable(name: String): Boolean =
             rawQuery("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", arrayOf(name)).use { it.moveToFirst() }
