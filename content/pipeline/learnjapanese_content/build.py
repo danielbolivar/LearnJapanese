@@ -1,17 +1,24 @@
-"""Builds the content bundle from the course source: text, VOICEVOX audio, credits, then the verifier.
+"""Builds the content bundle from the course source: text, dictionary, VOICEVOX audio, credits, then the verifier.
 
-    python -m learnjapanese_content.build --out build/content            # needs a VOICEVOX engine
-    python -m learnjapanese_content.build --out build/content --no-audio # text only, for checks
+    python -m learnjapanese_content.build --out build/content --no-audio          # text checks only
+    python -m learnjapanese_content.build --out build/content                     # all audio, then verify
+    python -m learnjapanese_content.build --out build/audio --shard 2/8           # audio of one shard only
+    python -m learnjapanese_content.build --out build/content --audio-from DIR    # assemble shards, verify
 
 Dictionary entries need the latest jmdict-simplified files (--jmdict-eng, --jmdict-spa; see
 content/README.md). Without them the bundle has no entries and the dictionary checks are skipped.
 
-Exits non-zero if the verifier finds any problem, so a bad bundle never ships.
+`--reuse DIR` copies the audio of sentences and entries whose text is unchanged from an earlier bundle
+(the one in the app) instead of synthesizing them again. Exits non-zero if the verifier finds any problem,
+so a bad bundle never ships.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
+import shutil
+import sqlite3
 import sys
 from dataclasses import replace
 from datetime import date
@@ -19,8 +26,8 @@ from pathlib import Path
 
 import yaml
 
-from .bundle import Bundle, Credit, write_bundle
-from .course import load_course
+from .bundle import Bundle, BundleEntry, BundleSentence, Credit, write_bundle
+from .course import course_files, load_course
 from .dictionary import JMDICT_CREDIT, Jmdict, course_entries
 from .frequency import load_frequency
 from .verifier import check_sentences, verify
@@ -31,72 +38,149 @@ TEXT_CREDITS = [
     Credit("Word frequencies", "TUBELEX-JA, Adam Nohejl (https://github.com/naist-nlp/tubelex)", "BSD-3-Clause"),
     Credit("Sentences and translations", "LearnJapanese contributors, written with AI help", "MIT"),
 ]
+AUDIO_TERMS = "VOICEVOX terms and the character's terms (not MIT)"
+
+
+def voice_index(sentence_id: str, voices: int) -> int:
+    """A sentence keeps its voice however the course grows; every word is heard in more than one voice."""
+    return int(hashlib.sha1(sentence_id.encode()).hexdigest(), 16) % voices
+
+
+def entry_audio(entry: BundleEntry) -> str:
+    """The file of an entry said on its own, named by its id so it stays put as the course grows."""
+    return f"entry-{hashlib.sha1(entry.id.encode()).hexdigest()[:12]}.opus"
+
+
+def reusable(previous: Path | None) -> tuple[dict[str, str], dict[str, tuple[str, str]]]:
+    """An earlier bundle's sentence id -> Japanese, and entry id -> (reading, audio file)."""
+    if previous is None or not (previous / "content.db").is_file():
+        return {}, {}
+    db = sqlite3.connect(previous / "content.db")
+    try:
+        sentences = dict(db.execute("SELECT id, japanese FROM sentence"))
+        entries = {}
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'entry'").fetchone():
+            entries = {i: (r, a) for i, r, a in db.execute("SELECT id, reading, audio FROM entry") if a}
+        return sentences, entries
+    finally:
+        db.close()
+
+
+def synthesize(sentences: list[BundleSentence], entries: list[BundleEntry], speech: dict[str, str], audio: Path,
+               url: str, previous: Path | None) -> int:
+    """Writes both audio files of every sentence and the audio of every entry into `audio`; returns how
+    many were synthesized anew."""
+    from .voicevox import VOICES, Engine, write_opus
+
+    old_sentences, old_entries = reusable(previous)
+    engine = None
+    voices = []
+
+    def voice(index: int):
+        nonlocal engine, voices
+        if engine is None:
+            engine = Engine(url)
+            voices = engine.voices()
+        return engine, voices[index]
+
+    made = 0
+    for i, s in enumerate(sentences):
+        names = [s.audio, s.audio_slow]
+        if previous and old_sentences.get(s.id) == s.japanese and all((previous / "audio" / n).is_file() for n in names):
+            for n in names:
+                shutil.copyfile(previous / "audio" / n, audio / n)
+            continue
+        eng, v = voice(voice_index(s.id, len(VOICES)))
+        write_opus(eng.wav(speech[s.id], v, slow=False), audio / s.audio)
+        write_opus(eng.wav(speech[s.id], v, slow=True), audio / s.audio_slow)
+        made += 1
+        if made % 50 == 1:
+            print(f"audio {i + 1}/{len(sentences)}", flush=True)
+    # Each dictionary entry said on its own, by one voice, from its reading (so は is said わ).
+    for e in entries:
+        name = entry_audio(e)
+        reading, old = old_entries.get(e.id, (None, None))
+        if previous and reading == e.reading and (previous / "audio" / old).is_file():
+            shutil.copyfile(previous / "audio" / old, audio / name)
+            continue
+        eng, v = voice(0)
+        write_opus(eng.wav(e.reading, v, slow=False), audio / name)
+        made += 1
+    return made
+
+
+def dictionary(opts, course) -> tuple[list[BundleEntry], list[BundleSentence]]:
+    """Entries for the course and its sentences linked to them, or none without JMdict files."""
+    if not opts.jmdict_eng:
+        return [], course.sentences
+    pins = {}
+    for path in opts.course or course_files(COURSE):
+        source = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        pins |= {w["id"]: str(w["jmdict"]) for w in source.get("words", []) if "jmdict" in w}
+    entries, sentences = course_entries(Jmdict(opts.jmdict_eng, opts.jmdict_spa), course.words, course.sentences, pins)
+    sources = {e.gloss_es_source for e in entries}
+    print(f"{len(entries)} dictionary entries; Spanish from: " +
+          ", ".join(f"{src} {sum(e.gloss_es_source == src for e in entries)}" for src in sorted(sources)))
+    return entries, sentences
 
 
 def main(argv: list[str] | None = None) -> int:
     args = argparse.ArgumentParser()
-    args.add_argument("--course", type=Path, default=COURSE / "first-100.yaml")
+    args.add_argument("--course", type=Path, nargs="*", default=None, help="course files (default: all in content/course)")
     args.add_argument("--out", type=Path, required=True)
     args.add_argument("--voicevox", default="http://127.0.0.1:50021")
     args.add_argument("--no-audio", action="store_true")
+    args.add_argument("--shard", default=None, help="k/n: only the audio of every n-th sentence and entry from k")
+    args.add_argument("--audio-from", type=Path, default=None, help="directory that already has every audio file")
+    args.add_argument("--reuse", type=Path, default=None, help="earlier bundle whose unchanged audio is copied")
     args.add_argument("--jmdict-eng", type=Path, help="jmdict-simplified English JSON")
     args.add_argument("--jmdict-spa", type=Path, help="jmdict-simplified Spanish JSON")
     opts = args.parse_args(argv)
 
-    course = load_course(opts.course, load_frequency(COURSE / "tubelex-ja-top5000.tsv"))
+    sources = opts.course or course_files(COURSE)
+    course = load_course(sources, load_frequency(COURSE / "tubelex-ja-top5000.tsv"))
     problems = course.problems + check_sentences(course.words, course.sentences)
     if problems:
-        print("\n".join(problems), file=sys.stderr)
+        print("\n".join(problems[:200]), file=sys.stderr)
         return 1
+    entries, sentences = dictionary(opts, course)
 
-    credits = list(TEXT_CREDITS)
-    sentences, entries = course.sentences, []
-    if opts.jmdict_eng:
-        source = yaml.safe_load(opts.course.read_text(encoding="utf-8"))
-        pins = {w["id"]: str(w["jmdict"]) for w in source["words"] if "jmdict" in w}
-        entries, sentences = course_entries(Jmdict(opts.jmdict_eng, opts.jmdict_spa), course.words, course.sentences, pins)
-        credits.append(JMDICT_CREDIT)
-        sources = {e.gloss_es_source for e in entries}
-        print(f"{len(entries)} dictionary entries; Spanish from: " +
-              ", ".join(f"{src} {sum(e.gloss_es_source == src for e in entries)}" for src in sorted(sources)))
-    bundle = Bundle(words=course.words, sentences=sentences, entries=entries, credits=credits,
-                    version=f"{opts.course.stem}-{date.today().isoformat()}")
-    write_bundle(bundle, opts.out)  # creates out/audio
-    if opts.no_audio:
-        print(f"{len(course.words)} words, {len(course.sentences)} sentences; text checks passed")
+    if opts.shard:
+        k, n = (int(x) for x in opts.shard.split("/"))
+        opts.out.mkdir(parents=True, exist_ok=True)
+        made = synthesize(sentences[k::n], entries[k::n], course.speech, opts.out, opts.voicevox, opts.reuse)
+        print(f"shard {k}/{n}: {len(sentences[k::n])} sentences, {len(entries[k::n])} entries, {made} synthesized")
         return 0
 
-    from .voicevox import Engine, write_opus
+    from .voicevox import VOICES
 
-    engine = Engine(opts.voicevox)
-    voices = engine.voices()
-    used = set()
-    for i, s in enumerate(course.sentences):
-        voice = voices[i % len(voices)]  # every word is heard in more than one voice
-        used.add(voice.name)
-        text = course.speech[s.id]
-        write_opus(engine.wav(text, voice, slow=False), opts.out / "audio" / s.audio)
-        write_opus(engine.wav(text, voice, slow=True), opts.out / "audio" / s.audio_slow)
-        if i % 25 == 0:
-            print(f"audio {i + 1}/{len(course.sentences)}", flush=True)
-    # Each dictionary entry said on its own, by one voice, from its reading (so は is said わ).
-    voiced = []
-    for n, e in enumerate(bundle.entries, start=1):
-        audio = f"entry-{n:04d}.opus"
-        write_opus(engine.wav(e.reading, voices[0], slow=False), opts.out / "audio" / audio)
-        voiced.append(replace(e, audio=audio))
+    credits = list(TEXT_CREDITS) + ([JMDICT_CREDIT] if entries else [])
+    version = f"{len(course.words)}-words-{date.today().isoformat()}"
+    write_bundle(Bundle(words=course.words, sentences=sentences, entries=entries, credits=credits, version=version), opts.out)
+    if opts.no_audio:
+        print(f"{len(course.words)} words, {len(sentences)} sentences, {len(entries)} entries; text checks passed")
+        return 0
 
-    audio_terms = "VOICEVOX terms and the character's terms (not MIT)"
-    credits += [Credit("Audio", "Generated with VOICEVOX (https://voicevox.hiroshiba.jp/)", audio_terms)]
-    credits += [Credit("Voice", f"VOICEVOX:{name}", audio_terms) for name in sorted(used)]
-    write_bundle(Bundle(words=bundle.words, sentences=bundle.sentences, entries=voiced, credits=credits,
-                        version=bundle.version), opts.out)
+    audio = opts.out / "audio"
+    if opts.audio_from:
+        names = [n for s in sentences for n in (s.audio, s.audio_slow)] + [entry_audio(e) for e in entries]
+        for name in names:
+            if (opts.audio_from / name).is_file():
+                shutil.copyfile(opts.audio_from / name, audio / name)
+    else:
+        synthesize(sentences, entries, course.speech, audio, opts.voicevox, opts.reuse)
+    voiced = [replace(e, audio=entry_audio(e)) for e in entries]
+
+    used = sorted({VOICES[voice_index(s.id, len(VOICES))][0] for s in sentences})
+    credits += [Credit("Audio", "Generated with VOICEVOX (https://voicevox.hiroshiba.jp/)", AUDIO_TERMS)]
+    credits += [Credit("Voice", f"VOICEVOX:{name}", AUDIO_TERMS) for name in used]
+    write_bundle(Bundle(words=course.words, sentences=sentences, entries=voiced, credits=credits, version=version), opts.out)
 
     problems = verify(opts.out, require_entries=bool(entries))
     if problems:
-        print("\n".join(problems), file=sys.stderr)
+        print("\n".join(problems[:200]), file=sys.stderr)
         return 1
-    print(f"{len(course.words)} words, {len(course.sentences)} sentences, voices: {', '.join(sorted(used))}; verified")
+    print(f"{len(course.words)} words, {len(sentences)} sentences, {len(entries)} entries, voices: {', '.join(used)}; verified")
     return 0
 
 

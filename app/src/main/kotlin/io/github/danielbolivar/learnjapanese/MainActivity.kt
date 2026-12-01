@@ -46,6 +46,7 @@ import io.github.danielbolivar.learnjapanese.ui.RepeatScreen
 import io.github.danielbolivar.learnjapanese.ui.ProgressScreen
 import io.github.danielbolivar.learnjapanese.ui.Screen
 import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
+import io.github.danielbolivar.learnjapanese.ui.SourcesScreen
 import io.github.danielbolivar.learnjapanese.ui.SpeechTestScreen
 import io.github.danielbolivar.learnjapanese.speech.JapaneseSpeech
 import io.github.danielbolivar.learnjapanese.speech.SpeechAvailability
@@ -110,6 +111,11 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 SpeechTestScreen(onBack = { page = Page.Settings }, modifier = modifier)
                 return@Scaffold
             }
+            Page.Sources -> {
+                BackHandler { page = Page.Settings }
+                SourcesScreen(onBack = { page = Page.Settings }, modifier = modifier)
+                return@Scaffold
+            }
             Page.Colors -> {
                 BackHandler { page = Page.Settings }
                 ColorsScreen(choice, onChange = onThemeChange, onBack = { page = Page.Settings }, modifier = modifier)
@@ -131,6 +137,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onLanguageChange = { language = it; AppLanguage.set(context, it) },
                     onOpenColors = { page = Page.Colors },
                     onOpenSpeechTest = { page = Page.SpeechTest },
+                    onOpenSources = { page = Page.Sources },
                     progress = { ProgressSection(store, onImported = model::goHome) },
                     onBack = { page = Page.None },
                     modifier = modifier,
@@ -254,4 +261,4 @@ private class PlacementPrefs(context: android.content.Context) : PlacementOffer 
 }
 
 /** Settings pages, shown over Home. */
-private enum class Page { None, Settings, Colors, SpeechTest }
+private enum class Page { None, Settings, Colors, SpeechTest, Sources }
