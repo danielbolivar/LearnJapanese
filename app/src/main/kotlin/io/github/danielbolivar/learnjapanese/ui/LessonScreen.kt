@@ -2,6 +2,7 @@ package io.github.danielbolivar.learnjapanese.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -30,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -41,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
 import io.github.danielbolivar.learnjapanese.engine.Answer
+import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.Token
 
@@ -58,6 +61,7 @@ fun LessonScreen(
     onAnswer: (Answer) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    onLookUp: (Token) -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     Column(modifier = modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 12.dp)) {
@@ -78,7 +82,7 @@ fun LessonScreen(
             verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
         ) {
             if (state.revealed) {
-                Revealed(state.item)
+                Revealed(state.item, onLookUp)
             } else {
                 Text(
                     stringResource(R.string.lesson_listen_prompt),
@@ -148,31 +152,32 @@ private fun Stations(count: Int, current: Int, description: String, modifier: Mo
 }
 
 @Composable
-private fun Revealed(item: LessonItem) {
+private fun Revealed(item: LessonItem, onLookUp: (Token) -> Unit) {
     val language = appLanguage()
     val colors = MaterialTheme.colorScheme
-    Furigana(item.sentence.tokens, highlight = { it.wordId == item.newWord.id })
+    Furigana(item.sentence.tokens, highlight = { it.wordId == item.word.id }, onTap = onLookUp)
     Text(
         item.sentence.translations[language].orEmpty(),
         fontSize = 19.sp,
         fontWeight = FontWeight.Medium,
         color = colors.onSurfaceVariant,
     )
+    Text(stringResource(R.string.dictionary_hint), fontSize = 14.sp, color = colors.onSurfaceVariant)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().background(colors.surfaceContainer, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
-        Text(item.newWord.lemma, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
+        Text(item.word.lemma, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
         Column(Modifier.padding(start = 14.dp)) {
             Text(
-                stringResource(R.string.lesson_new_word).uppercase(),
+                stringResource(if (item.kind == ItemKind.Review) R.string.lesson_heard_before else R.string.lesson_new_word).uppercase(),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.2.sp,
                 color = colors.onSurfaceVariant,
             )
             Text(
-                "${item.newWord.reading} · ${item.newWord.meanings[language].orEmpty()}",
+                "${item.word.reading} · ${item.word.meanings[language].orEmpty()}",
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -180,22 +185,30 @@ private fun Revealed(item: LessonItem) {
     }
 }
 
+/** Punctuation and symbols have nothing to look up. */
+private fun Token.isWord() = surface.any { it.isLetterOrDigit() }
+
 private fun Char.isKanji() = this in '一'..'鿿' || this in '㐀'..'䶿' || this == '々'
 
-/** Japanese text with the reading above every token that contains kanji; the new word is marked. */
+/**
+ * Japanese text with the reading above every token that contains kanji; the new word is marked.
+ * Tapping a word opens it in the dictionary.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Furigana(tokens: List<Token>, highlight: (Token) -> Boolean) {
+private fun Furigana(tokens: List<Token>, highlight: (Token) -> Boolean, onTap: (Token) -> Unit) {
     val colors = MaterialTheme.colorScheme
     FlowRow(verticalArrangement = Arrangement.Bottom) {
         tokens.forEach { token ->
             val highlighted = highlight(token)
+            val shape = RoundedCornerShape(10.dp)
+            val tappable = if (token.isWord()) Modifier.clip(shape).clickable { onTap(token) } else Modifier
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = if (highlighted) {
-                    Modifier.background(colors.primaryContainer, RoundedCornerShape(10.dp)).padding(horizontal = 5.dp)
+                    Modifier.background(colors.primaryContainer, shape).then(tappable).padding(horizontal = 5.dp)
                 } else {
-                    Modifier.padding(horizontal = 1.dp)
+                    tappable.padding(horizontal = 1.dp)
                 },
             ) {
                 Text(

@@ -2,23 +2,66 @@
 
 from __future__ import annotations
 
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from .bundle import BundleSentence, BundleWord, read_bundle
+from .bundle import Bundle, BundleSentence, BundleWord, read_bundle
+
+GLOSS_ES_SOURCES = {"jmdict", "ai"}
 
 
-def verify(bundle_dir: Path, min_sentences_per_word: int = 3) -> list[str]:
+def is_punctuation(surface: str) -> bool:
+    """True when `surface` is only punctuation, symbols or whitespace (。、？！「」…), so it needs no entry."""
+    return all(unicodedata.category(c)[0] in "PSZ" for c in surface)
+
+
+def verify(bundle_dir: Path, min_sentences_per_word: int = 3, require_entries: bool = True) -> list[str]:
     """Returns every problem found in the bundle at `bundle_dir`; an empty list means it can ship.
 
     Checks everything `check_sentences` checks, plus that both audio files of every sentence exist.
+
+    Dictionary checks: every token that is not punctuation points to an existing entry; every
+    entry has English and Spanish glosses and a known Spanish source ('jmdict' or 'ai'); every
+    entry used by a token has its audio file; and JMdict entries (numeric ids) require the
+    JMdict credit under CC BY-SA 4.0. `require_entries=False` skips the first rule, for bundles
+    built before the pipeline makes dictionary entries.
     """
     bundle = read_bundle(bundle_dir)
     problems = check_sentences(bundle.words, bundle.sentences, min_sentences_per_word)
+    entries = {e.id: e for e in bundle.entries}
+    used_entries: set[str] = set()
+
     for s in bundle.sentences:
         for name in (s.audio, s.audio_slow):
             if not (bundle_dir / "audio" / name).is_file():
                 problems.append(f"{s.id}: missing audio {name}")
+        for t in s.tokens:
+            if is_punctuation(t.surface):
+                continue
+            if t.entry_id is None:
+                if require_entries:
+                    problems.append(f"{s.id}: token {t.surface} has no dictionary entry")
+            elif t.entry_id not in entries:
+                problems.append(f"{s.id}: token {t.surface} points to missing entry {t.entry_id}")
+            else:
+                used_entries.add(t.entry_id)
+
+    for e in bundle.entries:
+        if not e.gloss_en.strip():
+            problems.append(f"entry {e.id}: missing English gloss")
+        if not e.gloss_es.strip():
+            problems.append(f"entry {e.id}: missing Spanish gloss")
+        if e.gloss_es_source not in GLOSS_ES_SOURCES:
+            problems.append(f"entry {e.id}: unknown Spanish gloss source {e.gloss_es_source!r}")
+        if e.id in used_entries:
+            if not e.audio:
+                problems.append(f"entry {e.id}: missing audio")
+            elif not (bundle_dir / "audio" / e.audio).is_file():
+                problems.append(f"entry {e.id}: missing audio {e.audio}")
+
+    if any(e.id.isdigit() for e in bundle.entries) and not _has_jmdict_credit(bundle):
+        problems.append("credits: JMdict entries need a JMdict credit under CC BY-SA 4.0")
     return problems
 
 
@@ -53,3 +96,7 @@ def check_sentences(words: list[BundleWord], sentences: list[BundleSentence], mi
         if heard_in[w.id] < min_sentences_per_word:
             problems.append(f"word {w.id}: in {heard_in[w.id]} sentences, needs at least {min_sentences_per_word}")
     return problems
+
+
+def _has_jmdict_credit(bundle: Bundle) -> bool:
+    return any("JMdict" in c.subject and c.license == "CC BY-SA 4.0" for c in bundle.credits)

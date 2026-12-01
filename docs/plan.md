@@ -106,13 +106,13 @@ These apply to the fixture now and to the real content pipeline later.
 | #3 | Home and Lesson design pass | M1 | In review: Línea Clásica layout, 5 palettes with light and dark |
 | #6 | Content pipeline and verifier (100 words) | M2 | In progress: bundle schema and verifier |
 | #13 | Voices (rest) | M2 | |
-| #7 | Spaced repetition and known words | M3 | |
-| #8 | Streaks | M3 | |
+| #7 | Spaced repetition and known words | M3 | Done: FSRS-5 per word, reviews first in lessons, known-word rule, end-of-lesson screen with Keep going |
+| #8 | Streaks | M3 | Done |
 | #9 | Coverage, progress and path | M3 | |
-| #10 | Dictionary | M4 | |
+| #10 | Dictionary | M4 | In review: tap a revealed word for reading, meaning, known status and audio; JMdict entries in the bundle |
 | #12 | Placement test | M4 | |
-| #11 | Repeat out loud | M5 | |
+| #11 | Repeat out loud | M5 | In progress: hidden speech test (long-press the Settings title) to check offline Japanese on the owner's phone |
 | #14 | Full content: 2,000 words | M6 | |
 | #15 | Podcast mode | M6 | |
-| #16 | Daily reminder | M7 | |
-| #17 | Backup, export/import and settings | M7 | |
+| #16 | Daily reminder | M7 | Done: off by default, set in Settings; "today done" = any answer today until #8 lands |
+| #17 | Backup, export/import and settings | M7 | Done: settings page, app language, auto backup rules, export/import file (credits screen comes with #14) |

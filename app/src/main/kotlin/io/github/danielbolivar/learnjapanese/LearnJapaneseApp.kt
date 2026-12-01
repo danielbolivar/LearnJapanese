@@ -5,6 +5,7 @@ import android.os.SystemClock
 import io.github.danielbolivar.learnjapanese.data.ContentBundle
 import io.github.danielbolivar.learnjapanese.data.DeviceLearnerStore
 import io.github.danielbolivar.learnjapanese.engine.LearningEngine
+import io.github.danielbolivar.learnjapanese.reminder.DailyReminder
 import io.github.danielbolivar.learnjapanese.ui.ThemeSettings
 import io.github.danielbolivar.learnjapanese.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
@@ -13,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import java.time.ZoneId
 import java.util.concurrent.atomic.AtomicBoolean
 
 class LearnJapaneseApp : Application() {
@@ -49,13 +51,20 @@ class LearnJapaneseApp : Application() {
         }
     }
 
+    /** The learner's history on this phone; the engine and export/import share it. */
+    val learnerStore: DeviceLearnerStore by lazy { DeviceLearnerStore(this) }
+
     /** The learner's colors, read once at start so the first frame already uses them. */
     val themeSettings: ThemeSettings by lazy { ThemeSettings(this) }
 
     override fun onCreate() {
         super.onCreate()
         checkForUpdates()
-        engine = scope.async { LearningEngine(ContentBundle.load(this@LearnJapaneseApp), DeviceLearnerStore(this@LearnJapaneseApp)) }
+        // Also covers settings restored from a backup on a new phone.
+        DailyReminder.schedule(this)
+        engine = scope.async {
+            LearningEngine(ContentBundle.load(this@LearnJapaneseApp), learnerStore, zone = ZoneId.systemDefault())
+        }
     }
 
     private companion object {

@@ -1,37 +1,82 @@
 package io.github.danielbolivar.learnjapanese.engine
 
+import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZoneOffset
 
-/** An i+1 sentence: every word in it is known except [newWord]. */
+/** Why a sentence is in a lesson: to teach its [LessonItem.word] for the first time, or to bring it back. */
+enum class ItemKind { New, Review }
+
+/**
+ * One sentence of a lesson. For [ItemKind.New] every other word in it has been heard already and [word]
+ * is the new word; for [ItemKind.Review] [word] is the word that is due again.
+ */
 data class LessonItem(
     val sentence: Sentence,
-    val newWord: Word,
+    val word: Word,
+    val kind: ItemKind = ItemKind.New,
 )
 
-data class Lesson(val items: List<LessonItem>)
+/** Reviews first, then new words. */
+data class Lesson(val items: List<LessonItem>) {
+    val newWords: List<Word> get() = items.filter { it.kind == ItemKind.New }.map { it.word }
+    val reviews: Int get() = items.count { it.kind == ItemKind.Review }
+}
 
 /** How far the learner has come: words already heard in an answered sentence, out of the whole course. */
 data class Progress(val wordsHeard: Int, val courseWords: Int)
 
 /**
  * All learning logic, behind a small interface. Time is always passed in; the engine has no clock.
+ *
+ * Each word has invisible FSRS memory, rebuilt from the answer log: answering a sentence reviews every
+ * word in it. "Understood" counts as good for all of them; "Didn't understand" counts as again for the
+ * words in it the learner doesn't know yet (or, if all are known, for the weakest one), and as good for the rest.
+ *
+ * @param zone where "a different day" is measured for the known-word rule (the phone's time zone).
  */
 class LearningEngine(
     private val content: ContentSource,
     private val store: LearnerStore,
     private val maxNewWordsPerLesson: Int = 8,
+    private val maxReviewsPerLesson: Int = 10,
+    private val maxItemsPerLesson: Int = 15,
+    private val zone: ZoneId = ZoneOffset.UTC,
 ) {
     private val sentencesById by lazy { content.sentences().associateBy { it.id } }
+    private val wordsById by lazy { content.words().associateBy { it.id } }
+    private val dictionary = Dictionary(content)
 
     fun nextLesson(at: Instant): Lesson {
-        val met = metWords().toMutableSet()
+        val memory = replay()
+        val heard = memory.keys.toMutableSet()
+        val used = mutableSetOf<SentenceId>()
         val items = mutableListOf<LessonItem>()
+
+        // Due reviews first, the most forgotten first.
+        val due = memory.entries
+            .filter { (_, m) -> m.isDue(at) }
+            .sortedBy { (_, m) -> m.retrievability(at) }
+        for ((wordId, m) in due) {
+            if (items.size == maxReviewsPerLesson) break
+            val word = wordsById[wordId] ?: continue
+            val sentence = reviewSentence(wordId, heard, used, m) ?: continue
+            items += LessonItem(sentence, word, ItemKind.Review)
+            used += sentence.id
+        }
+
+        // Then new words, in frequency order, each in a sentence where it is the only unheard word.
+        var newWords = 0
         for (word in content.words().sortedBy { it.rank }) {
-            if (items.size == maxNewWordsPerLesson) break
-            if (word.id in met) continue
-            val sentence = content.sentences().firstOrNull { it.teachesOnly(word.id, met) } ?: continue
-            items += LessonItem(sentence, word)
-            met += word.id
+            if (newWords == maxNewWordsPerLesson || items.size >= maxItemsPerLesson) break
+            if (word.id in heard) continue
+            val sentence = content.sentences().firstOrNull { it.id !in used && it.teachesOnly(word.id, heard) } ?: continue
+            items += LessonItem(sentence, word, ItemKind.New)
+            used += sentence.id
+            heard += word.id
+            newWords++
         }
         return Lesson(items)
     }
@@ -40,12 +85,107 @@ class LearningEngine(
         store.append(AnswerRecord(sentenceId, answer, at))
     }
 
-    fun progress(): Progress = Progress(wordsHeard = metWords().size, courseWords = content.words().size)
+    /**
+     * Words the learner knows: understood in at least 3 different sentences on at least 3 different days,
+     * with FSRS memory lasting at least 21 days. A known word stops being known after failing twice in a row,
+     * until it qualifies again.
+     */
+    fun knownWords(): Set<WordId> = replay().filterValues { it.known }.keys
 
-    /** Words the learner has already heard in an answered sentence. */
-    private fun metWords(): Set<WordId> =
-        store.answers().flatMapTo(mutableSetOf()) { sentencesById[it.sentenceId]?.wordIds.orEmpty() }
+    /** The dictionary entry of a tapped token and where the learner stands with it; null for punctuation. */
+    fun lookUp(token: Token): WordLookup? {
+        val entry = dictionary.entryFor(token) ?: return null
+        return WordLookup(entry, token.wordId, token.wordId?.let(::wordStatus))
+    }
 
-    private fun Sentence.teachesOnly(newWord: WordId, met: Set<WordId>): Boolean =
-        newWord in wordIds && (wordIds - met) == setOf(newWord)
+    /** Known by the known-word rule ([knownWords]), heard in an answered sentence, or new. */
+    fun wordStatus(id: WordId): WordStatus {
+        val memory = replay()[id] ?: return WordStatus.New
+        return if (memory.known) WordStatus.Known else WordStatus.Heard
+    }
+
+    fun progress(): Progress = Progress(wordsHeard = replay().size, courseWords = content.words().size)
+
+    /** Records a finished lesson on the local date it is in [zone] at [at]; that date never moves afterwards. */
+    fun finishLesson(at: Instant, zone: java.time.ZoneId) {
+        store.appendFinishedLesson(FinishedLesson(at, at.atZone(zone).toLocalDate()))
+    }
+
+    /** The streak, whether today is done, and recent history, for the local date it is in [zone] at [at]. */
+    fun today(at: Instant, zone: java.time.ZoneId): Today =
+        streakOn(at.atZone(zone).toLocalDate(), store.finishedLessons().mapTo(mutableSetOf()) { it.date })
+
+    /** A sentence to bring [wordId] back in: never one already in this lesson, preferably one not heard yet. */
+    private fun reviewSentence(wordId: WordId, heard: Set<WordId>, used: Set<SentenceId>, m: WordState): Sentence? =
+        content.sentences()
+            .filter { it.id !in used && wordId in it.wordIds && heard.containsAll(it.wordIds) }
+            .minByOrNull { m.timesHeard[it.id] ?: 0 }
+
+    private fun Sentence.teachesOnly(newWord: WordId, heard: Set<WordId>): Boolean =
+        newWord in wordIds && (wordIds - heard) == setOf(newWord)
+
+    /** Rebuilds every word's memory from the answer log, in time order. */
+    private fun replay(): Map<WordId, WordState> {
+        val states = linkedMapOf<WordId, WordState>()
+        for (record in store.answers().sortedBy { it.at }) {
+            val sentence = sentencesById[record.sentenceId] ?: continue
+            val words = sentence.wordIds.filter { it in wordsById }
+            if (words.isEmpty()) continue
+            val failed: Set<WordId> = when (record.answer) {
+                Answer.Understood -> emptySet()
+                Answer.NotUnderstood -> {
+                    // The sentence's focus: its new word, or the words that were due. Failing on a word heard
+                    // yesterday doesn't fail every other word around it.
+                    val focus = words.filter { states[it]?.isDue(record.at) ?: true }
+                    focus.ifEmpty { listOfNotNull(words.minByOrNull { states[it]!!.retrievability(record.at) }) }.toSet()
+                }
+            }
+            val day = record.at.atZone(zone).toLocalDate()
+            for (wordId in words) {
+                val state = states.getOrPut(wordId) { WordState() }
+                state.review(if (wordId in failed) Grade.Again else Grade.Good, sentence.id, day, record.at)
+            }
+        }
+        return states
+    }
 }
+
+/** What the engine remembers about one word while replaying the answer log. */
+private class WordState {
+    var memory: Memory? = null
+        private set
+    private var lastReview: Instant = Instant.EPOCH
+    private val sentencesUnderstood = mutableSetOf<SentenceId>()
+    private val daysUnderstood = mutableSetOf<LocalDate>()
+    private var failsInARow = 0
+    val timesHeard = mutableMapOf<SentenceId, Int>()
+    var known = false
+        private set
+
+    fun review(grade: Grade, sentence: SentenceId, day: LocalDate, at: Instant) {
+        val current = memory
+        memory = if (current == null) Fsrs.first(grade) else Fsrs.review(current, grade, daysBetween(lastReview, at))
+        lastReview = at
+        timesHeard[sentence] = (timesHeard[sentence] ?: 0) + 1
+        if (grade == Grade.Good) {
+            failsInARow = 0
+            sentencesUnderstood += sentence
+            daysUnderstood += day
+            if (sentencesUnderstood.size >= 3 && daysUnderstood.size >= 3 && Fsrs.intervalDays(memory!!) >= 21) known = true
+        } else {
+            failsInARow++
+            if (failsInARow >= 2) known = false
+        }
+    }
+
+    fun retrievability(at: Instant): Double = Fsrs.retrievability(memory!!, daysBetween(lastReview, at))
+
+    fun isDue(at: Instant): Boolean = daysBetween(lastReview, at) >= Fsrs.intervalDays(memory!!) - DUE_SLACK_DAYS
+
+    private companion object {
+        /** A word due tomorrow morning is already due tonight: lessons happen at different hours each day. */
+        const val DUE_SLACK_DAYS = 0.25
+    }
+}
+
+private fun daysBetween(from: Instant, to: Instant): Double = Duration.between(from, to).toMillis() / 86_400_000.0

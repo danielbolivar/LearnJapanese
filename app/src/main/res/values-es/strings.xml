@@ -15,10 +15,8 @@
     <string name="lesson_progress">Frase %1$d de %2$d</string>
     <string name="action_close_lesson">Cerrar lección</string>
     <string name="lesson_done_title">Lección terminada</string>
-    <string name="lesson_done_body">Escuchaste %1$d palabras nuevas.</string>
     <string name="action_back_home">Volver al inicio</string>
     <string name="action_start">Empezar</string>
-    <string name="action_colors">Colores</string>
     <string name="action_back">Volver</string>
     <string name="home_more_words">y %1$d más</string>
     <string name="colors_title">Colores</string>
@@ -32,6 +30,41 @@
     <string name="palette_sakura">Sakura</string>
     <string name="palette_gold">Dorado</string>
     <string name="palette_violet">Violeta</string>
+    <string name="dictionary_hint">Toca una palabra para ver qué significa</string>
+    <string name="dictionary_play_word">Escuchar la palabra</string>
+    <string name="dictionary_status_new">Nueva para ti</string>
+    <string name="dictionary_status_heard">Ya la has oído</string>
+    <string name="dictionary_status_known">Ya la sabes</string>
+    <string name="lesson_heard_before">Ya la escuchaste</string>
+    <string name="action_keep_going">Seguir</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_appearance">APARIENCIA</string>
+    <string name="settings_language">IDIOMA</string>
+    <string name="language_system">Automático</string>
+    <string name="settings_reminder">RECORDATORIO</string>
+    <string name="reminder_switch">Recordatorio diario</string>
+    <string name="reminder_detail">Solo los días que aún no has estudiado</string>
+    <string name="reminder_time">Hora</string>
+    <string name="reminder_channel">Recordatorio diario</string>
+    <string name="reminder_title">¿Unos minutos de japonés?</string>
+    <string name="reminder_text">La lección de hoy te espera cuando quieras.</string>
+    <string name="action_ok">Aceptar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="reminder_permission_denied">Las notificaciones de la app están apagadas. Actívalas en los ajustes del teléfono.</string>
+    <string name="settings_progress">TU PROGRESO</string>
+    <string name="progress_export">Exportar progreso</string>
+    <string name="progress_export_detail">Guarda un archivo con todo lo que has aprendido</string>
+    <string name="progress_import">Importar progreso</string>
+    <string name="progress_import_detail">Reemplaza tu progreso con un archivo exportado</string>
+    <string name="progress_auto_backup">Tu progreso también se guarda en la copia de seguridad automática del teléfono.</string>
+    <string name="progress_exported">Progreso exportado.</string>
+    <string name="progress_export_failed">No se pudo guardar el archivo. Prueba en otro lugar.</string>
+    <string name="progress_import_invalid">Ese archivo no es un progreso de LearnJapanese. No cambió nada.</string>
+    <string name="progress_import_newer">Ese archivo viene de una versión más nueva de la app. Actualiza la app e inténtalo otra vez.</string>
+    <string name="progress_import_confirm_title">¿Reemplazar tu progreso?</string>
+    <string name="progress_import_replace">Reemplazar</string>
+    <string name="progress_imported">Progreso importado.</string>
+    <string name="progress_import_failed">No se pudo importar. Tu progreso no cambió.</string>
     <plurals name="home_words_heard">
         <item quantity="one">%d palabra</item>
         <item quantity="many">%d palabras</item>
@@ -51,5 +84,52 @@
         <item quantity="one">Falta %d palabra por descubrir</item>
         <item quantity="many">Faltan %d palabras por descubrir</item>
         <item quantity="other">Faltan %d palabras por descubrir</item>
+    </plurals>
+    <plurals name="home_reviews_only">
+        <item quantity="one">Vuelve %d palabra</item>
+        <item quantity="many">Vuelven %d palabras</item>
+        <item quantity="other">Vuelven %d palabras</item>
+    </plurals>
+    <plurals name="home_plus_reviews">
+        <item quantity="one">y %d palabra que ya escuchaste</item>
+        <item quantity="many">y %d palabras que ya escuchaste</item>
+        <item quantity="other">y %d palabras que ya escuchaste</item>
+    </plurals>
+    <plurals name="lesson_done_new_words">
+        <item quantity="one">%d palabra nueva</item>
+        <item quantity="many">%d palabras nuevas</item>
+        <item quantity="other">%d palabras nuevas</item>
+    </plurals>
+    <plurals name="lesson_done_reviews">
+        <item quantity="one">Volvió %d palabra que ya habías escuchado.</item>
+        <item quantity="many">Volvieron %d palabras que ya habías escuchado.</item>
+        <item quantity="other">Volvieron %d palabras que ya habías escuchado.</item>
+    </plurals>
+    <plurals name="lesson_done_now_known">
+        <item quantity="one">Ahora conoces %d palabra</item>
+        <item quantity="many">Ahora conoces %d palabras</item>
+        <item quantity="other">Ahora conoces %d palabras</item>
+    </plurals>
+    <plurals name="progress_import_confirm_body">
+        <item quantity="one">El archivo tiene %d respuesta. Reemplazará tu progreso actual en este teléfono.</item>
+        <item quantity="many">El archivo tiene %d respuestas. Reemplazará tu progreso actual en este teléfono.</item>
+        <item quantity="other">El archivo tiene %d respuestas. Reemplazará tu progreso actual en este teléfono.</item>
+    </plurals>
+    <string name="streak_none">Empieza una racha hoy</string>
+    <string name="streak_today_done">Hoy ya está hecho</string>
+    <string name="streak_today_pending">Hoy todavía no</string>
+    <string name="streak_legend_done">Hecho</string>
+    <string name="streak_legend_frozen">Congelado</string>
+    <string name="streak_legend_missed">Sin lección</string>
+    <string name="streak_history_description">Últimas 4 semanas. Hechos: %1$d. Congelados: %2$d. Sin lección: %3$d.</string>
+    <plurals name="streak_days">
+        <item quantity="one">Racha de %d día</item>
+        <item quantity="many">Racha de %d días</item>
+        <item quantity="other">Racha de %d días</item>
+    </plurals>
+    <plurals name="streak_frozen_kept">
+        <item quantity="one">%d día congelado mantuvo tu racha</item>
+        <item quantity="many">%d días congelados mantuvieron tu racha</item>
+        <item quantity="other">%d días congelados mantuvieron tu racha</item>
     </plurals>
 </resources>

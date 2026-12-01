@@ -25,7 +25,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.danielbolivar.learnjapanese.audio.SentencePlayer
+import io.github.danielbolivar.learnjapanese.data.DeviceLearnerStore
+import io.github.danielbolivar.learnjapanese.reminder.DailyReminder
+import io.github.danielbolivar.learnjapanese.reminder.ReminderSettings
+import io.github.danielbolivar.learnjapanese.ui.AppLanguage
 import io.github.danielbolivar.learnjapanese.ui.ColorsScreen
+import io.github.danielbolivar.learnjapanese.ui.DictionarySheet
 import io.github.danielbolivar.learnjapanese.ui.HomeScreen
 import io.github.danielbolivar.learnjapanese.ui.ThemeChoice
 import io.github.danielbolivar.learnjapanese.ui.isDark
@@ -33,7 +38,10 @@ import io.github.danielbolivar.learnjapanese.ui.LearnJapaneseTheme
 import io.github.danielbolivar.learnjapanese.ui.LessonDoneScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
+import io.github.danielbolivar.learnjapanese.ui.ProgressSection
 import io.github.danielbolivar.learnjapanese.ui.Screen
+import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
+import io.github.danielbolivar.learnjapanese.ui.SpeechTestScreen
 import io.github.danielbolivar.learnjapanese.update.AppUpdater
 
 class MainActivity : ComponentActivity() {
@@ -70,26 +78,58 @@ class MainActivity : ComponentActivity() {
             }
             LearnJapaneseTheme(choice) {
                 val model: LessonViewModel = viewModel(factory = viewModelFactory { initializer { LessonViewModel(app.engine) } })
-                App(model, choice, onThemeChange = app.themeSettings::set)
+                App(model, choice, onThemeChange = app.themeSettings::set, store = app.learnerStore)
             }
         }
     }
 }
 
 @Composable
-private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (ThemeChoice) -> Unit) {
+private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (ThemeChoice) -> Unit, store: DeviceLearnerStore) {
     val context = LocalContext.current
     val player = remember { SentencePlayer(context) }
     DisposableEffect(player) { onDispose { player.release() } }
     val screen by model.screen.collectAsStateWithLifecycle()
-    var showColors by rememberSaveable { mutableStateOf(false) }
+    val lookup by model.lookup.collectAsStateWithLifecycle()
+    // Settings pages sit on top of whatever the lesson flow shows; saved so a language change keeps them open.
+    var page by rememberSaveable { mutableStateOf(Page.None) }
 
     Scaffold { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
-        if (showColors) {
-            BackHandler { showColors = false }
-            ColorsScreen(choice, onChange = onThemeChange, onBack = { showColors = false }, modifier = modifier)
-            return@Scaffold
+        when (page) {
+            Page.SpeechTest -> {
+                BackHandler { page = Page.Settings }
+                SpeechTestScreen(onBack = { page = Page.Settings }, modifier = modifier)
+                return@Scaffold
+            }
+            Page.Colors -> {
+                BackHandler { page = Page.Settings }
+                ColorsScreen(choice, onChange = onThemeChange, onBack = { page = Page.Settings }, modifier = modifier)
+                return@Scaffold
+            }
+            Page.Settings -> {
+                BackHandler { page = Page.None }
+                var language by remember { mutableStateOf(AppLanguage.current(context)) }
+                val reminders = remember { ReminderSettings(context) }
+                var reminder by remember { mutableStateOf(reminders.get()) }
+                SettingsScreen(
+                    reminder = reminder,
+                    onReminderChange = {
+                        reminder = it
+                        reminders.set(it)
+                        DailyReminder.schedule(context)
+                    },
+                    language = language,
+                    onLanguageChange = { language = it; AppLanguage.set(context, it) },
+                    onOpenColors = { page = Page.Colors },
+                    onOpenSpeechTest = { page = Page.SpeechTest },
+                    progress = { ProgressSection(store, onImported = model::goHome) },
+                    onBack = { page = Page.None },
+                    modifier = modifier,
+                )
+                return@Scaffold
+            }
+            Page.None -> Unit
         }
         when (val s = screen) {
             is Screen.Home -> {
@@ -97,7 +137,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 HomeScreen(
                     s,
                     onContinue = model::startLesson,
-                    onOpenColors = { showColors = true },
+                    onOpenSettings = { page = Page.Settings },
                     updateReady = confirmation != null,
                     onUpdate = { confirmation?.let { context.startActivity(it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } },
                     modifier = modifier,
@@ -115,9 +155,16 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onAnswer = model::answer,
                     onClose = { player.stop(); model.goHome() },
                     modifier = modifier,
+                    onLookUp = model::lookUp,
                 )
+                lookup?.let { found ->
+                    DictionarySheet(found, onPlay = { player.play(it) }, onDismiss = model::closeLookup)
+                }
             }
-            is Screen.LessonDone -> LessonDoneScreen(s, onHome = model::goHome, modifier = modifier)
+            is Screen.LessonDone -> LessonDoneScreen(s, onKeepGoing = model::keepGoing, onHome = model::goHome, modifier = modifier)
         }
     }
 }
+
+/** Settings pages, shown over Home. */
+private enum class Page { None, Settings, Colors, SpeechTest }

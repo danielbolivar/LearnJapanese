@@ -67,7 +67,8 @@ def main(argv: list[str] | None = None) -> int:
     credits += [Credit("Voice", f"VOICEVOX:{name}", audio_terms) for name in sorted(used)]
     write_bundle(Bundle(words=bundle.words, sentences=bundle.sentences, credits=credits, version=bundle.version), opts.out)
 
-    problems = verify(opts.out)
+    # Dictionary entries come in the next step of the pipeline (#10); until then tokens have none.
+    problems = verify(opts.out, require_entries=False)
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1

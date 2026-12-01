@@ -31,12 +31,22 @@ CREATE TABLE sentence (
     audio TEXT NOT NULL,
     audio_slow TEXT NOT NULL
 );
+CREATE TABLE entry (
+    id TEXT PRIMARY KEY,               -- JMdict sequence number, or a pipeline id for hand-made entries
+    headword TEXT NOT NULL,            -- spelling shown to the learner
+    reading TEXT NOT NULL,             -- kana
+    gloss_en TEXT NOT NULL,            -- up to ~3 senses joined with "; "
+    gloss_es TEXT NOT NULL,
+    gloss_es_source TEXT NOT NULL,     -- 'jmdict' or 'ai'
+    audio TEXT                         -- the word said alone, file in audio/; NULL until voiced
+);
 CREATE TABLE token (
     sentence_id TEXT NOT NULL REFERENCES sentence(id),
     position INTEGER NOT NULL,
     surface TEXT NOT NULL,
     reading TEXT NOT NULL,
     word_id TEXT,
+    entry_id TEXT REFERENCES entry(id), -- dictionary entry; NULL only for punctuation
     PRIMARY KEY (sentence_id, position)
 );
 CREATE TABLE credit (subject TEXT NOT NULL, credit TEXT NOT NULL, license TEXT NOT NULL);
@@ -60,6 +70,20 @@ class BundleToken:
     surface: str
     reading: str
     word_id: str | None
+    entry_id: str | None = None
+
+
+@dataclass(frozen=True)
+class BundleEntry:
+    """A dictionary entry: what the learner sees when tapping a word in a sentence."""
+
+    id: str
+    headword: str
+    reading: str
+    gloss_en: str
+    gloss_es: str
+    gloss_es_source: str  # 'jmdict' or 'ai'
+    audio: str | None = None
 
 
 @dataclass(frozen=True)
@@ -87,6 +111,7 @@ class Bundle:
     sentences: list[BundleSentence]
     credits: list[Credit] = field(default_factory=list)
     version: str = "dev"
+    entries: list[BundleEntry] = field(default_factory=list)
 
 
 def write_bundle(bundle: Bundle, out: Path) -> None:
@@ -97,6 +122,9 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
     db = sqlite3.connect(db_path)
     db.executescript(SCHEMA)
     db.execute("INSERT INTO bundle VALUES ('version', ?)", (bundle.version,))
+    for e in bundle.entries:
+        db.execute("INSERT INTO entry VALUES (?, ?, ?, ?, ?, ?, ?)",
+                   (e.id, e.headword, e.reading, e.gloss_en, e.gloss_es, e.gloss_es_source, e.audio))
     for w in bundle.words:
         db.execute("INSERT INTO word VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                    (w.id, w.path_index, w.display, w.reading, w.meaning_en, w.meaning_es, w.freq_rank, w.freq_share))
@@ -104,7 +132,8 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
         db.execute("INSERT INTO sentence VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                    (s.id, position, s.slot, s.japanese, s.translation_en, s.translation_es, s.audio, s.audio_slow))
         for i, t in enumerate(s.tokens):
-            db.execute("INSERT INTO token VALUES (?, ?, ?, ?, ?)", (s.id, i, t.surface, t.reading, t.word_id))
+            db.execute("INSERT INTO token VALUES (?, ?, ?, ?, ?, ?)",
+                       (s.id, i, t.surface, t.reading, t.word_id, t.entry_id))
     for c in bundle.credits:
         db.execute("INSERT INTO credit VALUES (?, ?, ?)", (c.subject, c.credit, c.license))
     db.commit()
@@ -118,17 +147,19 @@ def read_bundle(path: Path) -> Bundle:
         words = [BundleWord(*row) for row in db.execute(
             "SELECT id, rank, lemma, reading, meaning_en, meaning_es, freq_rank, freq_share FROM word ORDER BY rank")]
         tokens: dict[str, list[BundleToken]] = {}
-        for sid, surface, reading, word_id in db.execute(
-                "SELECT sentence_id, surface, reading, word_id FROM token ORDER BY sentence_id, position"):
-            tokens.setdefault(sid, []).append(BundleToken(surface, reading, word_id))
+        for sid, surface, reading, word_id, entry_id in db.execute(
+                "SELECT sentence_id, surface, reading, word_id, entry_id FROM token ORDER BY sentence_id, position"):
+            tokens.setdefault(sid, []).append(BundleToken(surface, reading, word_id, entry_id))
         sentences = [
             BundleSentence(id=sid, slot=slot, japanese=ja, translation_en=en, translation_es=es,
                            tokens=tokens.get(sid, []), audio=audio, audio_slow=slow)
             for sid, slot, ja, en, es, audio, slow in db.execute(
                 "SELECT id, slot, japanese, translation_en, translation_es, audio, audio_slow FROM sentence ORDER BY position")
         ]
+        entries = [BundleEntry(*row) for row in db.execute(
+            "SELECT id, headword, reading, gloss_en, gloss_es, gloss_es_source, audio FROM entry ORDER BY rowid")]
         credits = [Credit(*row) for row in db.execute("SELECT subject, credit, license FROM credit")]
         version = db.execute("SELECT value FROM bundle WHERE key = 'version'").fetchone()[0]
     finally:
         db.close()
-    return Bundle(words=words, sentences=sentences, credits=credits, version=version)
+    return Bundle(words=words, sentences=sentences, credits=credits, version=version, entries=entries)
