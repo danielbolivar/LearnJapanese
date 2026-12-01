@@ -41,7 +41,7 @@ jobs:
           export SIGNING_KEYSTORE_FILE="$RUNNER_TEMP/release.p12"
           echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_KEYSTORE_FILE"
           ./gradlew -p engine test
-          ./gradlew :app:testReleaseUnitTest :app:assembleRelease -PversionCode=${{ github.run_number }}
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease -PversionCode=${{ github.run_number }}
           cp app/build/outputs/apk/release/app-release.apk "learnjapanese-${{ github.run_number }}.apk"
       - name: Publish the release
         if: env.HAS_KEY == 'true'
