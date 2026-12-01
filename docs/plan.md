@@ -109,7 +109,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #7 | Spaced repetition and known words | M3 | Done: FSRS-5 per word, reviews first in lessons, known-word rule, end-of-lesson screen with Keep going |
 | #8 | Streaks | M3 | Done |
 | #9 | Coverage, progress and path | M3 | Done: coverage on Home, Progress screen with known words, streak history and the path (any stop can be started) |
-| #10 | Dictionary | M4 | In review: tap a revealed word for reading, meaning, known status and audio; JMdict entries in the bundle |
+| #10 | Dictionary | M4 | Done: tap a revealed word for reading, meaning, known status and its own audio; JMdict entries (latest release on every content build) for the first 100 words |
 | #12 | Placement test | M4 | In review |
 | #11 | Repeat out loud | M5 | Done: on-device ja-JP recognition confirmed on the owner's Poco F7 Ultra (after a one-time download); Repeat ends every lesson. Waiting on the owner's first try of the Repeat screen |
 | #14 | Full content: 2,000 words | M6 | |

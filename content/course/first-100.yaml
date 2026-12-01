@@ -34,6 +34,9 @@ skipped:
   易い: suffix
   そう-様態: そう (looks like), taught later
 
+# `jmdict` (optional, per word) pins the JMdict entry the dictionary shows when the lookup picks the
+# wrong one, or "none" to show the course's own meanings instead.
+
 # Readings for tokens whose dictionary reading is not the everyday one.
 readings:
   私: わたし
@@ -131,6 +134,7 @@ words:
       - {ja: それですね。, en: "That one, right?", es: "Ese, ¿no?"}
 
   - id: そう
+    jmdict: "2137720"
     display: そう
     reading: そう
     en: so, like that
@@ -141,6 +145,7 @@ words:
       - {ja: はい、そうです。, en: "Yes, that's right.", es: "Sí, así es."}
 
   - id: よ
+    jmdict: "none"
     display: よ
     reading: よ
     en: (I'm telling you)
@@ -251,6 +256,7 @@ words:
       - {ja: それはあるよ。, en: "That, we have.", es: "Eso sí hay."}
 
   - id: ます
+    jmdict: "2210290"
     display: ます
     reading: ます
     en: (makes a verb polite)
@@ -261,6 +267,7 @@ words:
       - {ja: それもありますよ。, en: "There's that too.", es: "Eso también hay."}
 
   - id: ず
+    jmdict: "2210320"
     display: ません
     reading: ません
     en: not (polite, with ます)
@@ -271,6 +278,7 @@ words:
       - {ja: これはありませんか。, en: "Don't you have this one?", es: "¿No tienen este?"}
 
   - id: た
+    jmdict: "none"
     display: た
     reading: た
     en: (past)
@@ -381,6 +389,7 @@ words:
       - {ja: 山田さんも来ました。, en: "Yamada came too.", es: "Yamada también vino."}
 
   - id: て
+    jmdict: "none"
     display: て
     reading: て
     en: (joins verbs; also a casual request)
@@ -431,6 +440,7 @@ words:
       - {ja: それをしてください。, en: "Please do that.", es: "Haga eso, por favor."}
 
   - id: たい
+    jmdict: "2017560"
     display: たい
     reading: たい
     en: want to
@@ -441,6 +451,7 @@ words:
       - {ja: 何をしたいですか。, en: "What do you want to do?", es: "¿Qué quieres hacer?"}
 
   - id: で
+    jmdict: "2028980"
     display: で
     reading: で
     en: at, in (where something happens); with
@@ -861,6 +872,7 @@ words:
       - {ja: 見るだけでいいです。, en: "Just looking is fine.", es: "Con solo verlo basta."}
 
   - id: くらい
+    jmdict: "1154340"
     display: くらい
     reading: くらい
     en: about, at least
