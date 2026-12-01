@@ -1,0 +1,118 @@
+# LearnJapanese v1 plan
+
+This is the long plan for getting from today's walking skeleton to v1.0. It says **what** we build, in **what order**, and **why**, so every change has a clear place in the whole. The spec is [`docs/spec/v1.md`](spec/v1.md) (issue #1); the tickets are its sub-issues (#2 to #17). Decisions live in [`docs/adr/`](adr) and words in [`GLOSSARY.md`](../GLOSSARY.md).
+
+## Where we are going
+
+v1.0 is the app described in the spec: I open it, tap **Continue**, and listen to short i+1 sentences that teach the ~2,000 most frequent words of spoken Japanese. Reviews come back invisibly, my streak survives a few bad days, I can see how much everyday Japanese I already understand, I can repeat sentences out loud, and when I'm ready I listen to short podcast episodes. Everything is local, free and in Spanish or English.
+
+The one test that matters for every milestone: **does listening to it make me understand more Japanese, and do I want to open it again tomorrow?**
+
+## How we work
+
+- **Milestones, not a ticket list.** Each milestone below has one goal the owner can feel on his phone. We finish a milestone before starting the next, except for work that runs in the background (research, content generation).
+- **Every milestone ends with an APK the owner installs and tries.** Feedback from that try is the input to the next milestone, and can reorder the plan.
+- **One pull request per ticket**, small enough to review. Each PR builds an APK on GitHub Actions; nothing runs on the owner's computer.
+- **Engine first, test-first.** Learning rules are written in the pure-Kotlin engine with tests (`/tdd`); screens stay thin.
+- **Design before code** for every new screen: run it through the design skills (critique, accessibility, UX copy) first.
+- **This file is kept up to date.** When a ticket merges, its row in the status table changes, and when feedback changes priorities, the plan changes here first.
+
+## Milestones
+
+### M0. Foundations (done)
+
+**Goal:** prove the whole path works end to end.
+**Built:** learning engine module with tests, hand-made 10-word content bundle with audio, Compose app (Home, Lesson, Lesson done), on-device answer log, APK built by GitHub Actions (#4). Research on frequency list, audio, VOICEVOX, speech recognition and dictionary (#2, [`docs/research/v1-content-and-speech-sources.md`](research/v1-content-and-speech-sources.md)).
+**What we learned from trying it:** the sentences sound glued together and too fast to understand. A listening app lives or dies by its audio, so audio clarity moves to the front.
+
+### M1. Listening that feels good
+
+**Goal:** a sentence I hear is clear enough that a beginner can catch each word, and I can always slow it down.
+**Why first:** every later feature is built on hearing sentences. If listening is unpleasant, nothing else matters.
+**Build:**
+1. **Clear audio** (part of #13, brought forward): natural sentences at a learner pace (slower than native speed), short silence before and after each sentence, and a **Slow** button that plays the sentence word group by word group with pauses in between. Audio rules are written down below so the real pipeline follows them too.
+2. **Signed APK on GitHub Releases** (#5): each release installs over the previous one, so trying a new version takes one tap. Needs the owner to create a signing key once (a guided step).
+3. **Home and Lesson design pass** (#3): a quick prototype of both screens reviewed with the design skills, then applied to the real screens: what the screen shows while listening, how reveal feels, big touch targets, progress through the lesson.
+
+**Done when:** the owner listens to a lesson and says he can follow it.
+
+### M2. Real content for the first 100 words
+
+**Goal:** lessons use real, natural sentences for the 100 most frequent spoken words, with good voices.
+**Why now:** the fixture only has 10 words. Real content shows whether i+1 sentences work in practice, before we build features on top.
+**Build:**
+1. **Content pipeline and verifier** (#6): TUBELEX-JA frequency list, Tatoeba sentences plus AI-written ones where a word lacks good examples, Sudachi tokenization, path slots, and the verifier that rejects anything that isn't i+1 or lacks translation or audio. Word groups for the Slow button come from Sudachi's parts of speech.
+2. **Voices** (#13): VOICEVOX with 2 to 3 of the voices cleared by the research, male and female, at the learner pace from M1; openly licensed native recordings when they exist.
+3. A random sample of sentences exported for the owner to spot-check.
+
+**Done when:** the first 100 words can be learned entirely in the app, and the spot-check finds no bad sentences.
+
+### M3. The app remembers me
+
+**Goal:** coming back each day feels like progress, not repetition.
+**Build:**
+1. **Invisible spaced repetition and known words** (#7): FSRS per word, reviews mixed into lessons as normal sentences, failed words come back sooner, the known-word rule, and a real end-of-lesson screen.
+2. **Streaks with automatic freezes** (#8): streak on Home and at the end of a lesson, up to 3 frozen days.
+3. **Coverage, progress and path** (#9): "you understand X% of everyday Japanese" on Home, tap for progress and the path, nothing locked.
+
+**Done when:** after a week of daily use, Home shows a streak, known words and coverage that match what the owner feels he knows.
+
+### M4. Understand every word
+
+**Goal:** no word in a sentence is a mystery, and nobody starts from a level that's too easy.
+**Build:**
+1. **Dictionary** (#10): tap any word after reveal for reading, meaning, whether I know it, and its audio. JMdict with Spanish glosses where they exist.
+2. **Placement test** (#12): about 2 minutes of audio that picks where I start on the path.
+
+### M5. Speak
+
+**Goal:** repeating sentences out loud is part of every lesson, never a gate.
+**Build:**
+1. A small **diagnostic build** first, to check that the owner's Poco F7 Ultra recognizes Japanese offline (the main risk found by the research). If it doesn't, pick the fallback (Vosk small-ja or ML Kit) before building the feature.
+2. **Repeat out loud** (#11): mic button, on-device recognition, a close/not-close verdict, 2 to 3 sentences to repeat at the end of each lesson, and "I can't speak now".
+
+### M6. The full course
+
+**Goal:** the whole frequency list, and longer listening.
+**Build:**
+1. **Full content: 2,000 words** (#14): every word with sentences, translations, audio, credits and licenses screen.
+2. **Podcast mode** (#15): short episodes that unlock with coverage, play with the screen off, controls on the lock screen, transcript, and count for the streak.
+
+### M7. Daily habit and safety, then v1.0
+
+**Build:**
+1. **Daily reminder** (#16): one gentle notification at a chosen time, only if today isn't done.
+2. **Backup, export/import and settings** (#17): Android auto backup, export and import, app language.
+3. Release **v1.0** on GitHub Releases.
+
+## Audio rules
+
+These apply to the fixture now and to the real content pipeline later.
+
+- **Pace:** sentences are synthesized slower than native speed (about 0.8x for TTS). Native recordings are kept as they are; the Slow button covers them.
+- **Silence:** about 0.3 s of silence before and after every sentence, so playback never clips the first sound and sentences don't run into each other.
+- **Slow version:** every sentence also ships a slow version: word groups (a content word plus the particles and endings attached to it) at about 0.7x, separated by about 0.4 s of silence. It helps hear where one word ends and the next begins.
+- **Format:** mono Opus, 32 kbps, 48 kHz.
+- **Voices:** 2 to 3 voices, male and female, only with licenses cleared by the research (M2).
+
+## Status
+
+| Ticket | What | Milestone | State |
+|---|---|---|---|
+| #2 | Research | M0 | Done |
+| #4 | Walking skeleton | M0 | Done |
+| #13 | Clear audio and Slow button (first part) | M1 | In progress |
+| #5 | Signed APK on GitHub Releases | M1 | Next (needs the owner's signing key) |
+| #3 | Home and Lesson design pass | M1 | Next |
+| #6 | Content pipeline and verifier (100 words) | M2 | |
+| #13 | Voices (rest) | M2 | |
+| #7 | Spaced repetition and known words | M3 | |
+| #8 | Streaks | M3 | |
+| #9 | Coverage, progress and path | M3 | |
+| #10 | Dictionary | M4 | |
+| #12 | Placement test | M4 | |
+| #11 | Repeat out loud | M5 | |
+| #14 | Full content: 2,000 words | M6 | |
+| #15 | Podcast mode | M6 | |
+| #16 | Daily reminder | M7 | |
+| #17 | Backup, export/import and settings | M7 | |
