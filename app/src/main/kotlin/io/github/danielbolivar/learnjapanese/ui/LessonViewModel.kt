@@ -7,6 +7,7 @@ import io.github.danielbolivar.learnjapanese.engine.LearningEngine
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.Path
+import io.github.danielbolivar.learnjapanese.engine.PlacementTest
 import io.github.danielbolivar.learnjapanese.engine.Progress
 import io.github.danielbolivar.learnjapanese.engine.RepeatScore
 import io.github.danielbolivar.learnjapanese.engine.Sentence
@@ -28,6 +29,12 @@ import java.time.Instant
 import java.time.ZoneId
 
 sealed interface Screen {
+    /** First launch: take the placement test, or start from zero. */
+    data object Welcome : Screen
+
+    /** One sentence of the placement test: audio only, the learner says whether they understood it. */
+    data class Placement(val sentence: Sentence, val number: Int) : Screen
+
     /** [preview] is the next lesson, shown on the line before it starts; null while loading. */
     data class Home(
         val preview: List<LessonItem>? = null,
@@ -64,9 +71,23 @@ sealed interface Screen {
 }
 
 /** Thin state holder over the learning engine. The clock lives here, at the edge, never in the engine. */
+/** Whether the placement test still has to be offered (first launch only). */
+interface PlacementOffer {
+    fun pending(): Boolean
+    fun done()
+
+    companion object {
+        val None = object : PlacementOffer {
+            override fun pending() = false
+            override fun done() = Unit
+        }
+    }
+}
+
 class LessonViewModel(
     private val engine: Deferred<LearningEngine>,
     private val now: () -> Instant = Instant::now,
+    private val placementOffer: PlacementOffer = PlacementOffer.None,
 ) : ViewModel() {
     private val _screen = MutableStateFlow<Screen>(Screen.Home())
     val screen: StateFlow<Screen> = _screen.asStateFlow()
@@ -98,9 +119,65 @@ class LessonViewModel(
                 e.nextLesson(now()) to e.progress()
             }
             val today = withContext(Dispatchers.IO) { engine.await().today(now(), ZoneId.systemDefault()) }
+            if (_screen.value is Screen.Home && progress.wordsHeard == 0 && placementOffer.pending()) {
+                _screen.value = Screen.Welcome
+                return@launch
+            }
             if (_screen.value is Screen.Home) {
                 _screen.value = Screen.Home(preview = lesson.items, progress = progress, today = today, repeats = lesson.repeats)
             }
+        }
+    }
+
+    private var placement: PlacementTest? = null
+    private var placementAsked = 0
+
+    fun takePlacementTest() {
+        if (_screen.value != Screen.Welcome) return
+        viewModelScope.launch {
+            val test = withContext(Dispatchers.Default) { engine.await().placementTest() }
+            placement = test
+            placementAsked = 0
+            showNextPlacementSentence()
+        }
+    }
+
+    fun answerPlacement(understood: Boolean) {
+        if (_screen.value !is Screen.Placement) return
+        placement?.answer(understood)
+        showNextPlacementSentence()
+    }
+
+    /** Starts from zero: no test, straight into the first lesson. */
+    fun skipPlacement() {
+        if (_screen.value != Screen.Welcome) return
+        startAfterPlacement(0)
+    }
+
+    private fun showNextPlacementSentence() {
+        val test = placement ?: return
+        val sentence = test.next()
+        if (sentence == null) {
+            startAfterPlacement(test.wordsPlaced)
+        } else {
+            placementAsked++
+            _screen.value = Screen.Placement(sentence, placementAsked)
+        }
+    }
+
+    /** Applies the placement and starts the first lesson right away. */
+    private fun startAfterPlacement(wordsPlaced: Int) {
+        placement = null
+        _screen.value = Screen.Home()
+        viewModelScope.launch {
+            val lesson = withContext(Dispatchers.IO) {
+                val e = engine.await()
+                e.applyPlacement(wordsPlaced, now())
+                placementOffer.done()
+                e.nextLesson(now())
+            }
+            if (_screen.value !is Screen.Home) return@launch
+            if (lesson.items.isEmpty()) loadHome() else begin(lesson.items, lesson.repeats)
         }
     }
 

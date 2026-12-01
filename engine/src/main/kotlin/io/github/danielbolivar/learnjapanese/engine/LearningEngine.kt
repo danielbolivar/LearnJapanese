@@ -102,6 +102,25 @@ class LearningEngine(
         return Lesson(items)
     }
 
+    /** A fresh placement test over the path (see [PlacementTest]); pass its result to [applyPlacement]. */
+    fun placementTest(): PlacementTest {
+        val path = content.words().sortedBy { it.rank }
+        val rank = path.associate { it.id to it.rank }
+        // A word's teaching sentence: it is the rarest word in it, so a learner at that level knows the rest.
+        val teaching = { word: Word ->
+            content.sentences().firstOrNull { s -> word.id in s.wordIds && s.wordIds.all { (rank[it] ?: 0) <= word.rank } }
+        }
+        return PlacementTest(path, teaching, block = maxNewWordsPerLesson)
+    }
+
+    /**
+     * Starts the learner [wordsPlaced] words into the path. Those words become known-provisional: heard once,
+     * so they come back as reviews soon and mistakes correct themselves. 0 (or skipping the test) starts from zero.
+     */
+    fun applyPlacement(wordsPlaced: Int, at: Instant) {
+        placementAnswers(content.words().sortedBy { it.rank }, wordsPlaced, content.sentences(), at).forEach(store::append)
+    }
+
     fun recordAnswer(sentenceId: SentenceId, answer: Answer, at: Instant) {
         store.append(AnswerRecord(sentenceId, answer, at))
     }

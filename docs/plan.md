@@ -101,16 +101,16 @@ These apply to the fixture now and to the real content pipeline later.
 |---|---|---|---|
 | #2 | Research | M0 | Done |
 | #4 | Walking skeleton | M0 | Done |
-| #13 | Clear audio and Slow button (first part) | M1 | In progress |
+| #13 | Clear audio and Slow button (first part) | M1 | Done (Slow also plays at 0.75x) |
 | #5 | Signed releases on every merge and automatic in-app updates | M1 | Done (first signed release v0.1.3; checks on every return to the app) |
 | #3 | Home and Lesson design pass | M1 | In review: Línea Clásica layout, 5 palettes with light and dark |
-| #6 | Content pipeline and verifier (100 words) | M2 | In progress: bundle schema and verifier |
-| #13 | Voices (rest) | M2 | |
+| #6 | Content pipeline and verifier (100 words) | M2 | Done: 100 words, 299 sentences (content/course/first-100.yaml) |
+| #13 | Voices (rest) | M2 | Done: VOICEVOX 四国めたん, 玄野武宏, 九州そら, built in Actions |
 | #7 | Spaced repetition and known words | M3 | Done: FSRS-5 per word, reviews first in lessons, known-word rule, end-of-lesson screen with Keep going |
 | #8 | Streaks | M3 | Done |
 | #9 | Coverage, progress and path | M3 | Done: coverage on Home, Progress screen with known words, streak history and the path (any stop can be started) |
 | #10 | Dictionary | M4 | In review: tap a revealed word for reading, meaning, known status and audio; JMdict entries in the bundle |
-| #12 | Placement test | M4 | |
+| #12 | Placement test | M4 | In review |
 | #11 | Repeat out loud | M5 | In progress: speech test shipped (long-press the Settings title); Repeat at the end of each lesson with on-device recognition, verdict and "I can't speak now"; waiting on the owner's phone test |
 | #14 | Full content: 2,000 words | M6 | |
 | #15 | Podcast mode | M6 | |

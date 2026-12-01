@@ -38,6 +38,9 @@ import io.github.danielbolivar.learnjapanese.ui.LearnJapaneseTheme
 import io.github.danielbolivar.learnjapanese.ui.LessonDoneScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
+import io.github.danielbolivar.learnjapanese.ui.PlacementOffer
+import io.github.danielbolivar.learnjapanese.ui.PlacementScreen
+import io.github.danielbolivar.learnjapanese.ui.WelcomeScreen
 import io.github.danielbolivar.learnjapanese.ui.ProgressSection
 import io.github.danielbolivar.learnjapanese.ui.RepeatScreen
 import io.github.danielbolivar.learnjapanese.ui.ProgressScreen
@@ -81,7 +84,7 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
             LearnJapaneseTheme(choice) {
-                val model: LessonViewModel = viewModel(factory = viewModelFactory { initializer { LessonViewModel(app.engine) } })
+                val model: LessonViewModel = viewModel(factory = viewModelFactory { initializer { LessonViewModel(app.engine, placementOffer = PlacementPrefs(app)) } })
                 App(model, choice, onThemeChange = app.themeSettings::set, store = app.learnerStore)
             }
         }
@@ -194,9 +197,28 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 BackHandler { model.goHome() }
                 ProgressScreen(s, onBack = model::goHome, onStartStop = model::startStop, modifier = modifier)
             }
+            Screen.Welcome -> WelcomeScreen(onTakeTest = model::takePlacementTest, onSkip = model::skipPlacement, modifier = modifier)
+            is Screen.Placement -> {
+                LaunchedEffect(s.sentence.id) { player.play(s.sentence.audio) }
+                BackHandler { player.stop(); model.goHome() }
+                PlacementScreen(
+                    state = s,
+                    onReplay = { player.play(s.sentence.audio) },
+                    onAnswer = { player.stop(); model.answerPlacement(it) },
+                    onClose = { player.stop(); model.goHome() },
+                    modifier = modifier,
+                )
+            }
             is Screen.LessonDone -> LessonDoneScreen(s, onKeepGoing = model::keepGoing, onHome = model::goHome, modifier = modifier)
         }
     }
+}
+
+/** The placement test is offered once, on first launch. */
+private class PlacementPrefs(context: android.content.Context) : PlacementOffer {
+    private val prefs = context.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
+    override fun pending() = !prefs.getBoolean("placement_offered", false)
+    override fun done() = prefs.edit().putBoolean("placement_offered", true).apply()
 }
 
 /** Settings pages, shown over Home. */
