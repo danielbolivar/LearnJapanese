@@ -36,7 +36,7 @@ _Avoid_: session (when talking about content).
 
 ## Habit
 
-**Streak**: consecutive days on which the learner finished at least one lesson.
+**Streak**: the number of days on which the learner finished at least one lesson, in the current unbroken run. A day is the phone's local calendar date at the moment the lesson finished, and it never moves afterwards. Several lessons on one day count once. Frozen days keep the run going but don't add to it. Today without a lesson yet breaks nothing.
 
 **Freeze**: a day without a lesson that doesn't break the streak. It is automatic: never earned, spent or bought. Up to 3 consecutive days without a lesson are frozen; the 4th consecutive day breaks the streak. The streak motivates, it never punishes.
 _Avoid_: shield, life.

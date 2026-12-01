@@ -107,7 +107,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #6 | Content pipeline and verifier (100 words) | M2 | In progress: bundle schema and verifier |
 | #13 | Voices (rest) | M2 | |
 | #7 | Spaced repetition and known words | M3 | Done: FSRS-5 per word, reviews first in lessons, known-word rule, end-of-lesson screen with Keep going |
-| #8 | Streaks | M3 | |
+| #8 | Streaks | M3 | Done |
 | #9 | Coverage, progress and path | M3 | |
 | #10 | Dictionary | M4 | |
 | #12 | Placement test | M4 | |
