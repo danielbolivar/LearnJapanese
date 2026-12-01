@@ -15,7 +15,6 @@
     <string name="lesson_progress">Frase %1$d de %2$d</string>
     <string name="action_close_lesson">Cerrar lección</string>
     <string name="lesson_done_title">Lección terminada</string>
-    <string name="lesson_done_body">Escuchaste %1$d palabras nuevas.</string>
     <string name="action_back_home">Volver al inicio</string>
     <string name="action_start">Empezar</string>
     <string name="action_back">Volver</string>
@@ -36,6 +35,8 @@
     <string name="dictionary_status_new">Nueva para ti</string>
     <string name="dictionary_status_heard">Ya la has oído</string>
     <string name="dictionary_status_known">Ya la sabes</string>
+    <string name="lesson_heard_before">Ya la escuchaste</string>
+    <string name="action_keep_going">Seguir</string>
     <string name="settings_title">Ajustes</string>
     <string name="settings_appearance">APARIENCIA</string>
     <string name="settings_language">IDIOMA</string>
@@ -83,6 +84,31 @@
         <item quantity="one">Falta %d palabra por descubrir</item>
         <item quantity="many">Faltan %d palabras por descubrir</item>
         <item quantity="other">Faltan %d palabras por descubrir</item>
+    </plurals>
+    <plurals name="home_reviews_only">
+        <item quantity="one">Vuelve %d palabra</item>
+        <item quantity="many">Vuelven %d palabras</item>
+        <item quantity="other">Vuelven %d palabras</item>
+    </plurals>
+    <plurals name="home_plus_reviews">
+        <item quantity="one">y %d palabra que ya escuchaste</item>
+        <item quantity="many">y %d palabras que ya escuchaste</item>
+        <item quantity="other">y %d palabras que ya escuchaste</item>
+    </plurals>
+    <plurals name="lesson_done_new_words">
+        <item quantity="one">%d palabra nueva</item>
+        <item quantity="many">%d palabras nuevas</item>
+        <item quantity="other">%d palabras nuevas</item>
+    </plurals>
+    <plurals name="lesson_done_reviews">
+        <item quantity="one">Volvió %d palabra que ya habías escuchado.</item>
+        <item quantity="many">Volvieron %d palabras que ya habías escuchado.</item>
+        <item quantity="other">Volvieron %d palabras que ya habías escuchado.</item>
+    </plurals>
+    <plurals name="lesson_done_now_known">
+        <item quantity="one">Ahora conoces %d palabra</item>
+        <item quantity="many">Ahora conoces %d palabras</item>
+        <item quantity="other">Ahora conoces %d palabras</item>
     </plurals>
     <plurals name="progress_import_confirm_body">
         <item quantity="one">El archivo tiene %d respuesta. Reemplazará tu progreso actual en este teléfono.</item>

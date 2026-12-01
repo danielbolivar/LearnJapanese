@@ -84,21 +84,23 @@ class DictionaryTest {
     }
 
     @Test
-    fun `a word understood in several different sentences on different days is known`() {
+    fun `a word that meets the known-word rule shows as known`() {
         val engine = LearningEngine(content, InMemoryLearnerStore())
-        engine.recordAnswer(SentenceId("s-kore"), Answer.Understood, day1)
-        engine.recordAnswer(SentenceId("s-kore-mizu"), Answer.Understood, day1)
-        assertEquals(WordStatus.Heard, engine.wordStatus(WordId("これ")))
+        val sentences = listOf("s-kore", "s-kore-mizu", "s-kore-2")
+        var day = day1
+        for (i in 0 until 9) {
+            engine.recordAnswer(SentenceId(sentences[i % 3]), Answer.Understood, day)
+            day = day.plus(java.time.Duration.ofDays(3L shl (i / 2)))
+        }
 
-        engine.recordAnswer(SentenceId("s-kore-2"), Answer.Understood, day2)
+        assertEquals(WordId("これ") in engine.knownWords(), true)
         assertEquals(WordStatus.Known, engine.wordStatus(WordId("これ")))
     }
 
     @Test
-    fun `hearing the same sentence again on another day doesn't make a word known`() {
+    fun `understood once is heard, not known`() {
         val engine = LearningEngine(content, InMemoryLearnerStore())
         engine.recordAnswer(SentenceId("s-kore"), Answer.Understood, day1)
-        engine.recordAnswer(SentenceId("s-kore"), Answer.Understood, day2)
         engine.recordAnswer(SentenceId("s-kore-mizu"), Answer.Understood, day2)
 
         assertEquals(WordStatus.Heard, engine.wordStatus(WordId("これ")))

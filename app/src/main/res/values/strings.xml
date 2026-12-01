@@ -15,7 +15,6 @@
     <string name="lesson_progress">Sentence %1$d of %2$d</string>
     <string name="action_close_lesson">Close lesson</string>
     <string name="lesson_done_title">Lesson complete</string>
-    <string name="lesson_done_body">You heard %1$d new words.</string>
     <string name="action_back_home">Back to home</string>
     <string name="action_start">Start</string>
     <string name="action_back">Back</string>
@@ -36,6 +35,8 @@
     <string name="dictionary_status_new">New to you</string>
     <string name="dictionary_status_heard">You have heard it</string>
     <string name="dictionary_status_known">You know it</string>
+    <string name="lesson_heard_before">Heard before</string>
+    <string name="action_keep_going">Keep going</string>
     <string name="settings_title">Settings</string>
     <string name="settings_appearance">APPEARANCE</string>
     <string name="settings_language">LANGUAGE</string>
@@ -79,6 +80,26 @@
     <plurals name="home_words_ahead">
         <item quantity="one">%d more word to discover</item>
         <item quantity="other">%d more words to discover</item>
+    </plurals>
+    <plurals name="home_reviews_only">
+        <item quantity="one">%d word comes back</item>
+        <item quantity="other">%d words come back</item>
+    </plurals>
+    <plurals name="home_plus_reviews">
+        <item quantity="one">plus %d word you heard before</item>
+        <item quantity="other">plus %d words you heard before</item>
+    </plurals>
+    <plurals name="lesson_done_new_words">
+        <item quantity="one">%d new word</item>
+        <item quantity="other">%d new words</item>
+    </plurals>
+    <plurals name="lesson_done_reviews">
+        <item quantity="one">%d word you heard before came back.</item>
+        <item quantity="other">%d words you heard before came back.</item>
+    </plurals>
+    <plurals name="lesson_done_now_known">
+        <item quantity="one">You now know %d word</item>
+        <item quantity="other">You now know %d words</item>
     </plurals>
     <plurals name="progress_import_confirm_body">
         <item quantity="one">The file has %d answer. Your current progress on this phone will be replaced by it.</item>

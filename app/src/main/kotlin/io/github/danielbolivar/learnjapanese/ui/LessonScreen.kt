@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
 import io.github.danielbolivar.learnjapanese.engine.Answer
+import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.Token
 
@@ -154,7 +155,7 @@ private fun Stations(count: Int, current: Int, description: String, modifier: Mo
 private fun Revealed(item: LessonItem, onLookUp: (Token) -> Unit) {
     val language = appLanguage()
     val colors = MaterialTheme.colorScheme
-    Furigana(item.sentence.tokens, highlight = { it.wordId == item.newWord.id }, onTap = onLookUp)
+    Furigana(item.sentence.tokens, highlight = { it.wordId == item.word.id }, onTap = onLookUp)
     Text(
         item.sentence.translations[language].orEmpty(),
         fontSize = 19.sp,
@@ -166,17 +167,17 @@ private fun Revealed(item: LessonItem, onLookUp: (Token) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().background(colors.surfaceContainer, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
-        Text(item.newWord.lemma, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
+        Text(item.word.lemma, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
         Column(Modifier.padding(start = 14.dp)) {
             Text(
-                stringResource(R.string.lesson_new_word).uppercase(),
+                stringResource(if (item.kind == ItemKind.Review) R.string.lesson_heard_before else R.string.lesson_new_word).uppercase(),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.2.sp,
                 color = colors.onSurfaceVariant,
             )
             Text(
-                "${item.newWord.reading} · ${item.newWord.meanings[language].orEmpty()}",
+                "${item.word.reading} · ${item.word.meanings[language].orEmpty()}",
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
             )

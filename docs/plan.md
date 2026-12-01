@@ -106,7 +106,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #3 | Home and Lesson design pass | M1 | In review: Línea Clásica layout, 5 palettes with light and dark |
 | #6 | Content pipeline and verifier (100 words) | M2 | In progress: bundle schema and verifier |
 | #13 | Voices (rest) | M2 | |
-| #7 | Spaced repetition and known words | M3 | |
+| #7 | Spaced repetition and known words | M3 | Done: FSRS-5 per word, reviews first in lessons, known-word rule, end-of-lesson screen with Keep going |
 | #8 | Streaks | M3 | |
 | #9 | Coverage, progress and path | M3 | |
 | #10 | Dictionary | M4 | In review: tap a revealed word for reading, meaning, known status and audio; JMdict entries in the bundle |

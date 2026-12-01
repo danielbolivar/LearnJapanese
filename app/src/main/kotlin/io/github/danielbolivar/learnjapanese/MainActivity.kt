@@ -154,7 +154,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     DictionarySheet(found, onPlay = { player.play(it) }, onDismiss = model::closeLookup)
                 }
             }
-            is Screen.LessonDone -> LessonDoneScreen(s, onHome = model::goHome, modifier = modifier)
+            is Screen.LessonDone -> LessonDoneScreen(s, onKeepGoing = model::keepGoing, onHome = model::goHome, modifier = modifier)
         }
     }
 }
