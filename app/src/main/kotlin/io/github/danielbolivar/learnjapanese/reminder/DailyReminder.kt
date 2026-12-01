@@ -12,7 +12,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import io.github.danielbolivar.learnjapanese.MainActivity
 import io.github.danielbolivar.learnjapanese.R
-import io.github.danielbolivar.learnjapanese.data.AnswerLogDayProgress
+import io.github.danielbolivar.learnjapanese.data.FinishedLessonDayProgress
 import io.github.danielbolivar.learnjapanese.data.DayProgress
 import io.github.danielbolivar.learnjapanese.data.DeviceLearnerStore
 import java.time.LocalDate
@@ -39,7 +39,7 @@ object DailyReminder {
     }
 
     /** Called when the alarm fires. Blocking: reads the learner store. */
-    fun remindIfNeeded(context: Context, progress: DayProgress = AnswerLogDayProgress(DeviceLearnerStore(context))) {
+    fun remindIfNeeded(context: Context, progress: DayProgress = FinishedLessonDayProgress(DeviceLearnerStore(context))) {
         if (!ReminderSettings(context).get().enabled) return
         if (progress.isDone(LocalDate.now())) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&

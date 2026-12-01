@@ -9,6 +9,7 @@ import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.Progress
 import io.github.danielbolivar.learnjapanese.engine.Word
 import io.github.danielbolivar.learnjapanese.engine.WordId
+import io.github.danielbolivar.learnjapanese.engine.Today
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,12 +20,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.Instant
+import java.time.ZoneId
 
 sealed interface Screen {
     /** [preview] is the next lesson, shown on the line before it starts; null while loading. */
     data class Home(
         val preview: List<LessonItem>? = null,
         val progress: Progress? = null,
+        /** Streak and whether today is done; null while loading. */
+        val today: Today? = null,
     ) : Screen {
         val allDone: Boolean get() = preview?.isEmpty() == true
     }
@@ -36,6 +40,8 @@ sealed interface Screen {
         val newWords: List<Word>,
         val reviews: Int,
         val nowKnown: List<Word>? = null,
+        /** The streak after this lesson; null while it is being saved. */
+        val today: Today? = null,
     ) : Screen
 }
 
@@ -65,7 +71,8 @@ class LessonViewModel(
                 val e = engine.await()
                 e.nextLesson(now()) to e.progress()
             }
-            if (_screen.value is Screen.Home) _screen.value = Screen.Home(preview = lesson.items, progress = progress)
+            val today = withContext(Dispatchers.IO) { engine.await().today(now(), ZoneId.systemDefault()) }
+            if (_screen.value is Screen.Home) _screen.value = Screen.Home(preview = lesson.items, progress = progress, today = today)
         }
     }
 
@@ -87,7 +94,8 @@ class LessonViewModel(
             }
             if (_screen.value !is Screen.Home) return@launch
             if (lesson.items.isEmpty()) {
-                _screen.value = Screen.Home(preview = lesson.items, progress = progress)
+                val today = withContext(Dispatchers.IO) { engine.await().today(now(), ZoneId.systemDefault()) }
+                _screen.value = Screen.Home(preview = lesson.items, progress = progress, today = today)
             } else {
                 begin(lesson.items)
             }
@@ -124,26 +132,34 @@ class LessonViewModel(
         if (next < lesson.items.size) {
             _screen.value = lesson.copy(index = next, revealed = false)
         } else {
-            finished(lesson.items)
+            finished(lesson.items, at)
         }
     }
 
-    private fun finished(items: List<LessonItem>) {
+    /** Saves the finished lesson after its answers, then shows the words now known and the streak it leads to. */
+    private fun finished(items: List<LessonItem>, at: Instant) {
         val done = Screen.LessonDone(
             newWords = items.filter { it.kind == ItemKind.New }.map { it.word },
             reviews = items.count { it.kind == ItemKind.Review },
         )
         _screen.value = done
         val before = knownAtStart
+        val zone = ZoneId.systemDefault()
+        val previous = saving
+        val finishing = viewModelScope.launch(Dispatchers.IO) {
+            previous?.join()
+            engine.await().finishLesson(at, zone)
+        }
+        saving = finishing
         viewModelScope.launch {
-            saving?.join()
-            val nowKnown = withContext(Dispatchers.IO) {
+            finishing.join()
+            val (nowKnown, today) = withContext(Dispatchers.IO) {
                 val e = engine.await()
                 val known = e.knownWords() - (before?.await() ?: emptySet())
-                // Words of this lesson first, in the order they were heard.
-                items.map { it.word }.distinct().filter { it.id in known }
+                // Words of this lesson, in the order they were heard.
+                items.map { it.word }.distinct().filter { it.id in known } to e.today(now(), zone)
             }
-            if (_screen.value == done) _screen.value = done.copy(nowKnown = nowKnown)
+            if (_screen.value == done) _screen.value = done.copy(nowKnown = nowKnown, today = today)
         }
     }
 

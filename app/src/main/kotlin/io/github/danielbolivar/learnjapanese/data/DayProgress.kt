@@ -2,7 +2,6 @@ package io.github.danielbolivar.learnjapanese.data
 
 import io.github.danielbolivar.learnjapanese.engine.LearnerStore
 import java.time.LocalDate
-import java.time.ZoneId
 
 /**
  * Whether the learner already studied on a given local day. The daily reminder asks this before
@@ -13,15 +12,9 @@ fun interface DayProgress {
 }
 
 /**
- * Until streaks (#8) record finished lessons and episodes, any answer given that day counts as
- * having studied. Swap this for the streak's own "day done" rule when it lands.
+ * The streak's own rule: a day is done when a lesson was finished on it, by the phone's date at the
+ * moment it finished (stored with the lesson, so a later time zone change doesn't move it).
  */
-class AnswerLogDayProgress(
-    private val store: LearnerStore,
-    private val zone: () -> ZoneId = ZoneId::systemDefault,
-) : DayProgress {
-    override fun isDone(day: LocalDate): Boolean {
-        val z = zone()
-        return store.answers().any { it.at.atZone(z).toLocalDate() == day }
-    }
+class FinishedLessonDayProgress(private val store: LearnerStore) : DayProgress {
+    override fun isDone(day: LocalDate): Boolean = store.finishedLessons().any { it.date == day }
 }
