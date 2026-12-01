@@ -110,9 +110,9 @@ These apply to the fixture now and to the real content pipeline later.
 | #8 | Streaks | M3 | Done |
 | #9 | Coverage, progress and path | M3 | Done: coverage on Home, Progress screen with known words, streak history and the path (any stop can be started) |
 | #10 | Dictionary | M4 | Done: tap a revealed word for reading, meaning, known status and its own audio; JMdict entries (latest release on every content build) for the first 100 words |
-| #12 | Placement test | M4 | In review |
+| #12 | Placement test | M4 | Done: binary search over the path on first launch, placed words come back as reviews |
 | #11 | Repeat out loud | M5 | Done: on-device ja-JP recognition confirmed on the owner's Poco F7 Ultra (after a one-time download); Repeat ends every lesson. Waiting on the owner's first try of the Repeat screen |
-| #14 | Full content: 2,000 words | M6 | |
+| #14 | Full content: 2,000 words | M6 | Done: 1956 words (44 skipped with reasons), 5867 sentences with voices, sharded audio build, Sources and licenses page. APK ~75 MB: move audio to a separate download if it grows |
 | #15 | Podcast mode | M6 | |
 | #16 | Daily reminder | M7 | Done: off by default, set in Settings; "today done" = any answer today until #8 lands |
 | #17 | Backup, export/import and settings | M7 | Done: settings page, app language, auto backup rules, export/import file (credits screen comes with #14) |
