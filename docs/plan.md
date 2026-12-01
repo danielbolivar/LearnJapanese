@@ -129,7 +129,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #12 | Placement test | M4 | Done: binary search over the path on first launch, placed words come back as reviews |
 | #11 | Repeat out loud | M5 | Done: on-device ja-JP recognition confirmed on the owner's Poco F7 Ultra (after a one-time download); Repeat ends every lesson. Waiting on the owner's first try of the Repeat screen |
 | #14 | Full content: 2,000 words | M6 | Done: 1956 words (44 skipped with reasons), 5867 sentences with voices, sharded audio build, Sources and licenses page. APK ~75 MB: move audio to a separate download if it grows |
-| #15 | Podcast mode | M6 | In review: 12 episodes (unlock from ~170 to ~1900 path words), Media3 background playback, transcript with furigana and translation, finishing one counts for the streak. Unlock counts words the learner has met (heard or placed), not the strict known-word rule, so episodes open while their words are still fresh |
+| #15 | Podcast mode | M6 | Done (v0.1.27): 12 episodes (unlock from ~170 to ~1900 path words), Media3 background playback, transcript with furigana and translation, finishing one counts for the streak. Unlock counts words the learner has met (heard or placed), not the strict known-word rule, so episodes open while their words are still fresh |
 | #16 | Daily reminder | M7 | Done: off by default, set in Settings; "today done" = any answer today until #8 lands |
 | #17 | Backup, export/import and settings | M7 | Done: settings page, app language, auto backup rules, export/import file (credits screen comes with #14) |
 | #40 | Practice that makes words stick (parent) | M8 | Done (PRs #47, #49, #50); waiting on the owner's week of use. Next: tune toward ~85% right from real answers |
