@@ -129,4 +129,21 @@
         <item quantity="many">El archivo tiene %d respuestas. Reemplazará tu progreso actual en este teléfono.</item>
         <item quantity="other">El archivo tiene %d respuestas. Reemplazará tu progreso actual en este teléfono.</item>
     </plurals>
+    <string name="streak_none">Empieza una racha hoy</string>
+    <string name="streak_today_done">Hoy ya está hecho</string>
+    <string name="streak_today_pending">Hoy todavía no</string>
+    <string name="streak_legend_done">Hecho</string>
+    <string name="streak_legend_frozen">Congelado</string>
+    <string name="streak_legend_missed">Sin lección</string>
+    <string name="streak_history_description">Últimas 4 semanas. Hechos: %1$d. Congelados: %2$d. Sin lección: %3$d.</string>
+    <plurals name="streak_days">
+        <item quantity="one">Racha de %d día</item>
+        <item quantity="many">Racha de %d días</item>
+        <item quantity="other">Racha de %d días</item>
+    </plurals>
+    <plurals name="streak_frozen_kept">
+        <item quantity="one">%d día congelado mantuvo tu racha</item>
+        <item quantity="many">%d días congelados mantuvieron tu racha</item>
+        <item quantity="other">%d días congelados mantuvieron tu racha</item>
+    </plurals>
 </resources>

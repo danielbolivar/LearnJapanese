@@ -115,6 +115,15 @@ class LearningEngine(
 
     fun progress(): Progress = Progress(wordsHeard = replay().size, courseWords = content.words().size)
 
+    /** Records a finished lesson on the local date it is in [zone] at [at]; that date never moves afterwards. */
+    fun finishLesson(at: Instant, zone: java.time.ZoneId) {
+        store.appendFinishedLesson(FinishedLesson(at, at.atZone(zone).toLocalDate()))
+    }
+
+    /** The streak, whether today is done, and recent history, for the local date it is in [zone] at [at]. */
+    fun today(at: Instant, zone: java.time.ZoneId): Today =
+        streakOn(at.atZone(zone).toLocalDate(), store.finishedLessons().mapTo(mutableSetOf()) { it.date })
+
     /** A sentence to bring [wordId] back in: never one already in this lesson, preferably one not heard yet. */
     private fun reviewSentence(wordId: WordId, heard: Set<WordId>, used: Set<SentenceId>, m: WordState): Sentence? =
         content.sentences()

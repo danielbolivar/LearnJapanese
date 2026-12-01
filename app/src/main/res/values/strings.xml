@@ -119,4 +119,19 @@
         <item quantity="one">The file has %d answer. Your current progress on this phone will be replaced by it.</item>
         <item quantity="other">The file has %d answers. Your current progress on this phone will be replaced by it.</item>
     </plurals>
+    <string name="streak_none">Start a streak today</string>
+    <string name="streak_today_done">Today is done</string>
+    <string name="streak_today_pending">Today is not done yet</string>
+    <string name="streak_legend_done">Done</string>
+    <string name="streak_legend_frozen">Frozen</string>
+    <string name="streak_legend_missed">Missed</string>
+    <string name="streak_history_description">Last 4 weeks. Done: %1$d. Frozen: %2$d. Missed: %3$d.</string>
+    <plurals name="streak_days">
+        <item quantity="one">%d-day streak</item>
+        <item quantity="other">%d-day streak</item>
+    </plurals>
+    <plurals name="streak_frozen_kept">
+        <item quantity="one">%d frozen day kept your streak alive</item>
+        <item quantity="other">%d frozen days kept your streak alive</item>
+    </plurals>
 </resources>

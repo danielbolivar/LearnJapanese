@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
 import io.github.danielbolivar.learnjapanese.data.DeviceLearnerStore
-import io.github.danielbolivar.learnjapanese.engine.AnswerRecord
+import io.github.danielbolivar.learnjapanese.engine.ProgressData
 import io.github.danielbolivar.learnjapanese.engine.InvalidProgressFile
 import io.github.danielbolivar.learnjapanese.engine.ProgressFile
 import kotlinx.coroutines.Dispatchers
@@ -38,14 +38,14 @@ internal fun ProgressSection(store: DeviceLearnerStore, onImported: () -> Unit) 
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var status by remember { mutableStateOf<Int?>(null) }
-    var pending by remember { mutableStateOf<List<AnswerRecord>?>(null) }
+    var pending by remember { mutableStateOf<ProgressData?>(null) }
 
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             status = withContext(Dispatchers.IO) {
                 runCatching {
-                    val text = ProgressFile.encode(store.answers())
+                    val text = ProgressFile.encode(ProgressData(store.answers(), store.finishedLessons()))
                     context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
                 }.fold(onSuccess = { R.string.progress_exported }, onFailure = { R.string.progress_export_failed })
             }
@@ -90,17 +90,17 @@ internal fun ProgressSection(store: DeviceLearnerStore, onImported: () -> Unit) 
         modifier = Modifier.padding(top = 10.dp, start = 4.dp, end = 4.dp),
     )
 
-    pending?.let { records ->
+    pending?.let { data ->
         AlertDialog(
             onDismissRequest = { pending = null },
             title = { Text(stringResource(R.string.progress_import_confirm_title)) },
-            text = { Text(pluralStringResource(R.plurals.progress_import_confirm_body, records.size, records.size)) },
+            text = { Text(pluralStringResource(R.plurals.progress_import_confirm_body, data.answers.size, data.answers.size)) },
             confirmButton = {
                 TextButton(onClick = {
                     pending = null
                     scope.launch {
                         status = withContext(Dispatchers.IO) {
-                            runCatching { store.replaceAll(records) }
+                            runCatching { store.replaceAll(data) }
                                 .fold(onSuccess = { R.string.progress_imported }, onFailure = { R.string.progress_import_failed })
                         }
                         if (status == R.string.progress_imported) onImported()

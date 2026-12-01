@@ -14,4 +14,8 @@ data class AnswerRecord(
 interface LearnerStore {
     fun answers(): List<AnswerRecord>
     fun append(record: AnswerRecord)
+
+    /** Every finished lesson, in the order they were recorded. */
+    fun finishedLessons(): List<FinishedLesson>
+    fun appendFinishedLesson(record: FinishedLesson)
 }
