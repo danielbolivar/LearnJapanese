@@ -47,6 +47,7 @@ class LearningEngine(
 ) {
     private val sentencesById by lazy { content.sentences().associateBy { it.id } }
     private val wordsById by lazy { content.words().associateBy { it.id } }
+    private val repeatScorer by lazy { RepeatScorer(content) }
 
     fun nextLesson(at: Instant): Lesson {
         val memory = replay()
@@ -90,6 +91,15 @@ class LearningEngine(
      * until it qualifies again.
      */
     fun knownWords(): Set<WordId> = replay().filterValues { it.known }.keys
+
+    /**
+     * How close a Repeat of [sentenceId] was. [transcripts] are the speech recognizer's alternatives as it wrote
+     * them; the best one counts, and none at all is Try again. Repeat is practice only: nothing is recorded.
+     */
+    fun scoreRepeat(sentenceId: SentenceId, transcripts: List<String>): RepeatScore {
+        val sentence = requireNotNull(sentencesById[sentenceId]) { "Unknown sentence $sentenceId" }
+        return repeatScorer.score(sentence, transcripts)
+    }
 
     fun progress(): Progress = Progress(wordsHeard = replay().size, courseWords = content.words().size)
 
