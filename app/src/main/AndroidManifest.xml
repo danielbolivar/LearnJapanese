@@ -5,6 +5,15 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <!-- Repeat out loud: speech is recognized on the phone; audio never leaves it (ADR 0004). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <queries>
+        <!-- To find the phone's speech recognition services. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
     <!-- Daily reminder (#16): one notification, and its alarm set again after a reboot. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

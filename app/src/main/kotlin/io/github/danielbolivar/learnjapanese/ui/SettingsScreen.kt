@@ -2,6 +2,7 @@ package io.github.danielbolivar.learnjapanese.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -47,13 +48,20 @@ fun SettingsScreen(
     progress: @Composable () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenSpeechTest: () -> Unit = {},
 ) {
     Column(modifier = modifier.fillMaxSize().padding(horizontal = 22.dp).verticalScroll(rememberScrollState())) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
             }
-            Text(stringResource(R.string.settings_title), fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 4.dp))
+            Text(
+                stringResource(R.string.settings_title),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                // Long-pressing the title opens the hidden speech test (developer diagnostic for M5).
+                modifier = Modifier.padding(start = 4.dp).combinedClickable(onClick = {}, onLongClick = onOpenSpeechTest),
+            )
         }
 
         ReminderSection(reminder, onReminderChange)

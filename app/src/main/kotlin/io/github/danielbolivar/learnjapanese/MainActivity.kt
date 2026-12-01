@@ -40,6 +40,7 @@ import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
 import io.github.danielbolivar.learnjapanese.ui.ProgressSection
 import io.github.danielbolivar.learnjapanese.ui.Screen
 import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
+import io.github.danielbolivar.learnjapanese.ui.SpeechTestScreen
 import io.github.danielbolivar.learnjapanese.update.AppUpdater
 
 class MainActivity : ComponentActivity() {
@@ -94,6 +95,11 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     Scaffold { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
         when (page) {
+            Page.SpeechTest -> {
+                BackHandler { page = Page.Settings }
+                SpeechTestScreen(onBack = { page = Page.Settings }, modifier = modifier)
+                return@Scaffold
+            }
             Page.Colors -> {
                 BackHandler { page = Page.Settings }
                 ColorsScreen(choice, onChange = onThemeChange, onBack = { page = Page.Settings }, modifier = modifier)
@@ -114,6 +120,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     language = language,
                     onLanguageChange = { language = it; AppLanguage.set(context, it) },
                     onOpenColors = { page = Page.Colors },
+                    onOpenSpeechTest = { page = Page.SpeechTest },
                     progress = { ProgressSection(store, onImported = model::goHome) },
                     onBack = { page = Page.None },
                     modifier = modifier,
@@ -154,4 +161,4 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
 }
 
 /** Settings pages, shown over Home. */
-private enum class Page { None, Settings, Colors }
+private enum class Page { None, Settings, Colors, SpeechTest }
