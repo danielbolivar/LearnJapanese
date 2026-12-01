@@ -1,0 +1,531 @@
+# Course batch 11: high-frequency words the frequency batches missed (numerals, counters, days of the
+# week, everyday time words and a few common nouns and adjectives).
+#
+# Each word carries `after: <word id>`, which places it on the path right after that word, roughly
+# where a learner first needs it; the file order still fixes sentence ids. Every sentence uses only
+# words before it on the path plus the word it teaches (i+1). Sentences and translations were written
+# for this course with AI help at build time (ADR 0003).
+#
+# Numbers and counters avoid forms whose token readings come out wrong (四時, 九時, 一個, 何本, 四つ...).
+
+readings:
+  本: ほん
+
+words:
+  - id: いいえ
+    after: 大丈夫
+    display: いいえ
+    reading: いいえ
+    en: "no"
+    es: "no"
+    sentences:
+      - {ja: いいえ、違います。, en: "No, that's not right.", es: "No, no es así."}
+      - {ja: いいえ、大丈夫です。, en: "No, I'm fine.", es: "No, estoy bien."}
+      - {ja: いいえ、私じゃないです。, en: "No, it wasn't me.", es: "No, no fui yo."}
+
+  - id: 一
+    after: 番
+    display: 一
+    reading: いち
+    en: one
+    es: uno
+    sentences:
+      - {ja: もう一度言ってください。, en: "Please say it one more time.", es: "Por favor, dilo una vez más."}
+      - {ja: 一年、日本にいました。, en: "I was in Japan for a year.", es: "Estuve un año en Japón."}
+      - {ja: 一度だけ見ました。, en: "I've only seen it once.", es: "Solo lo vi una vez."}
+
+  - id: 二
+    after: 一
+    display: 二
+    reading: に
+    en: two
+    es: dos
+    sentences:
+      - {ja: 二時に行きます。, en: "I'll go at two.", es: "Voy a las dos."}
+      - {ja: 二回見ました。, en: "I watched it twice.", es: "Lo vi dos veces."}
+      - {ja: 二年前に日本に来ました。, en: "I came to Japan two years ago.", es: "Vine a Japón hace dos años."}
+
+  - id: 三
+    after: 二
+    display: 三
+    reading: さん
+    en: three
+    es: tres
+    sentences:
+      - {ja: 三時に来てね。, en: "Come at three, okay?", es: "Ven a las tres, ¿sí?"}
+      - {ja: 三人で行こう。, en: "Let's go, the three of us.", es: "Vamos los tres."}
+      - {ja: もう三回言ったよ。, en: "I've already said it three times.", es: "Ya lo dije tres veces."}
+
+  - id: つ
+    after: 三
+    display: 〜つ
+    reading: つ
+    en: (counter for things; 一つ one, 二つ two)
+    es: (contador de cosas; 一つ uno, 二つ dos)
+    sentences:
+      - {ja: これ、一つください。, en: "One of these, please.", es: "Uno de estos, por favor."}
+      - {ja: これ、二つある？, en: "Do you have two of these?", es: "¿Tienes dos de estos?"}
+      - {ja: 全部で三つです。, en: "That's three in total.", es: "Son tres en total."}
+
+  - id: 四
+    after: つ
+    display: 四
+    reading: よん
+    en: four
+    es: cuatro
+    sentences:
+      - {ja: 四回見ました。, en: "I watched it four times.", es: "Lo vi cuatro veces."}
+      - {ja: 四番はどこですか？, en: "Where is number four?", es: "¿Dónde está el número cuatro?"}
+      - {ja: 四回も来たよ。, en: "They came four times.", es: "Vinieron cuatro veces."}
+
+  - id: 五
+    after: 四
+    display: 五
+    reading: ご
+    en: five
+    es: cinco
+    sentences:
+      - {ja: 五時に行きます。, en: "I'll go at five.", es: "Voy a las cinco."}
+      - {ja: ここに五人います。, en: "There are five people here.", es: "Aquí hay cinco personas."}
+      - {ja: 五分くらいです。, en: "It's about five minutes.", es: "Son unos cinco minutos."}
+
+  - id: 六
+    after: 五
+    display: 六
+    reading: ろく
+    en: six
+    es: seis
+    sentences:
+      - {ja: 六時に来てください。, en: "Please come at six.", es: "Por favor, ven a las seis."}
+      - {ja: 六人で行きます。, en: "Six of us are going.", es: "Vamos seis."}
+      - {ja: 六年、日本にいました。, en: "I lived in Japan for six years.", es: "Estuve seis años en Japón."}
+
+  - id: 七
+    after: 六
+    display: 七
+    reading: なな
+    en: seven
+    es: siete
+    sentences:
+      - {ja: 七時に家を出ます。, en: "I leave home at seven.", es: "Salgo de casa a las siete."}
+      - {ja: 七人いるよ。, en: "There are seven people.", es: "Hay siete personas."}
+      - {ja: もう七回やった。, en: "I've already done it seven times.", es: "Ya lo hice siete veces."}
+
+  - id: 八
+    after: 七
+    display: 八
+    reading: はち
+    en: eight
+    es: ocho
+    sentences:
+      - {ja: 八時からです。, en: "It starts at eight.", es: "Es desde las ocho."}
+      - {ja: 八人で来ました。, en: "We came, eight of us.", es: "Vinimos ocho."}
+      - {ja: 日本に八年いました。, en: "I lived in Japan for eight years.", es: "Viví ocho años en Japón."}
+
+  - id: 九
+    after: 八
+    display: 九
+    reading: きゅう
+    en: nine
+    es: nueve
+    sentences:
+      - {ja: 九人います。, en: "There are nine people.", es: "Hay nueve personas."}
+      - {ja: 九回やってもだめだった。, en: "I tried nine times and it still didn't work.", es: "Lo intenté nueve veces y no salió."}
+      - {ja: 九年前に日本に来ました。, en: "I came to Japan nine years ago.", es: "Vine a Japón hace nueve años."}
+
+  - id: 十
+    after: 九
+    display: 十
+    reading: じゅう
+    en: ten
+    es: diez
+    sentences:
+      - {ja: 十時に行く。, en: "I'll go at ten.", es: "Voy a las diez."}
+      - {ja: 十人くらい来た。, en: "About ten people came.", es: "Vinieron unas diez personas."}
+      - {ja: 十年前です。, en: "It was ten years ago.", es: "Fue hace diez años."}
+
+  - id: 二十
+    after: 十
+    display: 二十
+    reading: にじゅう
+    en: twenty
+    es: veinte
+    sentences:
+      - {ja: 二十人くらいいた。, en: "There were about twenty people.", es: "Había unas veinte personas."}
+      - {ja: 二十年前の店です。, en: "It's a shop from twenty years ago.", es: "Es una tienda de hace veinte años."}
+      - {ja: 二十年ずっと同じ店。, en: "Same shop for twenty years.", es: "La misma tienda durante veinte años."}
+
+  - id: 百
+    after: 二十
+    display: 百
+    reading: ひゃく
+    en: (one) hundred
+    es: cien
+    sentences:
+      - {ja: これ、百円です。, en: "This is a hundred yen.", es: "Esto cuesta cien yenes."}
+      - {ja: もう百回言ったよ。, en: "I've told you a hundred times.", es: "Ya te lo dije cien veces."}
+      - {ja: 百人くらい来ました。, en: "About a hundred people came.", es: "Vinieron unas cien personas."}
+
+  - id: 千
+    after: 百
+    display: 千
+    reading: せん
+    en: (one) thousand
+    es: mil
+    sentences:
+      - {ja: 全部で千円です。, en: "That's a thousand yen in total.", es: "Son mil yenes en total."}
+      - {ja: 千円でいい？, en: "Is a thousand yen okay?", es: "¿Está bien con mil yenes?"}
+      - {ja: 千人以上来た。, en: "More than a thousand people came.", es: "Vinieron más de mil personas."}
+
+  - id: 万
+    after: 千
+    display: 万
+    reading: まん
+    en: ten thousand
+    es: diez mil
+    sentences:
+      - {ja: これは一万円です。, en: "This is ten thousand yen.", es: "Esto cuesta diez mil yenes."}
+      - {ja: 二万円もするの？, en: "It costs twenty thousand yen?", es: "¿Cuesta veinte mil yenes?"}
+      - {ja: 何万人も来ました。, en: "Tens of thousands of people came.", es: "Vinieron decenas de miles de personas."}
+
+  - id: 億
+    after: 万
+    display: 億
+    reading: おく
+    en: hundred million
+    es: cien millones
+    sentences:
+      - {ja: 日本には一億人以上いる。, en: "Japan has over a hundred million people.", es: "En Japón hay más de cien millones de personas."}
+      - {ja: 一億円欲しい！, en: "I want a hundred million yen!", es: "¡Quiero cien millones de yenes!"}
+      - {ja: 一億円あったら、何する？, en: "What would you do with a hundred million yen?", es: "¿Qué harías con cien millones de yenes?"}
+
+  - id: 幾
+    after: 億
+    display: いく(つ)
+    reading: いく
+    en: how many (いくつ how many, how old)
+    es: cuántos (いくつ cuántos, qué edad)
+    sentences:
+      - {ja: 全部でいくつ？, en: "How many in total?", es: "¿Cuántos son en total?"}
+      - {ja: いくつある？, en: "How many are there?", es: "¿Cuántos hay?"}
+      - {ja: 今、いくつ？, en: "How old are you now?", es: "¿Cuántos años tienes ahora?"}
+
+  - id: ゼロ-zero
+    after: 幾
+    display: ゼロ
+    reading: ぜろ
+    en: zero
+    es: cero
+    sentences:
+      - {ja: これはゼロ円です。, en: "This one is zero yen.", es: "Esto cuesta cero yenes."}
+      - {ja: まだゼロです。, en: "It's still zero.", es: "Todavía va en cero."}
+      - {ja: ゼロからやる。, en: "I'll do it from scratch.", es: "Lo hago desde cero."}
+
+  - id: 日
+    after: ゼロ-zero
+    display: 〜日
+    reading: か・にち
+    en: (counter for days; 三日 three days)
+    es: (contador de días; 三日 tres días)
+    sentences:
+      - {ja: 日本に三日いました。, en: "I was in Japan for three days.", es: "Estuve tres días en Japón."}
+      - {ja: 二日だけ行く。, en: "I'm going for just two days.", es: "Voy solo dos días."}
+      - {ja: 何日いるの？, en: "How many days are you staying?", es: "¿Cuántos días te quedas?"}
+      - {ja: 十日くらいかな。, en: "About ten days, I guess.", es: "Unos diez días, creo."}
+
+  - id: 歳
+    after: 子供
+    display: 〜歳
+    reading: さい
+    en: (counter for age; 五歳 five years old)
+    es: (contador de edad; 五歳 cinco años)
+    sentences:
+      - {ja: 子供は何歳？, en: "How old is your kid?", es: "¿Cuántos años tiene tu hijo?"}
+      - {ja: 五歳です。, en: "Five years old.", es: "Tiene cinco años."}
+      - {ja: 三歳の子供がいます。, en: "I have a three-year-old.", es: "Tengo un hijo de tres años."}
+
+  - id: 個
+    after: 食べる
+    display: 〜個
+    reading: こ
+    en: (counter for small objects)
+    es: (contador de objetos pequeños)
+    sentences:
+      - {ja: 三個食べた。, en: "I ate three.", es: "Me comí tres."}
+      - {ja: これ、二個ください。, en: "Two of these, please.", es: "Dos de estos, por favor."}
+      - {ja: 五個あるよ。, en: "There are five.", es: "Hay cinco."}
+
+  - id: 本
+    after: 買う
+    display: 〜本
+    reading: ほん
+    en: (counter for long, thin things such as bottles or pens)
+    es: (contador de cosas largas y delgadas, como botellas o lápices)
+    sentences:
+      - {ja: 二本買った。, en: "I bought two.", es: "Compré dos."}
+      - {ja: これ、五本ください。, en: "Five of these, please.", es: "Cinco de estos, por favor."}
+      - {ja: ここに四本あります。, en: "There are four here.", es: "Aquí hay cuatro."}
+
+  - id: 冊
+    after: 読む
+    display: 〜冊
+    reading: さつ
+    en: (counter for books)
+    es: (contador de libros)
+    sentences:
+      - {ja: もう三冊読んだ。, en: "I've already read three.", es: "Ya leí tres."}
+      - {ja: 二冊買いました。, en: "I bought two books.", es: "Compré dos libros."}
+      - {ja: 家に五冊くらいある。, en: "I have about five of them at home.", es: "Tengo unos cinco en casa."}
+
+  - id: 枚
+    after: 見せる
+    display: 〜枚
+    reading: まい
+    en: (counter for flat things such as sheets or photos)
+    es: (contador de cosas planas, como hojas o fotos)
+    sentences:
+      - {ja: 写真、三枚見せて。, en: "Show me three photos.", es: "Muéstrame tres fotos."}
+      - {ja: これ、二枚ください。, en: "Two of these, please.", es: "Dos de estos, por favor."}
+      - {ja: 何枚ある？, en: "How many are there?", es: "¿Cuántas hay?"}
+
+  - id: 匹
+    after: 猫
+    display: 〜匹
+    reading: ひき
+    en: (counter for small animals)
+    es: (contador de animales pequeños)
+    sentences:
+      - {ja: 猫が二匹いる。, en: "There are two cats.", es: "Hay dos gatos."}
+      - {ja: 家に猫が五匹います。, en: "I have five cats at home.", es: "Tengo cinco gatos en casa."}
+      - {ja: 四匹もいるの？, en: "There are four of them?", es: "¿Hay cuatro?"}
+
+  - id: 眠い
+    after: 寝る
+    display: 眠い
+    reading: ねむい
+    en: sleepy
+    es: con sueño
+    sentences:
+      - {ja: 眠い。, en: "I'm sleepy.", es: "Tengo sueño."}
+      - {ja: もう眠い？, en: "Sleepy already?", es: "¿Ya tienes sueño?"}
+      - {ja: 眠くて何もできない。, en: "I'm so sleepy I can't do anything.", es: "Tengo tanto sueño que no puedo hacer nada."}
+
+  - id: 今夜
+    after: 夜
+    display: 今夜
+    reading: こんや
+    en: tonight
+    es: esta noche
+    sentences:
+      - {ja: 今夜、来る？, en: "Are you coming tonight?", es: "¿Vienes esta noche?"}
+      - {ja: 今夜は家にいます。, en: "I'll be home tonight.", es: "Esta noche estoy en casa."}
+      - {ja: 今夜、何する？, en: "What are you doing tonight?", es: "¿Qué vas a hacer esta noche?"}
+
+  - id: 夜中
+    after: 今夜
+    display: 夜中
+    reading: よなか
+    en: the middle of the night
+    es: la medianoche, la madrugada
+    sentences:
+      - {ja: 夜中に起きた。, en: "I woke up in the middle of the night.", es: "Me desperté en la madrugada."}
+      - {ja: 夜中まで仕事してた。, en: "I was working until the middle of the night.", es: "Estuve trabajando hasta la medianoche."}
+      - {ja: 夜中に何してるの？, en: "What are you doing up in the middle of the night?", es: "¿Qué haces a estas horas de la noche?"}
+
+  - id: 夕方
+    after: 夜中
+    display: 夕方
+    reading: ゆうがた
+    en: evening, late afternoon
+    es: el atardecer, la tarde
+    sentences:
+      - {ja: 夕方に来ます。, en: "I'll come in the evening.", es: "Vengo por la tarde."}
+      - {ja: 夕方まで仕事です。, en: "I'm working until the evening.", es: "Trabajo hasta la tarde."}
+      - {ja: 夕方の五時に会おう。, en: "Let's meet at five in the evening.", es: "Nos vemos a las cinco de la tarde."}
+
+  - id: 午前
+    after: 夕方
+    display: 午前
+    reading: ごぜん
+    en: morning (a.m.)
+    es: la mañana (a. m.)
+    sentences:
+      - {ja: 午前中は家にいます。, en: "I'll be home in the morning.", es: "En la mañana estoy en casa."}
+      - {ja: 午前十時に来てください。, en: "Please come at ten a.m.", es: "Por favor, ven a las diez de la mañana."}
+      - {ja: 午前中に終わる？, en: "Will it be done by noon?", es: "¿Termina antes del mediodía?"}
+
+  - id: 毎週
+    after: 毎日
+    display: 毎週
+    reading: まいしゅう
+    en: every week
+    es: cada semana
+    sentences:
+      - {ja: 毎週行ってる。, en: "I go every week.", es: "Voy todas las semanas."}
+      - {ja: 毎週見てるよ。, en: "I watch it every week.", es: "Lo veo cada semana."}
+      - {ja: 毎週、ここで会ってる。, en: "We meet here every week.", es: "Nos vemos aquí cada semana."}
+
+  - id: 今月
+    after: 予定
+    display: 今月
+    reading: こんげつ
+    en: this month
+    es: este mes
+    sentences:
+      - {ja: 今月の予定は？, en: "What are your plans for this month?", es: "¿Qué planes tienes este mes?"}
+      - {ja: 今月、日本に行きます。, en: "I'm going to Japan this month.", es: "Este mes voy a Japón."}
+      - {ja: 今月はもう三回行った。, en: "I've already gone three times this month.", es: "Este mes ya fui tres veces."}
+
+  - id: 弁当
+    after: 御飯
+    display: 弁当
+    reading: べんとう
+    en: boxed lunch, bento
+    es: almuerzo para llevar, bento
+    sentences:
+      - {ja: 今日、弁当作った。, en: "I made a bento today.", es: "Hoy preparé un bento."}
+      - {ja: 弁当、食べた？, en: "Did you eat your lunch?", es: "¿Te comiste el almuerzo?"}
+      - {ja: 駅で弁当を買いました。, en: "I bought a boxed lunch at the station.", es: "Compré un almuerzo en la estación."}
+
+  - id: 先週
+    after: 雨
+    display: 先週
+    reading: せんしゅう
+    en: last week
+    es: la semana pasada
+    sentences:
+      - {ja: 先週は雨だった。, en: "It rained last week.", es: "La semana pasada llovió."}
+      - {ja: 先週、会ったよ。, en: "I saw him last week.", es: "Lo vi la semana pasada."}
+      - {ja: 先週買ったばかりです。, en: "I just bought it last week.", es: "Lo compré apenas la semana pasada."}
+
+  - id: 日曜
+    after: 先週
+    display: 日曜
+    reading: にちよう
+    en: Sunday
+    es: domingo
+    sentences:
+      - {ja: 日曜は家にいる。, en: "I'm home on Sunday.", es: "El domingo estoy en casa."}
+      - {ja: 日曜に行こう。, en: "Let's go on Sunday.", es: "Vamos el domingo."}
+      - {ja: 毎週日曜、ここに来ます。, en: "I come here every Sunday.", es: "Vengo aquí todos los domingos."}
+
+  - id: 月曜
+    after: 日曜
+    display: 月曜
+    reading: げつよう
+    en: Monday
+    es: lunes
+    sentences:
+      - {ja: 月曜から仕事。, en: "Work starts Monday.", es: "El lunes vuelvo al trabajo."}
+      - {ja: 月曜は学校です。, en: "Monday is a school day.", es: "El lunes hay clases."}
+      - {ja: じゃあ、また月曜に。, en: "Okay, see you Monday.", es: "Bueno, nos vemos el lunes."}
+
+  - id: 火曜
+    after: 月曜
+    display: 火曜
+    reading: かよう
+    en: Tuesday
+    es: martes
+    sentences:
+      - {ja: 火曜はどう？, en: "How about Tuesday?", es: "¿Qué tal el martes?"}
+      - {ja: 火曜に会おう。, en: "Let's meet on Tuesday.", es: "Nos vemos el martes."}
+      - {ja: 毎週火曜、練習してる。, en: "I practice every Tuesday.", es: "Practico todos los martes."}
+
+  - id: 水曜
+    after: 火曜
+    display: 水曜
+    reading: すいよう
+    en: Wednesday
+    es: miércoles
+    sentences:
+      - {ja: 水曜に来てください。, en: "Please come on Wednesday.", es: "Por favor, ven el miércoles."}
+      - {ja: 水曜の夜はどう？, en: "How about Wednesday night?", es: "¿Qué tal el miércoles en la noche?"}
+      - {ja: 水曜までに終わる？, en: "Will it be done by Wednesday?", es: "¿Estará listo para el miércoles?"}
+
+  - id: 木曜
+    after: 水曜
+    display: 木曜
+    reading: もくよう
+    en: Thursday
+    es: jueves
+    sentences:
+      - {ja: 木曜にまた来ます。, en: "I'll come again on Thursday.", es: "Vuelvo el jueves."}
+      - {ja: 木曜の朝に来て。, en: "Come Thursday morning.", es: "Ven el jueves en la mañana."}
+      - {ja: 木曜は学校がある。, en: "I have school on Thursday.", es: "El jueves tengo clases."}
+
+  - id: 金曜
+    after: 木曜
+    display: 金曜
+    reading: きんよう
+    en: Friday
+    es: viernes
+    sentences:
+      - {ja: 金曜の夜、飲みに行こう。, en: "Let's go for drinks Friday night.", es: "Vamos a tomar algo el viernes en la noche."}
+      - {ja: 金曜まで仕事です。, en: "I'm working until Friday.", es: "Trabajo hasta el viernes."}
+      - {ja: 木曜か金曜はどう？, en: "How about Thursday or Friday?", es: "¿Qué tal el jueves o el viernes?"}
+
+  - id: 土曜
+    after: 金曜
+    display: 土曜
+    reading: どよう
+    en: Saturday
+    es: sábado
+    sentences:
+      - {ja: 土曜は何するの？, en: "What are you doing Saturday?", es: "¿Qué vas a hacer el sábado?"}
+      - {ja: 土曜か日曜に行こう。, en: "Let's go on Saturday or Sunday.", es: "Vamos el sábado o el domingo."}
+      - {ja: 土曜の朝は早いよ。, en: "Saturday morning is an early start.", es: "El sábado hay que madrugar."}
+
+  - id: 牛乳
+    after: コーヒー-coffee
+    display: 牛乳
+    reading: ぎゅうにゅう
+    en: milk
+    es: leche
+    sentences:
+      - {ja: 牛乳、飲む？, en: "Want some milk?", es: "¿Quieres leche?"}
+      - {ja: 毎日牛乳を飲んでる。, en: "I drink milk every day.", es: "Tomo leche todos los días."}
+      - {ja: コーヒーに牛乳入れる？, en: "Do you take milk in your coffee?", es: "¿Le pones leche al café?"}
+
+  - id: 風邪
+    after: 病気
+    display: 風邪
+    reading: かぜ
+    en: a cold
+    es: el resfriado, la gripa
+    sentences:
+      - {ja: 風邪をひいた。, en: "I caught a cold.", es: "Me resfrié."}
+      - {ja: 風邪、大丈夫？, en: "Are you okay with that cold?", es: "¿Cómo sigues del resfriado?"}
+      - {ja: 風邪で学校を休みました。, en: "I stayed home from school with a cold.", es: "Falté a la escuela por un resfriado."}
+
+  - id: 涼しい
+    after: 暑い
+    display: 涼しい
+    reading: すずしい
+    en: cool (pleasantly)
+    es: fresco
+    sentences:
+      - {ja: 今日は涼しいね。, en: "It's nice and cool today.", es: "Hoy está fresquito."}
+      - {ja: 夜は涼しい。, en: "It's cool at night.", es: "En la noche hace fresco."}
+      - {ja: ここ、涼しくていい。, en: "It's nice and cool here.", es: "Aquí está fresco, qué rico."}
+
+  - id: 砂糖
+    after: 塩
+    display: 砂糖
+    reading: さとう
+    en: sugar
+    es: azúcar
+    sentences:
+      - {ja: 砂糖、入れる？, en: "Do you take sugar?", es: "¿Le pones azúcar?"}
+      - {ja: 砂糖と塩、どっち？, en: "Sugar or salt, which one?", es: "¿Azúcar o sal, cuál?"}
+      - {ja: 砂糖は要らない。, en: "I don't need sugar.", es: "No necesito azúcar."}
+
+  - id: 晴れる
+    after: 天気
+    display: 晴れる
+    reading: はれる
+    en: to clear up, to be sunny
+    es: despejarse, hacer sol
+    sentences:
+      - {ja: 明日、晴れるかな。, en: "I wonder if it'll be sunny tomorrow.", es: "¿Hará sol mañana?"}
+      - {ja: 今日は晴れてよかった。, en: "Good thing it's sunny today.", es: "Qué bueno que hoy hizo sol."}
+      - {ja: 晴れたら、海に行こう。, en: "If it's sunny, let's go to the beach.", es: "Si hace sol, vamos a la playa."}
