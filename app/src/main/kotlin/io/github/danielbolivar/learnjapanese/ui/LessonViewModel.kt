@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.danielbolivar.learnjapanese.engine.Answer
 import io.github.danielbolivar.learnjapanese.engine.LearningEngine
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
+import io.github.danielbolivar.learnjapanese.engine.MeaningCheck
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.Path
 import io.github.danielbolivar.learnjapanese.engine.PlacementTest
@@ -46,8 +47,21 @@ sealed interface Screen {
     ) : Screen {
         val allDone: Boolean get() = preview?.isEmpty() == true
     }
-    data class Lesson(val items: List<LessonItem>, val index: Int, val revealed: Boolean) : Screen {
+    /**
+     * One sentence of a lesson: heard first, then the meaning check ([check], null while it loads), then
+     * revealed. [picked] is the translation the learner chose, null if they said they didn't know.
+     */
+    data class Lesson(
+        val items: List<LessonItem>,
+        val index: Int,
+        val revealed: Boolean,
+        val check: MeaningCheck? = null,
+        val picked: Sentence? = null,
+    ) : Screen {
         val item: LessonItem get() = items[index]
+
+        /** Whether the meaning check was answered right; only meaningful once [revealed]. */
+        val right: Boolean get() = picked?.id == item.sentence.id
     }
     /** The end of a lesson: say a few of its sentences out loud. Practice only; it can always be skipped. */
     data class Repeat(val sentences: List<Sentence>, val index: Int, val lessonItems: List<LessonItem>) : Screen {
@@ -238,17 +252,30 @@ class LessonViewModel(
             previous?.join()
             engine.await().knownWords()
         }
-        _screen.value = Screen.Lesson(items, index = 0, revealed = false)
+        show(Screen.Lesson(items, index = 0, revealed = false))
     }
 
-    fun reveal() {
-        val lesson = _screen.value as? Screen.Lesson ?: return
-        _screen.value = lesson.copy(revealed = true)
+    /** Shows a sentence of the lesson and loads its meaning check. */
+    private fun show(lesson: Screen.Lesson) {
+        _screen.value = lesson
+        viewModelScope.launch {
+            val check = withContext(Dispatchers.Default) { engine.await().meaningCheck(lesson.item.sentence.id) }
+            val current = _screen.value as? Screen.Lesson ?: return@launch
+            if (current.items === lesson.items && current.index == lesson.index && current.check == null) {
+                _screen.value = current.copy(check = check)
+            }
+        }
     }
 
-    fun answer(answer: Answer) {
+    /**
+     * The learner picked what the sentence meant ([picked]), or said they don't know (null). The app grades it:
+     * the right translation is Understood, anything else Didn't understand. Then the sentence is revealed.
+     */
+    fun pick(picked: Sentence?) {
         val lesson = _screen.value as? Screen.Lesson ?: return
-        if (!lesson.revealed) return
+        val check = lesson.check ?: return
+        if (lesson.revealed) return
+        val answer = if (picked == null) Answer.NotUnderstood else check.answerFor(picked)
         val sentenceId = lesson.item.sentence.id
         val at = now()
         // Each answer is saved as soon as it is given, so leaving midway loses nothing.
@@ -257,10 +284,18 @@ class LessonViewModel(
             previous?.join()
             engine.await().recordAnswer(sentenceId, answer, at)
         }
+        _screen.value = lesson.copy(revealed = true, picked = picked)
+    }
+
+    /** On from a revealed sentence to the next one, or to the end of the lesson. */
+    fun next() {
+        val lesson = _screen.value as? Screen.Lesson ?: return
+        if (!lesson.revealed) return
+        val at = now()
         _lookup.value = null
         val next = lesson.index + 1
         if (next < lesson.items.size) {
-            _screen.value = lesson.copy(index = next, revealed = false)
+            show(lesson.copy(index = next, revealed = false, check = null, picked = null))
         } else {
             // The lesson counts as finished once every sentence is answered: Repeat is never a gate,
             // so leaving during it keeps the day done.

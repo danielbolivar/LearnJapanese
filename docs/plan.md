@@ -132,9 +132,9 @@ These apply to the fixture now and to the real content pipeline later.
 | #15 | Podcast mode | M6 | |
 | #16 | Daily reminder | M7 | Done: off by default, set in Settings; "today done" = any answer today until #8 lands |
 | #17 | Backup, export/import and settings | M7 | Done: settings page, app language, auto backup rules, export/import file (credits screen comes with #14) |
-| #40 | Practice that makes words stick (parent) | M8 | Research done |
-| #41 | Exercises in the engine | M8 | |
-| #48 | Meaning check replaces "Understood" | M8 | |
+| #40 | Practice that makes words stick (parent) | M8 | Research done; design in the canvas, round 7 |
+| #41 | Exercises in the engine | M8 | Done: kinds, distractors, results feed FSRS, learner.db v3, progress file v3 |
+| #48 | Meaning check replaces "Understood" | M8 | Done: pick the meaning from 3 translations (or "I don't know") before the reveal |
 | #42 | Lesson mix with exercises and in-lesson checks | M8 | |
 | #43 | Exercise screens design pass | M8 | |
 | #44 | Meaning pick and Fill the gap by ear | M8 | |
