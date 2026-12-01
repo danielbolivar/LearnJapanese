@@ -36,6 +36,30 @@
     <string name="settings_appearance">APARIENCIA</string>
     <string name="settings_language">IDIOMA</string>
     <string name="language_system">Automático</string>
+    <string name="settings_reminder">RECORDATORIO</string>
+    <string name="reminder_switch">Recordatorio diario</string>
+    <string name="reminder_detail">Solo los días que aún no has estudiado</string>
+    <string name="reminder_time">Hora</string>
+    <string name="reminder_channel">Recordatorio diario</string>
+    <string name="reminder_title">¿Unos minutos de japonés?</string>
+    <string name="reminder_text">La lección de hoy te espera cuando quieras.</string>
+    <string name="action_ok">Aceptar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="reminder_permission_denied">Las notificaciones de la app están apagadas. Actívalas en los ajustes del teléfono.</string>
+    <string name="settings_progress">TU PROGRESO</string>
+    <string name="progress_export">Exportar progreso</string>
+    <string name="progress_export_detail">Guarda un archivo con todo lo que has aprendido</string>
+    <string name="progress_import">Importar progreso</string>
+    <string name="progress_import_detail">Reemplaza tu progreso con un archivo exportado</string>
+    <string name="progress_auto_backup">Tu progreso también se guarda en la copia de seguridad automática del teléfono.</string>
+    <string name="progress_exported">Progreso exportado.</string>
+    <string name="progress_export_failed">No se pudo guardar el archivo. Prueba en otro lugar.</string>
+    <string name="progress_import_invalid">Ese archivo no es un progreso de LearnJapanese. No cambió nada.</string>
+    <string name="progress_import_newer">Ese archivo viene de una versión más nueva de la app. Actualiza la app e inténtalo otra vez.</string>
+    <string name="progress_import_confirm_title">¿Reemplazar tu progreso?</string>
+    <string name="progress_import_replace">Reemplazar</string>
+    <string name="progress_imported">Progreso importado.</string>
+    <string name="progress_import_failed">No se pudo importar. Tu progreso no cambió.</string>
     <plurals name="home_words_heard">
         <item quantity="one">%d palabra</item>
         <item quantity="many">%d palabras</item>
@@ -80,5 +104,10 @@
         <item quantity="one">Ahora conoces %d palabra</item>
         <item quantity="many">Ahora conoces %d palabras</item>
         <item quantity="other">Ahora conoces %d palabras</item>
+    </plurals>
+    <plurals name="progress_import_confirm_body">
+        <item quantity="one">El archivo tiene %d respuesta. Reemplazará tu progreso actual en este teléfono.</item>
+        <item quantity="many">El archivo tiene %d respuestas. Reemplazará tu progreso actual en este teléfono.</item>
+        <item quantity="other">El archivo tiene %d respuestas. Reemplazará tu progreso actual en este teléfono.</item>
     </plurals>
 </resources>
