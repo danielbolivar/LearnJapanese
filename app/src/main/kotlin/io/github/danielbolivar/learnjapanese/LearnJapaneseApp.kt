@@ -50,6 +50,9 @@ class LearnJapaneseApp : Application() {
         }
     }
 
+    /** The learner's history on this phone; the engine and export/import share it. */
+    val learnerStore: DeviceLearnerStore by lazy { DeviceLearnerStore(this) }
+
     /** The learner's colors, read once at start so the first frame already uses them. */
     val themeSettings: ThemeSettings by lazy { ThemeSettings(this) }
 
@@ -58,7 +61,7 @@ class LearnJapaneseApp : Application() {
         checkForUpdates()
         // Also covers settings restored from a backup on a new phone.
         DailyReminder.schedule(this)
-        engine = scope.async { LearningEngine(ContentBundle.load(this@LearnJapaneseApp), DeviceLearnerStore(this@LearnJapaneseApp)) }
+        engine = scope.async { LearningEngine(ContentBundle.load(this@LearnJapaneseApp), learnerStore) }
     }
 
     private companion object {
