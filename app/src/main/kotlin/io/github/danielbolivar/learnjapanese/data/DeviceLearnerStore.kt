@@ -36,14 +36,25 @@ class DeviceLearnerStore(context: Context) : LearnerStore {
         }
 
     override fun append(record: AnswerRecord) {
-        helper.writableDatabase.insertOrThrow(
-            "answer",
-            null,
-            ContentValues().apply {
-                put("sentence_id", record.sentenceId.value)
-                put("answer", record.answer.name)
-                put("at_epoch_ms", record.at.toEpochMilli())
-            },
-        )
+        helper.writableDatabase.insertOrThrow("answer", null, record.toValues())
+    }
+
+    /** Replaces the whole log in one transaction, for importing a progress file: all or nothing. */
+    fun replaceAll(records: List<AnswerRecord>) {
+        val db = helper.writableDatabase
+        db.beginTransaction()
+        try {
+            db.delete("answer", null, null)
+            records.forEach { db.insertOrThrow("answer", null, it.toValues()) }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    private fun AnswerRecord.toValues() = ContentValues().apply {
+        put("sentence_id", sentenceId.value)
+        put("answer", answer.name)
+        put("at_epoch_ms", at.toEpochMilli())
     }
 }

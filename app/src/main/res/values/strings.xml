@@ -35,6 +35,30 @@
     <string name="settings_appearance">APPEARANCE</string>
     <string name="settings_language">LANGUAGE</string>
     <string name="language_system">Automatic</string>
+    <string name="settings_reminder">REMINDER</string>
+    <string name="reminder_switch">Daily reminder</string>
+    <string name="reminder_detail">Only on days you haven\'t studied yet</string>
+    <string name="reminder_time">Time</string>
+    <string name="reminder_channel">Daily reminder</string>
+    <string name="reminder_title">A few minutes of Japanese?</string>
+    <string name="reminder_text">Today\'s lesson is ready when you are.</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="reminder_permission_denied">Notifications are off for this app. Turn them on in the phone\'s settings.</string>
+    <string name="settings_progress">YOUR PROGRESS</string>
+    <string name="progress_export">Export progress</string>
+    <string name="progress_export_detail">Save a file with everything you\'ve learned</string>
+    <string name="progress_import">Import progress</string>
+    <string name="progress_import_detail">Replace your progress with an exported file</string>
+    <string name="progress_auto_backup">Your progress is also saved in your phone\'s automatic backup.</string>
+    <string name="progress_exported">Progress exported.</string>
+    <string name="progress_export_failed">Couldn\'t save the file. Try another place.</string>
+    <string name="progress_import_invalid">That file isn\'t a LearnJapanese progress file. Nothing changed.</string>
+    <string name="progress_import_newer">That file comes from a newer version of the app. Update the app and try again.</string>
+    <string name="progress_import_confirm_title">Replace your progress?</string>
+    <string name="progress_import_replace">Replace</string>
+    <string name="progress_imported">Progress imported.</string>
+    <string name="progress_import_failed">Couldn\'t import. Your progress didn\'t change.</string>
     <plurals name="home_words_heard">
         <item quantity="one">%d word</item>
         <item quantity="other">%d words</item>
@@ -50,5 +74,9 @@
     <plurals name="home_words_ahead">
         <item quantity="one">%d more word to discover</item>
         <item quantity="other">%d more words to discover</item>
+    </plurals>
+    <plurals name="progress_import_confirm_body">
+        <item quantity="one">The file has %d answer. Your current progress on this phone will be replaced by it.</item>
+        <item quantity="other">The file has %d answers. Your current progress on this phone will be replaced by it.</item>
     </plurals>
 </resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What Android's automatic backup and phone-to-phone transfer carry: the learner store (answer log)
+  and settings. The content bundle is in noBackupFilesDir and comes with the app, and downloaded
+  updates live in the cache, so neither is copied.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

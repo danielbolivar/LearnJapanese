@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,13 +35,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
+import io.github.danielbolivar.learnjapanese.reminder.Reminder
 
 /** Everything the learner can change, on one short page. Each change applies right away. */
 @Composable
 fun SettingsScreen(
+    reminder: Reminder,
+    onReminderChange: (Reminder) -> Unit,
     language: AppLanguage,
     onLanguageChange: (AppLanguage) -> Unit,
     onOpenColors: () -> Unit,
+    progress: @Composable () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenSpeechTest: () -> Unit = {},
@@ -59,10 +64,7 @@ fun SettingsScreen(
             )
         }
 
-        SectionLabel(R.string.settings_appearance)
-        SettingsRow(title = stringResource(R.string.colors_title), onClick = onOpenColors) {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-        }
+        ReminderSection(reminder, onReminderChange)
 
         if (AppLanguage.supported) {
             SectionLabel(R.string.settings_language)
@@ -83,6 +85,14 @@ fun SettingsScreen(
                 }
             }
         }
+
+        SectionLabel(R.string.settings_appearance)
+        SettingsRow(title = stringResource(R.string.colors_title), onClick = onOpenColors) {
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+        }
+
+        progress()
+        Spacer(Modifier.height(32.dp))
     }
 }
 

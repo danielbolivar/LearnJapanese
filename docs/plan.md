@@ -114,5 +114,5 @@ These apply to the fixture now and to the real content pipeline later.
 | #11 | Repeat out loud | M5 | In progress: hidden speech test (long-press the Settings title) to check offline Japanese on the owner's phone |
 | #14 | Full content: 2,000 words | M6 | |
 | #15 | Podcast mode | M6 | |
-| #16 | Daily reminder | M7 | |
-| #17 | Backup, export/import and settings | M7 | In progress: settings page with colors and app language |
+| #16 | Daily reminder | M7 | Done: off by default, set in Settings; "today done" = any answer today until #8 lands |
+| #17 | Backup, export/import and settings | M7 | Done: settings page, app language, auto backup rules, export/import file (credits screen comes with #14) |
