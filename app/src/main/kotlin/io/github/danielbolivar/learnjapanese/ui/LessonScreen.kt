@@ -48,6 +48,7 @@ fun appLanguage(): String =
 fun LessonScreen(
     state: Screen.Lesson,
     onReplay: () -> Unit,
+    onSlow: () -> Unit,
     onReveal: () -> Unit,
     onAnswer: (Answer) -> Unit,
     onClose: () -> Unit,
@@ -81,12 +82,18 @@ fun LessonScreen(
                 )
             }
             Spacer(Modifier.height(32.dp))
-            FilledTonalIconButton(onClick = onReplay, modifier = Modifier.size(88.dp)) {
-                Icon(
-                    Icons.Filled.PlayArrow,
-                    contentDescription = stringResource(R.string.action_replay),
-                    modifier = Modifier.size(48.dp),
-                )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                FilledTonalIconButton(onClick = onReplay, modifier = Modifier.size(88.dp)) {
+                    Icon(
+                        Icons.Filled.PlayArrow,
+                        contentDescription = stringResource(R.string.action_replay),
+                        modifier = Modifier.size(48.dp),
+                    )
+                }
+                // Word group by word group, with pauses: helps hear where each word ends.
+                OutlinedButton(onClick = onSlow, modifier = Modifier.height(56.dp)) {
+                    Text(stringResource(R.string.action_slow), style = MaterialTheme.typography.titleMedium)
+                }
             }
         }
 

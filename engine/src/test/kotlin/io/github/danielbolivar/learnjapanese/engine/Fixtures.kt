@@ -19,6 +19,7 @@ fun sentence(id: String, vararg lemmas: String?) = Sentence(
     tokens = lemmas.map { Token(surface = it ?: "…", reading = it ?: "…", wordId = it?.let(::WordId)) },
     translations = mapOf("en" to id, "es" to id),
     audio = "$id.opus",
+    slowAudio = "$id.slow.opus",
 )
 
 /** Learner history kept in memory, standing in for the on-device store. */

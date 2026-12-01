@@ -6,6 +6,7 @@
     <string name="home_all_done">Ya escuchaste todas las frases disponibles por ahora.</string>
     <string name="lesson_listen_prompt">Escucha e intenta entender</string>
     <string name="action_replay">Escuchar otra vez</string>
+    <string name="action_slow">Lento</string>
     <string name="action_reveal">Revelar</string>
     <string name="action_understood">Entendí</string>
     <string name="action_not_understood">No entendí</string>

@@ -29,8 +29,10 @@ data class Sentence(
     val tokens: List<Token>,
     /** Translation per app language code ("es", "en"). */
     val translations: Map<String, String>,
-    /** Audio file name inside the content bundle. */
+    /** Audio file name inside the content bundle: the sentence at learner pace. */
     val audio: String,
+    /** The same sentence said slowly, word group by word group, with pauses in between. */
+    val slowAudio: String,
 ) {
     val wordIds: Set<WordId> get() = tokens.mapNotNullTo(mutableSetOf()) { it.wordId }
 }

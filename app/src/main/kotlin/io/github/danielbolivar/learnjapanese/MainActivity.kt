@@ -59,6 +59,7 @@ private fun App(model: LessonViewModel) {
                 LessonScreen(
                     state = s,
                     onReplay = { player.play(s.item.sentence.audio) },
+                    onSlow = { player.play(s.item.sentence.slowAudio) },
                     onReveal = model::reveal,
                     onAnswer = model::answer,
                     onClose = { player.stop(); model.goHome() },

@@ -6,6 +6,7 @@
     <string name="home_all_done">You have heard every sentence available for now.</string>
     <string name="lesson_listen_prompt">Listen and try to understand</string>
     <string name="action_replay">Play again</string>
+    <string name="action_slow">Slow</string>
     <string name="action_reveal">Reveal</string>
     <string name="action_understood">Understood</string>
     <string name="action_not_understood">Didn\'t understand</string>
