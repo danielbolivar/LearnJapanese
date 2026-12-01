@@ -106,6 +106,7 @@ fun LearnJapaneseTheme(choice: ThemeChoice, content: @Composable () -> Unit) {
     MaterialExpressiveTheme(
         colorScheme = colorScheme(choice.palette, choice.isDark()),
         motionScheme = MotionScheme.expressive(),
+        typography = appTypography(),
         content = content,
     )
 }
