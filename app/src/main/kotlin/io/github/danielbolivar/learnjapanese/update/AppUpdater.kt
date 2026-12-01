@@ -19,7 +19,8 @@ import java.net.URL
 /**
  * Keeps the app up to date from GitHub Releases, without an app store (ADR 0005).
  *
- * On start it asks GitHub for the latest release and downloads a newer package in the background.
+ * When the app starts or the learner comes back to it, it asks GitHub for the latest release and downloads
+ * a newer package in the background.
  * The package is installed when the learner leaves the app, so an update never interrupts a lesson.
  * Android installs it silently when it can; otherwise it asks once, and Home shows an Update button.
  * Nothing about the learner is sent: it is one anonymous request for public release information.
