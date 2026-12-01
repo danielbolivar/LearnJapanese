@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .bundle import Bundle, BundleSentence, BundleWord, read_bundle
 
-GLOSS_ES_SOURCES = {"jmdict", "ai"}
+GLOSS_ES_SOURCES = {"jmdict", "ai", "hand"}
 
 
 def is_punctuation(surface: str) -> bool:
@@ -22,7 +22,7 @@ def verify(bundle_dir: Path, min_sentences_per_word: int = 3, require_entries: b
     Checks everything `check_sentences` checks, plus that both audio files of every sentence exist.
 
     Dictionary checks: every token that is not punctuation points to an existing entry; every
-    entry has English and Spanish glosses and a known Spanish source ('jmdict' or 'ai'); every
+    entry has English and Spanish glosses and a known Spanish source ('jmdict', 'ai', or 'hand' for the course's reviewed meanings and names); every
     entry used by a token has its audio file; and JMdict entries (numeric ids) require the
     JMdict credit under CC BY-SA 4.0. `require_entries=False` skips the first rule, for bundles
     built before the pipeline makes dictionary entries.

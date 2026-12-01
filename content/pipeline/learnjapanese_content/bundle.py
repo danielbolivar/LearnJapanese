@@ -37,7 +37,7 @@ CREATE TABLE entry (
     reading TEXT NOT NULL,             -- kana
     gloss_en TEXT NOT NULL,            -- up to ~3 senses joined with "; "
     gloss_es TEXT NOT NULL,
-    gloss_es_source TEXT NOT NULL,     -- 'jmdict' or 'ai'
+    gloss_es_source TEXT NOT NULL,     -- 'jmdict', 'ai' or 'hand'
     audio TEXT                         -- the word said alone, file in audio/; NULL until voiced
 );
 CREATE TABLE token (
@@ -82,7 +82,7 @@ class BundleEntry:
     reading: str
     gloss_en: str
     gloss_es: str
-    gloss_es_source: str  # 'jmdict' or 'ai'
+    gloss_es_source: str  # 'jmdict', 'ai' or 'hand'
     audio: str | None = None
 
 

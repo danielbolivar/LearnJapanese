@@ -3,6 +3,9 @@
     python -m learnjapanese_content.build --out build/content            # needs a VOICEVOX engine
     python -m learnjapanese_content.build --out build/content --no-audio # text only, for checks
 
+Dictionary entries need the latest jmdict-simplified files (--jmdict-eng, --jmdict-spa; see
+content/README.md). Without them the bundle has no entries and the dictionary checks are skipped.
+
 Exits non-zero if the verifier finds any problem, so a bad bundle never ships.
 """
 
@@ -10,11 +13,13 @@ from __future__ import annotations
 
 import argparse
 import sys
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
 from .bundle import Bundle, Credit, write_bundle
 from .course import load_course
+from .dictionary import JMDICT_CREDIT, Jmdict, course_entries
 from .frequency import load_frequency
 from .verifier import check_sentences, verify
 
@@ -32,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     args.add_argument("--out", type=Path, required=True)
     args.add_argument("--voicevox", default="http://127.0.0.1:50021")
     args.add_argument("--no-audio", action="store_true")
+    args.add_argument("--jmdict-eng", type=Path, help="jmdict-simplified English JSON")
+    args.add_argument("--jmdict-spa", type=Path, help="jmdict-simplified Spanish JSON")
     opts = args.parse_args(argv)
 
     course = load_course(opts.course, load_frequency(COURSE / "tubelex-ja-top5000.tsv"))
@@ -41,7 +48,14 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     credits = list(TEXT_CREDITS)
-    bundle = Bundle(words=course.words, sentences=course.sentences, credits=credits,
+    sentences, entries = course.sentences, []
+    if opts.jmdict_eng:
+        entries, sentences = course_entries(Jmdict(opts.jmdict_eng, opts.jmdict_spa), course.words, course.sentences)
+        credits.append(JMDICT_CREDIT)
+        sources = {e.gloss_es_source for e in entries}
+        print(f"{len(entries)} dictionary entries; Spanish from: " +
+              ", ".join(f"{src} {sum(e.gloss_es_source == src for e in entries)}" for src in sorted(sources)))
+    bundle = Bundle(words=course.words, sentences=sentences, entries=entries, credits=credits,
                     version=f"{opts.course.stem}-{date.today().isoformat()}")
     write_bundle(bundle, opts.out)  # creates out/audio
     if opts.no_audio:
@@ -61,14 +75,20 @@ def main(argv: list[str] | None = None) -> int:
         write_opus(engine.wav(text, voice, slow=True), opts.out / "audio" / s.audio_slow)
         if i % 25 == 0:
             print(f"audio {i + 1}/{len(course.sentences)}", flush=True)
+    # Each dictionary entry said on its own, by one voice, from its reading (so は is said わ).
+    voiced = []
+    for n, e in enumerate(bundle.entries, start=1):
+        audio = f"entry-{n:04d}.opus"
+        write_opus(engine.wav(e.reading, voices[0], slow=False), opts.out / "audio" / audio)
+        voiced.append(replace(e, audio=audio))
 
     audio_terms = "VOICEVOX terms and the character's terms (not MIT)"
     credits += [Credit("Audio", "Generated with VOICEVOX (https://voicevox.hiroshiba.jp/)", audio_terms)]
     credits += [Credit("Voice", f"VOICEVOX:{name}", audio_terms) for name in sorted(used)]
-    write_bundle(Bundle(words=bundle.words, sentences=bundle.sentences, credits=credits, version=bundle.version), opts.out)
+    write_bundle(Bundle(words=bundle.words, sentences=bundle.sentences, entries=voiced, credits=credits,
+                        version=bundle.version), opts.out)
 
-    # Dictionary entries come in the next step of the pipeline (#10); until then tokens have none.
-    problems = verify(opts.out, require_entries=False)
+    problems = verify(opts.out, require_entries=bool(entries))
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1

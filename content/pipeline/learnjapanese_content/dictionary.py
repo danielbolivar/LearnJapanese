@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
-from .bundle import BundleEntry, Credit
+from .bundle import BundleEntry, BundleSentence, BundleWord, Credit
+from .verifier import is_punctuation
 
 JMDICT_CREDIT = Credit(
     subject="Dictionary: JMdict (EDRDG) via jmdict-simplified",
@@ -79,7 +80,8 @@ class Jmdict:
 
         Order: kanji form and reading both match; then words whose kana form is the lemma (kana-only
         words like これ, and particles like は whose tokenizer reading is わ); then words whose
-        kanji form matches with another reading. Within each group, common forms come first.
+        kanji form matches with another reading. Within each group, common forms come first;
+        among kana matches, words usually written in kana come before kanji words that share the kana.
         """
         reading = to_hiragana(reading)
         exact: list[Candidate] = []
@@ -97,7 +99,13 @@ class Jmdict:
         for wid in self._by_kana.get(to_hiragana(lemma), []):
             kana = next(k for k in self._words[wid]["kana"] if to_hiragana(k["text"]) == to_hiragana(lemma))
             by_kana.append(Candidate(wid, None, to_hiragana(kana["text"]), kana["common"], False))
-        return _common_first(exact) + _common_first(by_kana) + _common_first(loose)
+        # A lemma written in kana most likely means a word usually written in kana (the particle は, not 歯).
+        by_kana.sort(key=lambda c: (not self._written_in_kana(c.id), not c.common))
+        return _common_first(exact) + by_kana + _common_first(loose)
+
+    def _written_in_kana(self, wid: str) -> bool:
+        word = self._words[wid]
+        return not word["kanji"] or any("uk" in sense.get("misc", []) for sense in word["sense"])
 
     def entry_for(self, lemma: str, reading: str, ai_spanish: AiSpanish | None = None) -> BundleEntry | None:
         """The bundle entry for the best candidate, or None when JMdict has no such word.
@@ -132,3 +140,44 @@ def _applies(kana: dict[str, Any], kanji: str) -> bool:
 def _load(path: Path) -> list[dict[str, Any]]:
     with open(path, encoding="utf-8") as f:
         return json.load(f)["words"]
+
+
+def course_entries(
+    jmdict: Jmdict, words: list[BundleWord], sentences: list[BundleSentence],
+) -> tuple[list[BundleEntry], list[BundleSentence]]:
+    """Dictionary entries for a course, and its sentences with every token linked to one.
+
+    Course words look up JMdict by their UniDic lemma (居る) and then by how they are shown (いる);
+    Spanish comes from JMdict, else from the course's own reviewed meaning. A word JMdict lacks gets
+    an entry made from the course meanings. Tokens outside the course (people's names) get a name entry.
+    Entries have no audio yet: the caller voices them.
+    """
+    entries: dict[str, BundleEntry] = {}
+    by_word: dict[str, str] = {}
+    for w in words:
+        spanish = lambda _h, _r, _en, w=w: w.meaning_es  # noqa: E731
+        entry = jmdict.entry_for(w.id, w.reading, spanish) or jmdict.entry_for(w.display, w.reading, spanish)
+        if entry is None:
+            entry = BundleEntry(id=f"course:{w.id}", headword=w.display, reading=to_hiragana(w.reading),
+                                gloss_en=w.meaning_en, gloss_es=w.meaning_es, gloss_es_source="ai")
+        else:
+            entry = replace(entry, headword=w.display, reading=to_hiragana(w.reading))
+        entries.setdefault(entry.id, entry)
+        by_word[w.id] = entry.id
+
+    linked = []
+    for s in sentences:
+        tokens = []
+        for t in s.tokens:
+            if t.word_id is not None:
+                entry_id = by_word[t.word_id]
+            elif is_punctuation(t.surface):
+                entry_id = None
+            else:
+                entry_id = f"name:{t.surface}"
+                entries.setdefault(entry_id, BundleEntry(
+                    id=entry_id, headword=t.surface, reading=to_hiragana(t.reading),
+                    gloss_en="(a name)", gloss_es="(un nombre)", gloss_es_source="hand"))
+            tokens.append(replace(t, entry_id=entry_id))
+        linked.append(replace(s, tokens=tokens))
+    return list(entries.values()), linked
