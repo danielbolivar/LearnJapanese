@@ -139,3 +139,77 @@ class ExerciseTest {
         assertEquals(data, ProgressFile.decode(ProgressFile.encode(data)))
     }
 }
+
+class LessonMixTest {
+    private val day1 = Instant.parse("2026-12-01T09:00:00Z")
+    private fun day(n: Long): Instant = day1.plus(Duration.ofDays(n - 1))
+
+    private val content = FixtureContent(
+        words = listOf(word(1, "は"), word(2, "これ"), word(3, "水"), word(4, "です"), word(5, "本"), word(6, "猫")),
+        sentences = listOf(
+            sentence("s-ha", "は"),
+            sentence("s-kore", "これ", "は"),
+            sentence("s-mizu", "これ", "は", "水"),
+            sentence("s-desu", "水", "です"),
+            sentence("s-hon", "本", "です"),
+            sentence("s-neko", "猫", "です"),
+            sentence("s-hon-2", "これ", "は", "本", "です"),
+        ),
+    )
+    private val easy = setOf(ExerciseKind.MeaningPick, ExerciseKind.FillGap)
+
+    @Test
+    fun `without exercises a lesson is unchanged`() {
+        val lesson = LearningEngine(content, InMemoryLearnerStore()).nextLesson(day1)
+        assertTrue(lesson.items.all { it.exercise == null && it.kind == ItemKind.New })
+    }
+
+    @Test
+    fun `each new word is checked again three items after it is taught`() {
+        val lesson = LearningEngine(content, InMemoryLearnerStore(), exerciseKinds = easy).nextLesson(day1)
+        val kinds = lesson.items.map { it.kind }
+        val firstNew = lesson.items.first { it.kind == ItemKind.New }
+        val check = lesson.items.first { it.kind == ItemKind.Check && it.word.id == firstNew.word.id }
+
+        assertEquals(lesson.items.count { it.kind == ItemKind.New }, kinds.count { it == ItemKind.Check })
+        assertEquals(lesson.items.indexOf(firstNew) + 4, lesson.items.indexOf(check))
+        assertTrue(lesson.items.filter { it.kind == ItemKind.Check }.all { it.exercise in easy })
+        assertTrue(lesson.items.filter { it.kind == ItemKind.New }.all { it.exercise == null })
+    }
+
+    @Test
+    fun `a check never uses a word taught later in the lesson`() {
+        val lesson = LearningEngine(content, InMemoryLearnerStore(), exerciseKinds = easy).nextLesson(day1)
+        val order = lesson.items.filter { it.kind == ItemKind.New }.map { it.word.id }
+        lesson.items.filter { it.kind == ItemKind.Check }.forEach { check ->
+            val taught = order.take(order.indexOf(check.word.id) + 1).toSet()
+            assertTrue(taught.containsAll(check.sentence.wordIds), "${check.sentence.id} in check of ${check.word.lemma}")
+        }
+    }
+
+    @Test
+    fun `a failed word is reviewed with the easiest exercise, and repeats skip checks`() {
+        val store = InMemoryLearnerStore()
+        val engine = LearningEngine(content, store, exerciseKinds = ExerciseKind.entries.toSet())
+        engine.recordAnswer(SentenceId("s-kore"), Answer.Understood, day(1))
+        engine.recordExercise(ExerciseResult(ExerciseKind.FillGap, SentenceId("s-kore"), WordId("これ"), right = false, day(2)))
+
+        val lesson = engine.nextLesson(day(4))
+        val review = lesson.items.first { it.kind == ItemKind.Review && it.word.lemma == "これ" }
+
+        assertEquals(ExerciseKind.MeaningPick, review.exercise)
+        assertTrue(lesson.repeats.none { s -> lesson.items.any { it.kind == ItemKind.Check && it.sentence == s } && lesson.items.none { it.kind != ItemKind.Check && it.sentence == s } })
+    }
+
+    @Test
+    fun `a strong word is reviewed by producing it, or the hardest exercise the app offers`() {
+        val store = InMemoryLearnerStore()
+        listOf(1L, 4L, 12L, 35L).forEach { store.append(AnswerRecord(SentenceId("s-kore"), Answer.Understood, day(it))) }
+
+        val all = LearningEngine(content, store, exerciseKinds = ExerciseKind.entries.toSet()).nextLesson(day(200))
+        val easyOnly = LearningEngine(content, store, exerciseKinds = easy).nextLesson(day(200))
+
+        assertEquals(ExerciseKind.SayIt, all.items.first { it.kind == ItemKind.Review }.exercise)
+        assertEquals(ExerciseKind.FillGap, easyOnly.items.first { it.kind == ItemKind.Review }.exercise)
+    }
+}
