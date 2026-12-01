@@ -12,6 +12,8 @@ import androidx.media3.session.MediaSessionService
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import io.github.danielbolivar.learnjapanese.MainActivity
+import io.github.danielbolivar.learnjapanese.LearnJapaneseApp
+import io.github.danielbolivar.learnjapanese.audio.AudioPacks
 import io.github.danielbolivar.learnjapanese.data.ContentBundle
 
 /**
@@ -36,7 +38,7 @@ class PodcastService : MediaSessionService() {
         )
         session = MediaSession.Builder(this, player)
             .setSessionActivity(open)
-            .setCallback(LineAudio)
+            .setCallback(LineAudio((application as LearnJapaneseApp).audioPacks))
             .build()
     }
 
@@ -58,14 +60,16 @@ class PodcastService : MediaSessionService() {
     }
 
     /** A line's media id is its audio file in the bundle; the session turns it back into a playable URI. */
-    private object LineAudio : MediaSession.Callback {
+    private class LineAudio(private val packs: AudioPacks) : MediaSession.Callback {
         override fun onAddMediaItems(
             mediaSession: MediaSession,
             controller: MediaSession.ControllerInfo,
             mediaItems: MutableList<MediaItem>,
         ): ListenableFuture<MutableList<MediaItem>> = Futures.immediateFuture(
             mediaItems.mapTo(mutableListOf()) { item ->
-                item.buildUpon().setUri(Uri.parse("asset:///${ContentBundle.AUDIO_DIR}/${item.mediaId}")).build()
+                // A line whose pack is still downloading keeps its bundle path and is skipped as unplayable.
+                val uri = packs.uri(item.mediaId) ?: Uri.parse("asset:///${ContentBundle.AUDIO_DIR}/${item.mediaId}")
+                item.buildUpon().setUri(uri).build()
             },
         )
     }
