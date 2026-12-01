@@ -178,4 +178,8 @@
     <string name="check_right_body">Lo entendiste de oído.</string>
     <string name="check_wrong_title">Quería decir esto:</string>
     <string name="check_wrong_body">Vuelve pronto en otra frase.</string>
+    <string name="exercise_meaning_prompt">¿Qué significa %1$s en lo que oíste?</string>
+    <string name="exercise_gap_prompt">Rellena lo que falta</string>
+    <string name="exercise_gap_blank">palabra que falta</string>
+    <string name="exercise_wrong_title">Era:</string>
 </resources>

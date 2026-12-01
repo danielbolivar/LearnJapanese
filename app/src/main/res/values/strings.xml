@@ -166,4 +166,8 @@
     <string name="check_right_body">You understood it by ear.</string>
     <string name="check_wrong_title">It meant this:</string>
     <string name="check_wrong_body">It comes back soon in another sentence.</string>
+    <string name="exercise_meaning_prompt">What does %1$s mean in what you heard?</string>
+    <string name="exercise_gap_prompt">Fill in what\'s missing</string>
+    <string name="exercise_gap_blank">missing word</string>
+    <string name="exercise_wrong_title">It was:</string>
 </resources>

@@ -180,6 +180,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onSlow = { player.play(s.item.sentence.slowAudio, slow = true) },
                     onPick = model::pick,
                     onNext = model::next,
+                    onPickWord = model::pickWord,
                     onClose = { player.stop(); model.goHome() },
                     modifier = modifier,
                     onLookUp = model::lookUp,

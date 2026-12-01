@@ -6,6 +6,8 @@ import io.github.danielbolivar.learnjapanese.engine.Answer
 import io.github.danielbolivar.learnjapanese.engine.LearningEngine
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.MeaningCheck
+import io.github.danielbolivar.learnjapanese.engine.Exercise
+import io.github.danielbolivar.learnjapanese.engine.ExerciseResult
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.Path
 import io.github.danielbolivar.learnjapanese.engine.PlacementTest
@@ -57,11 +59,16 @@ sealed interface Screen {
         val revealed: Boolean,
         val check: MeaningCheck? = null,
         val picked: Sentence? = null,
+        /** The exercise of an item that has one ([LessonItem.exercise]); null while it loads. */
+        val exercise: Exercise? = null,
+        /** The option picked in [exercise]; null until answered, or if the learner didn't know. */
+        val pickedWord: Word? = null,
     ) : Screen {
         val item: LessonItem get() = items[index]
 
-        /** Whether the meaning check was answered right; only meaningful once [revealed]. */
-        val right: Boolean get() = picked?.id == item.sentence.id
+        /** Whether the meaning check or the exercise was answered right; only meaningful once [revealed]. */
+        val right: Boolean
+            get() = if (item.exercise != null) pickedWord?.id == item.word.id else picked?.id == item.sentence.id
     }
     /** The end of a lesson: say a few of its sentences out loud. Practice only; it can always be skipped. */
     data class Repeat(val sentences: List<Sentence>, val index: Int, val lessonItems: List<LessonItem>) : Screen {
@@ -255,16 +262,39 @@ class LessonViewModel(
         show(Screen.Lesson(items, index = 0, revealed = false))
     }
 
-    /** Shows a sentence of the lesson and loads its meaning check. */
+    /** Shows a sentence of the lesson and loads its exercise, or its meaning check. */
     private fun show(lesson: Screen.Lesson) {
         _screen.value = lesson
+        val item = lesson.item
         viewModelScope.launch {
-            val check = withContext(Dispatchers.Default) { engine.await().meaningCheck(lesson.item.sentence.id) }
+            val kind = item.exercise
+            val e = engine.await()
+            val loaded = withContext(Dispatchers.IO) {
+                saving?.join()
+                if (kind != null) e.exercise(kind, item.sentence.id, item.word.id) else e.meaningCheck(item.sentence.id)
+            }
             val current = _screen.value as? Screen.Lesson ?: return@launch
-            if (current.items === lesson.items && current.index == lesson.index && current.check == null) {
-                _screen.value = current.copy(check = check)
+            if (current.items !== lesson.items || current.index != lesson.index) return@launch
+            _screen.value = when (loaded) {
+                is Exercise -> current.copy(exercise = loaded)
+                is MeaningCheck -> current.copy(check = loaded)
+                else -> current
             }
         }
+    }
+
+    /** The learner picked [word] in the item's exercise, or said they don't know (null). Graded and saved. */
+    fun pickWord(word: Word?) {
+        val lesson = _screen.value as? Screen.Lesson ?: return
+        val exercise = lesson.exercise ?: return
+        if (lesson.revealed) return
+        val result = ExerciseResult(exercise.kind, exercise.sentence.id, exercise.target.id, word != null && exercise.isRight(word), now())
+        val previous = saving
+        saving = viewModelScope.launch(Dispatchers.IO) {
+            previous?.join()
+            engine.await().recordExercise(result)
+        }
+        _screen.value = lesson.copy(revealed = true, pickedWord = word)
     }
 
     /**
@@ -295,7 +325,7 @@ class LessonViewModel(
         _lookup.value = null
         val next = lesson.index + 1
         if (next < lesson.items.size) {
-            show(lesson.copy(index = next, revealed = false, check = null, picked = null))
+            show(lesson.copy(index = next, revealed = false, check = null, picked = null, exercise = null, pickedWord = null))
         } else {
             // The lesson counts as finished once every sentence is answered: Repeat is never a gate,
             // so leaving during it keeps the day done.
