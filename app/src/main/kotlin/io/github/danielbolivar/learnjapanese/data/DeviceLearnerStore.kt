@@ -8,6 +8,7 @@ import io.github.danielbolivar.learnjapanese.engine.Answer
 import io.github.danielbolivar.learnjapanese.engine.AnswerRecord
 import io.github.danielbolivar.learnjapanese.engine.FinishedLesson
 import io.github.danielbolivar.learnjapanese.engine.LearnerStore
+import io.github.danielbolivar.learnjapanese.engine.ProgressData
 import io.github.danielbolivar.learnjapanese.engine.SentenceId
 import java.time.Instant
 import java.time.LocalDate
@@ -54,13 +55,15 @@ class DeviceLearnerStore(context: Context) : LearnerStore {
         helper.writableDatabase.insertOrThrow("answer", null, record.toValues())
     }
 
-    /** Replaces the whole log in one transaction, for importing a progress file: all or nothing. */
-    fun replaceAll(records: List<AnswerRecord>) {
+    /** Replaces all progress in one transaction, for importing a progress file: all or nothing. */
+    fun replaceAll(data: ProgressData) {
         val db = helper.writableDatabase
         db.beginTransaction()
         try {
             db.delete("answer", null, null)
-            records.forEach { db.insertOrThrow("answer", null, it.toValues()) }
+            db.delete("finished_lesson", null, null)
+            data.answers.forEach { db.insertOrThrow("answer", null, it.toValues()) }
+            data.finishedLessons.forEach { db.insertOrThrow("finished_lesson", null, it.toValues()) }
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()
@@ -83,13 +86,11 @@ class DeviceLearnerStore(context: Context) : LearnerStore {
         }
 
     override fun appendFinishedLesson(record: FinishedLesson) {
-        helper.writableDatabase.insertOrThrow(
-            "finished_lesson",
-            null,
-            ContentValues().apply {
-                put("at_epoch_ms", record.at.toEpochMilli())
-                put("local_date", record.date.toString())
-            },
-        )
+        helper.writableDatabase.insertOrThrow("finished_lesson", null, record.toValues())
+    }
+
+    private fun FinishedLesson.toValues() = ContentValues().apply {
+        put("at_epoch_ms", at.toEpochMilli())
+        put("local_date", date.toString())
     }
 }
