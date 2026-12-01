@@ -26,8 +26,18 @@ import io.github.danielbolivar.learnjapanese.ui.LessonDoneScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
 import io.github.danielbolivar.learnjapanese.ui.Screen
+import io.github.danielbolivar.learnjapanese.update.AppUpdater
 
 class MainActivity : ComponentActivity() {
+    override fun onStop() {
+        super.onStop()
+        // Updates install when the learner leaves the app, never in the middle of a lesson.
+        if (!isChangingConfigurations) {
+            val updater = (application as LearnJapaneseApp).updater ?: return
+            Thread { updater.installIfReady() }.start()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -51,7 +61,16 @@ private fun App(model: LessonViewModel) {
     Scaffold { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
         when (val s = screen) {
-            is Screen.Home -> HomeScreen(s, onContinue = model::startLesson, modifier = modifier)
+            is Screen.Home -> {
+                val confirmation by AppUpdater.confirmation.collectAsStateWithLifecycle()
+                HomeScreen(
+                    s,
+                    onContinue = model::startLesson,
+                    updateReady = confirmation != null,
+                    onUpdate = { confirmation?.let { context.startActivity(it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } },
+                    modifier = modifier,
+                )
+            }
             is Screen.Lesson -> {
                 // Each sentence plays on its own, before any text is shown.
                 LaunchedEffect(s.item.sentence.id) { player.play(s.item.sentence.audio) }
@@ -59,6 +78,7 @@ private fun App(model: LessonViewModel) {
                 LessonScreen(
                     state = s,
                     onReplay = { player.play(s.item.sentence.audio) },
+                    onSlow = { player.play(s.item.sentence.slowAudio) },
                     onReveal = model::reveal,
                     onAnswer = model::answer,
                     onClose = { player.stop(); model.goHome() },

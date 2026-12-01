@@ -15,8 +15,9 @@ android {
         applicationId = "io.github.danielbolivar.learnjapanese"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "0.1.0"
+        // The release workflow passes -PversionCode=<run number>; local and debug builds use 1.
+        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
+        versionName = "0.1.$versionCode"
     }
 
     androidResources {
@@ -25,8 +26,25 @@ android {
         localeFilters += listOf("en", "es")
     }
 
+    // Release builds are signed with the project key so each one installs over the last
+    // (needed for self-updates). The key comes from repository secrets in CI.
+    val keystore = System.getenv("SIGNING_KEYSTORE_FILE")?.let(::file)
+    if (keystore != null) {
+        signingConfigs.create("release") {
+            storeFile = keystore
+            storePassword = System.getenv("SIGNING_PASSWORD")
+            keyAlias = "learnjapanese"
+            keyPassword = System.getenv("SIGNING_PASSWORD")
+        }
+    }
+
     buildTypes {
+        getByName("debug") {
+            // Debug builds install next to the released app instead of clashing with it.
+            applicationIdSuffix = ".debug"
+        }
         getByName("release") {
+            if (keystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -45,6 +63,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -63,4 +82,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.kotlinx.coroutines.android)
+
+    // Android's built-in Kotlin doesn't pick kotlin-test's JUnit flavor on its own.
+    testImplementation(libs.kotlin.test.junit)
+    testImplementation(libs.junit)
 }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,7 +22,13 @@ import io.github.danielbolivar.learnjapanese.R
 
 /** One screen, one big button. */
 @Composable
-fun HomeScreen(state: Screen.Home, onContinue: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(
+    state: Screen.Home,
+    onContinue: () -> Unit,
+    updateReady: Boolean = false,
+    onUpdate: () -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.Center,
@@ -50,6 +57,13 @@ fun HomeScreen(state: Screen.Home, onContinue: () -> Unit, modifier: Modifier = 
         } else {
             Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().height(96.dp)) {
                 Text(stringResource(R.string.action_continue), style = MaterialTheme.typography.headlineMedium)
+            }
+        }
+        if (updateReady) {
+            // Shown only when Android asks the learner to confirm an update.
+            Spacer(Modifier.height(24.dp))
+            OutlinedButton(onClick = onUpdate, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+                Text(stringResource(R.string.action_update))
             }
         }
     }

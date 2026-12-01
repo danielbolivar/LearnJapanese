@@ -78,7 +78,7 @@ class ContentBundle private constructor(
                 bySentence
             }
             return db.rawQuery(
-                "SELECT id, japanese, translation_en, translation_es, audio FROM sentence ORDER BY position",
+                "SELECT id, japanese, translation_en, translation_es, audio, audio_slow FROM sentence ORDER BY position",
                 null,
             ).use { c ->
                 buildList {
@@ -91,6 +91,7 @@ class ContentBundle private constructor(
                                 tokens = tokens[id].orEmpty(),
                                 translations = mapOf("en" to c.getString(2), "es" to c.getString(3)),
                                 audio = c.getString(4),
+                                slowAudio = c.getString(5),
                             ),
                         )
                     }
