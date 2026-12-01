@@ -1,7 +1,7 @@
 """Sentence audio from a VOICEVOX engine running at build time (only in GitHub Actions; ADR 0003).
 
 Follows the audio rules in docs/plan.md: learner pace, silence around every sentence, a slow
-version with a pause after every word group, mono Opus 32 kbps 48 kHz.
+version with a pause after every word group, mono Opus 24 kbps 48 kHz.
 """
 
 from __future__ import annotations
@@ -19,6 +19,8 @@ SLOW_PACE = 0.7
 EDGE_SILENCE_S = 0.3
 GROUP_SILENCE_S = 0.4
 RATE = 48000
+# Speech stays clear at 24 kbps; 2,000 words make about 12,000 files, so size matters.
+BITRATE = "16k"
 
 # Natural adult voices whose terms allow a free app with a credit (research, section 3).
 VOICES = [("四国めたん", "ノーマル"), ("玄野武宏", "ノーマル"), ("九州そら", "ノーマル")]
@@ -76,6 +78,6 @@ def write_opus(wav: bytes, target: Path) -> None:
         tmp.flush()
         subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-y", "-i", tmp.name,
-             "-ac", "1", "-ar", str(RATE), "-c:a", "libopus", "-b:a", "32k", str(target)],
+             "-ac", "1", "-ar", str(RATE), "-c:a", "libopus", "-b:a", BITRATE, str(target)],
             check=True,
         )

@@ -92,7 +92,7 @@ These apply to the fixture now and to the real content pipeline later.
 - **Pace:** sentences are synthesized slower than native speed (about 0.8x for TTS). Native recordings are kept as they are; the Slow button covers them.
 - **Silence:** about 0.3 s of silence before and after every sentence, so playback never clips the first sound and sentences don't run into each other.
 - **Slow version:** every sentence also ships a slow version: word groups (a content word plus the particles and endings attached to it) at about 0.7x, separated by about 0.4 s of silence. It helps hear where one word ends and the next begins.
-- **Format:** mono Opus, 32 kbps, 48 kHz.
+- **Format:** mono Opus, 16 kbps, 48 kHz (32 kbps for the first 100 words, made before the course grew). About 10 KB per sentence with its slow version, so 2000 words stay near 60 MB. If the APK grows past that, move audio to a separate download.
 - **Voices:** 2 to 3 voices, male and female, only with licenses cleared by the research (M2).
 
 ## Status

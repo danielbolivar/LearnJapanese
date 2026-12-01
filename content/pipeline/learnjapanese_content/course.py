@@ -7,6 +7,7 @@ UniDic lemma, which is the word id (the same lemma form the TUBELEX-JA frequency
 
 from __future__ import annotations
 
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -30,6 +31,26 @@ def to_hiragana(text: str) -> str:
 
 
 _tagger: fugashi.Tagger | None = None
+_canonical: dict[str, str] | None = None
+
+
+def _key(lemma: str) -> str:
+    return unicodedata.normalize("NFKC", lemma).lower()
+
+
+def canonical_lemma(lemma: str) -> str:
+    """The frequency list's spelling of a lemma. unidic-lite and TUBELEX-JA sometimes differ in case or
+    in full-width brackets (ラーメン-Rahmen / ラーメン-rahmen, ロック-rock（音楽） / ロック-rock(音楽))."""
+    global _canonical
+    if _canonical is None:
+        source = Path(__file__).resolve().parents[2] / "course" / "tubelex-ja-top5000.tsv"
+        _canonical = {}
+        if source.is_file():
+            for line in source.read_text(encoding="utf-8").splitlines():
+                parts = line.split("\t")
+                if len(parts) == 4 and parts[0].isdigit():
+                    _canonical.setdefault(_key(parts[1]), parts[1])
+    return _canonical.get(_key(lemma), lemma)
 
 
 def tokenize(japanese: str) -> list[Morpheme]:
@@ -41,7 +62,7 @@ def tokenize(japanese: str) -> list[Morpheme]:
         f = m.feature
         pos = "-".join(p for p in (f.pos1, f.pos2, f.pos3, f.pos4) if p and p != "*")
         kana = f.kana if f.kana and f.kana != "*" else m.surface
-        out.append(Morpheme(m.surface, to_hiragana(kana), f.lemma or m.surface, pos))
+        out.append(Morpheme(m.surface, to_hiragana(kana), canonical_lemma(f.lemma or m.surface), pos))
     return out
 
 
@@ -58,12 +79,24 @@ class Course:
     speech: dict[str, str] = field(default_factory=dict)  # sentence id -> text given to the TTS
 
 
-def load_course(source: Path, frequency: list[Entry]) -> Course:
-    """Reads the course source. Problems found while reading (a token that is no course word, a word
-    missing from the frequency list) are returned with the course instead of raising."""
-    data = yaml.safe_load(source.read_text(encoding="utf-8"))
+def course_files(course_dir: Path) -> list[Path]:
+    """The course source files in path order: the first 100 words, then each batch of later words."""
+    return [course_dir / "first-100.yaml", *sorted(course_dir.glob("batch-*.yaml"))]
+
+
+def load_course(source: Path | list[Path], frequency: list[Entry]) -> Course:
+    """Reads the course source: one file, or several whose words follow each other on the path.
+    Problems found while reading (a token that is no course word, a word missing from the frequency
+    list) are returned with the course instead of raising."""
+    sources = source if isinstance(source, list) else [source]
+    data: dict = {"words": [], "readings": {}}
+    for path in sources:
+        part = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        data["words"] += part.get("words") or []
+        for surface, reading in (part.get("readings") or {}).items():
+            data["readings"].setdefault(surface, reading)
     by_lemma = {e.lemma: e for e in frequency}
-    readings: dict[str, str] = data.get("readings", {})
+    readings: dict[str, str] = data["readings"]
     problems: list[str] = []
 
     words: list[BundleWord] = []
