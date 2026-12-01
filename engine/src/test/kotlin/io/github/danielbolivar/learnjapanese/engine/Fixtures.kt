@@ -29,4 +29,10 @@ class InMemoryLearnerStore : LearnerStore {
     override fun append(record: AnswerRecord) {
         answers += record
     }
+
+    private val finishedLessons = mutableListOf<FinishedLesson>()
+    override fun finishedLessons(): List<FinishedLesson> = finishedLessons.toList()
+    override fun appendFinishedLesson(record: FinishedLesson) {
+        finishedLessons += record
+    }
 }
