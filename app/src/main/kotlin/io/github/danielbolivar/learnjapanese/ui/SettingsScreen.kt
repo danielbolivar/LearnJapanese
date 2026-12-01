@@ -33,10 +33,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
+import io.github.danielbolivar.learnjapanese.reminder.Reminder
 
 /** Everything the learner can change, on one short page. Each change applies right away. */
 @Composable
 fun SettingsScreen(
+    reminder: Reminder,
+    onReminderChange: (Reminder) -> Unit,
     language: AppLanguage,
     onLanguageChange: (AppLanguage) -> Unit,
     onOpenColors: () -> Unit,
@@ -51,10 +54,7 @@ fun SettingsScreen(
             Text(stringResource(R.string.settings_title), fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 4.dp))
         }
 
-        SectionLabel(R.string.settings_appearance)
-        SettingsRow(title = stringResource(R.string.colors_title), onClick = onOpenColors) {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-        }
+        ReminderSection(reminder, onReminderChange)
 
         if (AppLanguage.supported) {
             SectionLabel(R.string.settings_language)
@@ -74,6 +74,11 @@ fun SettingsScreen(
                     ) { Text(label) }
                 }
             }
+        }
+
+        SectionLabel(R.string.settings_appearance)
+        SettingsRow(title = stringResource(R.string.colors_title), onClick = onOpenColors) {
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
         }
     }
 }

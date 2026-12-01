@@ -25,6 +25,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.danielbolivar.learnjapanese.audio.SentencePlayer
+import io.github.danielbolivar.learnjapanese.reminder.DailyReminder
+import io.github.danielbolivar.learnjapanese.reminder.ReminderSettings
 import io.github.danielbolivar.learnjapanese.ui.AppLanguage
 import io.github.danielbolivar.learnjapanese.ui.ColorsScreen
 import io.github.danielbolivar.learnjapanese.ui.HomeScreen
@@ -98,7 +100,15 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
             Page.Settings -> {
                 BackHandler { page = Page.None }
                 var language by remember { mutableStateOf(AppLanguage.current(context)) }
+                val reminders = remember { ReminderSettings(context) }
+                var reminder by remember { mutableStateOf(reminders.get()) }
                 SettingsScreen(
+                    reminder = reminder,
+                    onReminderChange = {
+                        reminder = it
+                        reminders.set(it)
+                        DailyReminder.schedule(context)
+                    },
                     language = language,
                     onLanguageChange = { language = it; AppLanguage.set(context, it) },
                     onOpenColors = { page = Page.Colors },

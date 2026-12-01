@@ -35,6 +35,16 @@
     <string name="settings_appearance">APARIENCIA</string>
     <string name="settings_language">IDIOMA</string>
     <string name="language_system">Automático</string>
+    <string name="settings_reminder">RECORDATORIO</string>
+    <string name="reminder_switch">Recordatorio diario</string>
+    <string name="reminder_detail">Solo los días que aún no has estudiado</string>
+    <string name="reminder_time">Hora</string>
+    <string name="reminder_channel">Recordatorio diario</string>
+    <string name="reminder_title">¿Unos minutos de japonés?</string>
+    <string name="reminder_text">La lección de hoy te espera cuando quieras.</string>
+    <string name="action_ok">Aceptar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="reminder_permission_denied">Las notificaciones de la app están apagadas. Actívalas en los ajustes del teléfono.</string>
     <plurals name="home_words_heard">
         <item quantity="one">%d palabra</item>
         <item quantity="many">%d palabras</item>
