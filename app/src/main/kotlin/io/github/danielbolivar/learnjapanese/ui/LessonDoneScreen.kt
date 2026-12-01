@@ -66,6 +66,7 @@ fun LessonDoneScreen(
                     WordChips(nowKnown)
                 }
             }
+            state.today?.let { today -> StreakSummary(today, modifier = Modifier.padding(top = 8.dp)) }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 8.dp)) {
