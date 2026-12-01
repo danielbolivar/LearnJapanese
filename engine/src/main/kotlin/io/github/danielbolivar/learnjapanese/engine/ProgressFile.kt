@@ -8,21 +8,23 @@ import java.time.format.DateTimeParseException
 data class ProgressData(
     val answers: List<AnswerRecord>,
     val finishedLessons: List<FinishedLesson> = emptyList(),
+    val exerciseResults: List<ExerciseResult> = emptyList(),
 )
 
 /**
  * The learner's progress as a plain text file, for export and import: a header line, then one
  * tab-separated line per answer and per finished lesson. Word memory is rebuilt from the answers, so
- * it is not in the file. Version 1 files (answers only) still import.
+ * it is not in the file. Version 1 files (answers only) and 2 (no exercises) still import.
  *
  * ```
- * learnjapanese-progress	2
+ * learnjapanese-progress	3
  * answer	1796115600000	kore-wa	Understood
  * lesson	1796115900000	2026-12-01
+ * exercise	1796115700000	kore-wa	これ	FillGap	right
  * ```
  */
 object ProgressFile {
-    const val VERSION = 2
+    const val VERSION = 3
     private const val MAGIC = "learnjapanese-progress"
 
     fun encode(data: ProgressData): String = buildString {
@@ -32,6 +34,10 @@ object ProgressFile {
         }
         for (l in data.finishedLessons) {
             append("lesson\t").append(l.at.toEpochMilli()).append('\t').append(l.date).append('\n')
+        }
+        for (e in data.exerciseResults) {
+            append("exercise\t").append(e.at.toEpochMilli()).append('\t').append(e.sentenceId.value).append('\t')
+                .append(e.wordId.value).append('\t').append(e.kind.name).append('\t').append(if (e.right) "right" else "wrong").append('\n')
         }
     }
 
@@ -45,6 +51,7 @@ object ProgressFile {
         if (version < 1) throw InvalidProgressFile("unknown version $version")
         val answers = mutableListOf<AnswerRecord>()
         val lessons = mutableListOf<FinishedLesson>()
+        val exercises = mutableListOf<ExerciseResult>()
         lines.drop(1).forEachIndexed { i, line ->
             val f = line.split('\t')
             val lineNumber = i + 2
@@ -65,10 +72,21 @@ object ProgressFile {
                     }
                     lessons += FinishedLesson(at, date)
                 }
-                else -> throw InvalidProgressFile("line $lineNumber is not an answer or a lesson")
+                f[0] == "exercise" && f.size == 6 && version >= 3 -> {
+                    at ?: throw InvalidProgressFile("line $lineNumber has a bad time")
+                    if (f[2].isBlank() || f[3].isBlank()) throw InvalidProgressFile("line $lineNumber has no sentence or word")
+                    val kind = ExerciseKind.entries.firstOrNull { it.name == f[4] } ?: throw InvalidProgressFile("line $lineNumber has a bad exercise")
+                    val right = when (f[5]) {
+                        "right" -> true
+                        "wrong" -> false
+                        else -> throw InvalidProgressFile("line $lineNumber has a bad result")
+                    }
+                    exercises += ExerciseResult(kind, SentenceId(f[2]), WordId(f[3]), right, at)
+                }
+                else -> throw InvalidProgressFile("line $lineNumber is not an answer, a lesson or an exercise")
             }
         }
-        return ProgressData(answers, lessons)
+        return ProgressData(answers, lessons, exercises)
     }
 }
 

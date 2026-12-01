@@ -144,7 +144,14 @@ If the learner fails an exercise, the word drops one step next time and comes ba
 
 ### Distractors
 
-Wrong options come from words the learner has already heard, close in frequency rank, never with the same meaning or the same reading as the right answer, and where possible of the same kind (a verb among verbs). For Build it, distractor tiles are words of the same kind that make the sentence wrong, chosen from heard words. No AI is needed at runtime; all of this is a rule in the engine over the content bundle.
+Wrong options must be plausible, or the exercise is solved by elimination and teaches nothing (the owner noticed this in other apps). The rule, in order:
+
+1. **Same word class** as the right answer: a verb among verbs, a noun among nouns, a particle among particles (UniDic part of speech from the content bundle; guessed from the spelling for older bundles).
+2. **Words the learner has already heard**, so every option is familiar and could be confused.
+3. **Similar length when said**, so the option's length gives nothing away.
+4. **Closest in frequency rank.**
+
+Never one with the same meaning or reading as the right answer. For the meaning check, the wrong translations come from sentences that share the most words with the one heard (they sound alike), then the closest in length. For Build it, the extra tiles follow the same rule. Everything runs in the engine over the bundle; no AI at runtime.
 
 ### What we are not doing, and why
 

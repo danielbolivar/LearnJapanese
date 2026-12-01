@@ -68,7 +68,7 @@ class ProgressFileTest {
 
     @Test
     fun `a file from a newer app version says so`() {
-        val error = assertFailsWith<InvalidProgressFile> { ProgressFile.decode("learnjapanese-progress\t3\n") }
+        val error = assertFailsWith<InvalidProgressFile> { ProgressFile.decode("learnjapanese-progress\t4\n") }
         assertTrue(error.newerVersion)
     }
 

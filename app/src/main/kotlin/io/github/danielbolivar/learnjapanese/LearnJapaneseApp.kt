@@ -4,6 +4,7 @@ import android.app.Application
 import android.os.SystemClock
 import io.github.danielbolivar.learnjapanese.data.ContentBundle
 import io.github.danielbolivar.learnjapanese.data.DeviceLearnerStore
+import io.github.danielbolivar.learnjapanese.engine.ExerciseKind
 import io.github.danielbolivar.learnjapanese.engine.LearningEngine
 import io.github.danielbolivar.learnjapanese.reminder.DailyReminder
 import io.github.danielbolivar.learnjapanese.ui.ThemeSettings
@@ -63,7 +64,12 @@ class LearnJapaneseApp : Application() {
         // Also covers settings restored from a backup on a new phone.
         DailyReminder.schedule(this)
         engine = scope.async {
-            LearningEngine(ContentBundle.load(this@LearnJapaneseApp), learnerStore, zone = ZoneId.systemDefault())
+            LearningEngine(
+                ContentBundle.load(this@LearnJapaneseApp),
+                learnerStore,
+                zone = ZoneId.systemDefault(),
+                exerciseKinds = setOf(ExerciseKind.MeaningPick, ExerciseKind.FillGap),
+            )
         }
     }
 

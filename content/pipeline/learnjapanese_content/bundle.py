@@ -19,7 +19,8 @@ CREATE TABLE word (
     meaning_en TEXT NOT NULL,
     meaning_es TEXT NOT NULL,
     freq_rank INTEGER NOT NULL,        -- rank in the spoken frequency list
-    freq_share REAL NOT NULL           -- share of spoken tokens this word covers (for coverage)
+    freq_share REAL NOT NULL,          -- share of spoken tokens this word covers (for coverage)
+    pos TEXT NOT NULL DEFAULT ''       -- UniDic part of speech (e.g. 名詞-普通名詞-一般), for plausible exercise options
 );
 CREATE TABLE sentence (
     id TEXT PRIMARY KEY,
@@ -63,6 +64,7 @@ class BundleWord:
     meaning_es: str
     freq_rank: int
     freq_share: float
+    pos: str = ""
 
 
 @dataclass(frozen=True)
@@ -126,8 +128,8 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
         db.execute("INSERT INTO entry VALUES (?, ?, ?, ?, ?, ?, ?)",
                    (e.id, e.headword, e.reading, e.gloss_en, e.gloss_es, e.gloss_es_source, e.audio))
     for w in bundle.words:
-        db.execute("INSERT INTO word VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                   (w.id, w.path_index, w.display, w.reading, w.meaning_en, w.meaning_es, w.freq_rank, w.freq_share))
+        db.execute("INSERT INTO word VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                   (w.id, w.path_index, w.display, w.reading, w.meaning_en, w.meaning_es, w.freq_rank, w.freq_share, w.pos))
     for position, s in enumerate(bundle.sentences):
         db.execute("INSERT INTO sentence VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                    (s.id, position, s.slot, s.japanese, s.translation_en, s.translation_es, s.audio, s.audio_slow))
@@ -145,7 +147,7 @@ def read_bundle(path: Path) -> Bundle:
     db = sqlite3.connect(path / "content.db")
     try:
         words = [BundleWord(*row) for row in db.execute(
-            "SELECT id, rank, lemma, reading, meaning_en, meaning_es, freq_rank, freq_share FROM word ORDER BY rank")]
+            "SELECT id, rank, lemma, reading, meaning_en, meaning_es, freq_rank, freq_share, pos FROM word ORDER BY rank")]
         tokens: dict[str, list[BundleToken]] = {}
         for sid, surface, reading, word_id, entry_id in db.execute(
                 "SELECT sentence_id, surface, reading, word_id, entry_id FROM token ORDER BY sentence_id, position"):
