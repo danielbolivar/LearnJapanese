@@ -111,7 +111,7 @@ These apply to the fixture now and to the real content pipeline later.
 | #9 | Coverage, progress and path | M3 | Done: coverage on Home, Progress screen with known words, streak history and the path (any stop can be started) |
 | #10 | Dictionary | M4 | In review: tap a revealed word for reading, meaning, known status and audio; JMdict entries in the bundle |
 | #12 | Placement test | M4 | |
-| #11 | Repeat out loud | M5 | In progress: hidden speech test (long-press the Settings title) to check offline Japanese on the owner's phone |
+| #11 | Repeat out loud | M5 | In progress: speech test shipped (long-press the Settings title); Repeat at the end of each lesson with on-device recognition, verdict and "I can't speak now"; waiting on the owner's phone test |
 | #14 | Full content: 2,000 words | M6 | |
 | #15 | Podcast mode | M6 | |
 | #16 | Daily reminder | M7 | Done: off by default, set in Settings; "today done" = any answer today until #8 lands |

@@ -128,7 +128,7 @@ fun LessonScreen(
 
 /** Lesson progress as stations on a line: done, here, still ahead. */
 @Composable
-private fun Stations(count: Int, current: Int, description: String, modifier: Modifier = Modifier) {
+internal fun Stations(count: Int, current: Int, description: String, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     Canvas(modifier.height(24.dp).semantics { contentDescription = description }) {
         if (count == 0) return@Canvas
@@ -196,7 +196,7 @@ private fun Char.isKanji() = this in '一'..'鿿' || this in '㐀'..'䶿' || thi
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Furigana(tokens: List<Token>, highlight: (Token) -> Boolean, onTap: (Token) -> Unit) {
+internal fun Furigana(tokens: List<Token>, highlight: (Token) -> Boolean, onTap: (Token) -> Unit = {}) {
     val colors = MaterialTheme.colorScheme
     FlowRow(verticalArrangement = Arrangement.Bottom) {
         tokens.forEach { token ->

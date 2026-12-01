@@ -39,10 +39,13 @@ import io.github.danielbolivar.learnjapanese.ui.LessonDoneScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
 import io.github.danielbolivar.learnjapanese.ui.ProgressSection
+import io.github.danielbolivar.learnjapanese.ui.RepeatScreen
 import io.github.danielbolivar.learnjapanese.ui.ProgressScreen
 import io.github.danielbolivar.learnjapanese.ui.Screen
 import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
 import io.github.danielbolivar.learnjapanese.ui.SpeechTestScreen
+import io.github.danielbolivar.learnjapanese.speech.JapaneseSpeech
+import io.github.danielbolivar.learnjapanese.speech.SpeechAvailability
 import io.github.danielbolivar.learnjapanese.update.AppUpdater
 
 class MainActivity : ComponentActivity() {
@@ -162,6 +165,30 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 lookup?.let { found ->
                     DictionarySheet(found, onPlay = { player.play(it) }, onDismiss = model::closeLookup)
                 }
+            }
+            is Screen.Repeat -> {
+                val speech = remember { JapaneseSpeech(context) }
+                var availability by remember { mutableStateOf<SpeechAvailability?>(null) }
+                LaunchedEffect(Unit) {
+                    availability = speech.availability().also {
+                        // Japanese is downloadable but missing: ask for it now, so the next lesson can listen.
+                        if (it == SpeechAvailability.NeedsDownload) speech.downloadJapanese()
+                    }
+                }
+                // Each sentence plays once more before the learner says it.
+                LaunchedEffect(s.sentence.id) { player.play(s.sentence.audio) }
+                BackHandler { player.stop(); model.goHome() }
+                RepeatScreen(
+                    state = s,
+                    speech = speech,
+                    availability = availability,
+                    score = model::scoreRepeat,
+                    onPlay = { player.play(s.sentence.audio) },
+                    onNext = { player.stop(); model.nextRepeat() },
+                    onCantSpeak = { player.stop(); model.cantSpeakNow() },
+                    onClose = { player.stop(); model.goHome() },
+                    modifier = modifier,
+                )
             }
             is Screen.ProgressPage -> {
                 BackHandler { model.goHome() }

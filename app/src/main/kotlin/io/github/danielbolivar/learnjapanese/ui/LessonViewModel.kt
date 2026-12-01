@@ -8,6 +8,8 @@ import io.github.danielbolivar.learnjapanese.engine.LessonItem
 import io.github.danielbolivar.learnjapanese.engine.ItemKind
 import io.github.danielbolivar.learnjapanese.engine.Path
 import io.github.danielbolivar.learnjapanese.engine.Progress
+import io.github.danielbolivar.learnjapanese.engine.RepeatScore
+import io.github.danielbolivar.learnjapanese.engine.Sentence
 import io.github.danielbolivar.learnjapanese.engine.Token
 import io.github.danielbolivar.learnjapanese.engine.WordLookup
 import io.github.danielbolivar.learnjapanese.engine.Word
@@ -32,11 +34,17 @@ sealed interface Screen {
         val progress: Progress? = null,
         /** Streak and whether today is done; null while loading. */
         val today: Today? = null,
+        /** Sentences of the next lesson to say out loud at its end. */
+        val repeats: List<Sentence> = emptyList(),
     ) : Screen {
         val allDone: Boolean get() = preview?.isEmpty() == true
     }
     data class Lesson(val items: List<LessonItem>, val index: Int, val revealed: Boolean) : Screen {
         val item: LessonItem get() = items[index]
+    }
+    /** The end of a lesson: say a few of its sentences out loud. Practice only; it can always be skipped. */
+    data class Repeat(val sentences: List<Sentence>, val index: Int, val lessonItems: List<LessonItem>) : Screen {
+        val sentence: Sentence get() = sentences[index]
     }
     /** Coverage, known words, streak history and the path; null fields while loading. */
     data class ProgressPage(
@@ -63,6 +71,9 @@ class LessonViewModel(
     private val _screen = MutableStateFlow<Screen>(Screen.Home())
     val screen: StateFlow<Screen> = _screen.asStateFlow()
 
+    /** The sentences the current lesson ends with, to repeat out loud. */
+    private var repeats: List<Sentence> = emptyList()
+
     private val _lookup = MutableStateFlow<WordLookup?>(null)
 
     /** The word open in the dictionary sheet, if any. */
@@ -87,14 +98,16 @@ class LessonViewModel(
                 e.nextLesson(now()) to e.progress()
             }
             val today = withContext(Dispatchers.IO) { engine.await().today(now(), ZoneId.systemDefault()) }
-            if (_screen.value is Screen.Home) _screen.value = Screen.Home(preview = lesson.items, progress = progress, today = today)
+            if (_screen.value is Screen.Home) {
+                _screen.value = Screen.Home(preview = lesson.items, progress = progress, today = today, repeats = lesson.repeats)
+            }
         }
     }
 
     fun startLesson() {
         val home = _screen.value as? Screen.Home ?: return
         val items = home.preview ?: return
-        begin(items)
+        begin(items, home.repeats)
     }
 
     /** From the end-of-lesson screen straight into the next lesson; Home if there is nothing left. */
@@ -112,7 +125,7 @@ class LessonViewModel(
                 val today = withContext(Dispatchers.IO) { engine.await().today(now(), ZoneId.systemDefault()) }
                 _screen.value = Screen.Home(preview = lesson.items, progress = progress, today = today)
             } else {
-                begin(lesson.items)
+                begin(lesson.items, lesson.repeats)
             }
         }
     }
@@ -136,12 +149,13 @@ class LessonViewModel(
         viewModelScope.launch {
             saving?.join()
             val lesson = withContext(Dispatchers.IO) { engine.await().lessonAt(index, now()) }
-            if (_screen.value is Screen.ProgressPage) begin(lesson.items)
+            if (_screen.value is Screen.ProgressPage) begin(lesson.items, lesson.repeats)
         }
     }
 
-    private fun begin(items: List<LessonItem>) {
+    private fun begin(items: List<LessonItem>, repeats: List<Sentence>) {
         if (items.isEmpty()) return
+        this.repeats = repeats
         val previous = saving
         knownAtStart = viewModelScope.async(Dispatchers.IO) {
             previous?.join()
@@ -171,12 +185,34 @@ class LessonViewModel(
         if (next < lesson.items.size) {
             _screen.value = lesson.copy(index = next, revealed = false)
         } else {
-            finished(lesson.items, at)
+            // The lesson counts as finished once every sentence is answered: Repeat is never a gate,
+            // so leaving during it keeps the day done.
+            finishing = saveFinish(at)
+            if (repeats.isNotEmpty()) {
+                _screen.value = Screen.Repeat(repeats, index = 0, lessonItems = lesson.items)
+            } else {
+                showDone(lesson.items)
+            }
         }
     }
 
-    /** Saves the finished lesson after its answers, then shows the words now known and the streak it leads to. */
-    private fun finished(items: List<LessonItem>, at: Instant) {
+    /** The finished lesson being saved, after its answers. */
+    private var finishing: Job? = null
+
+    /** Saves the lesson as finished at [at], after its answers. */
+    private fun saveFinish(at: Instant): Job {
+        val zone = ZoneId.systemDefault()
+        val previous = saving
+        val job = viewModelScope.launch(Dispatchers.IO) {
+            previous?.join()
+            engine.await().finishLesson(at, zone)
+        }
+        saving = job
+        return job
+    }
+
+    /** Shows the end of the lesson, then the words now known and the streak, once the lesson is saved. */
+    private fun showDone(items: List<LessonItem>) {
         val done = Screen.LessonDone(
             newWords = items.filter { it.kind == ItemKind.New }.map { it.word },
             reviews = items.count { it.kind == ItemKind.Review },
@@ -184,14 +220,9 @@ class LessonViewModel(
         _screen.value = done
         val before = knownAtStart
         val zone = ZoneId.systemDefault()
-        val previous = saving
-        val finishing = viewModelScope.launch(Dispatchers.IO) {
-            previous?.join()
-            engine.await().finishLesson(at, zone)
-        }
-        saving = finishing
+        val saved = finishing
         viewModelScope.launch {
-            finishing.join()
+            saved?.join()
             val (nowKnown, today) = withContext(Dispatchers.IO) {
                 val e = engine.await()
                 val known = e.knownWords() - (before?.await() ?: emptySet())
@@ -201,6 +232,23 @@ class LessonViewModel(
             if (_screen.value == done) _screen.value = done.copy(nowKnown = nowKnown, today = today)
         }
     }
+
+    /** On to the next sentence to repeat, whether or not the learner said this one. */
+    fun nextRepeat() {
+        val repeat = _screen.value as? Screen.Repeat ?: return
+        val next = repeat.index + 1
+        if (next < repeat.sentences.size) _screen.value = repeat.copy(index = next) else showDone(repeat.lessonItems)
+    }
+
+    /** The learner can't speak right now: the lesson ends without the remaining Repeat sentences. */
+    fun cantSpeakNow() {
+        val repeat = _screen.value as? Screen.Repeat ?: return
+        showDone(repeat.lessonItems)
+    }
+
+    /** How close a Repeat attempt was; [transcripts] are the recognizer's alternatives. */
+    suspend fun scoreRepeat(sentence: Sentence, transcripts: List<String>): RepeatScore =
+        withContext(Dispatchers.Default) { engine.await().scoreRepeat(sentence.id, transcripts) }
 
     /** Opens the dictionary sheet for a tapped word of the revealed sentence. */
     fun lookUp(token: Token) {

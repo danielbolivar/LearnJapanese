@@ -65,6 +65,33 @@ class LearningEngineTest {
     }
 
     @Test
+    fun `a lesson ends by repeating the last three sentences the learner just heard`() {
+        val lesson = LearningEngine(content, InMemoryLearnerStore()).nextLesson(day1)
+
+        assertEquals(listOf("s-kore", "s-kore-wa", "s-kore-wa-mizu"), lesson.repeats.map { it.id.value })
+    }
+
+    @Test
+    fun `a short lesson repeats every sentence it has, and an empty one has nothing to repeat`() {
+        val short = LearningEngine(content, InMemoryLearnerStore(), maxNewWordsPerLesson = 2).nextLesson(day1)
+        assertEquals(listOf("s-hai", "s-kore"), short.repeats.map { it.id.value })
+
+        val store = InMemoryLearnerStore()
+        content.sentences().forEach { store.append(AnswerRecord(it.id, Answer.Understood, day1)) }
+        assertEquals(emptyList(), LearningEngine(content, store).nextLesson(day1).repeats)
+    }
+
+    @Test
+    fun `when the learner can't speak now the rest of the lesson goes on without Repeat`() {
+        val lesson = LearningEngine(content, InMemoryLearnerStore()).nextLesson(day1)
+
+        val withoutSpeaking = lesson.cantSpeakNow()
+
+        assertEquals(emptyList(), withoutSpeaking.repeats)
+        assertEquals(lesson.items, withoutSpeaking.items)
+    }
+
+    @Test
     fun `progress counts the words heard in answered sentences out of all course words`() {
         val engine = LearningEngine(content, InMemoryLearnerStore())
         assertEquals(Progress(wordsHeard = 0, courseWords = 4), engine.progress())

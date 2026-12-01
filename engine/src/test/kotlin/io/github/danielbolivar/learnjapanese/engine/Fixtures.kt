@@ -22,6 +22,20 @@ fun sentence(id: String, vararg lemmas: String?) = Sentence(
     slowAudio = "$id.slow.opus",
 )
 
+/** A sentence built from explicit tokens, for tests that care about surfaces and readings. */
+fun sentence(id: String, tokens: List<Token>) = Sentence(
+    id = SentenceId(id),
+    japanese = tokens.joinToString("") { it.surface },
+    tokens = tokens,
+    translations = mapOf("en" to id, "es" to id),
+    audio = "$id.opus",
+    slowAudio = "$id.slow.opus",
+)
+
+/** A token of the frequency list (its lemma is its surface); `wordId = null` for punctuation and other non-words. */
+fun token(surface: String, reading: String, wordId: String? = surface) =
+    Token(surface = surface, reading = reading, wordId = wordId?.let(::WordId))
+
 /** Learner history kept in memory, standing in for the on-device store. */
 class InMemoryLearnerStore : LearnerStore {
     private val answers = mutableListOf<AnswerRecord>()

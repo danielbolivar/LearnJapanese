@@ -19,11 +19,23 @@ data class LessonItem(
     val kind: ItemKind = ItemKind.New,
 )
 
-/** Reviews first, then new words. */
-data class Lesson(val items: List<LessonItem>) {
+/**
+ * Reviews first, then new words, then [repeats]: sentences from those items to say out loud. Repeat is practice,
+ * never a gate: the lesson is finished whether or not the learner repeats anything.
+ */
+data class Lesson(
+    val items: List<LessonItem>,
+    val repeats: List<Sentence> = items.takeLast(REPEATS_PER_LESSON).map { it.sentence },
+) {
     val newWords: List<Word> get() = items.filter { it.kind == ItemKind.New }.map { it.word }
     val reviews: Int get() = items.count { it.kind == ItemKind.Review }
+
+    /** The learner can't speak right now: the rest of the lesson goes on without Repeat. */
+    fun cantSpeakNow(): Lesson = copy(repeats = emptyList())
 }
+
+/** How many sentences a lesson ends with to repeat out loud. */
+const val REPEATS_PER_LESSON = 3
 
 /**
  * How far the learner has come: words already heard in an answered sentence and known words, out of the
@@ -55,6 +67,7 @@ class LearningEngine(
 ) {
     private val sentencesById by lazy { content.sentences().associateBy { it.id } }
     private val wordsById by lazy { content.words().associateBy { it.id } }
+    private val repeatScorer by lazy { RepeatScorer(content) }
     private val dictionary = Dictionary(content)
 
     fun nextLesson(at: Instant): Lesson {
@@ -99,6 +112,15 @@ class LearningEngine(
      * until it qualifies again.
      */
     fun knownWords(): Set<WordId> = replay().filterValues { it.known }.keys
+
+    /**
+     * How close a Repeat of [sentenceId] was. [transcripts] are the speech recognizer's alternatives as it wrote
+     * them; the best one counts, and none at all is Try again. Repeat is practice only: nothing is recorded.
+     */
+    fun scoreRepeat(sentenceId: SentenceId, transcripts: List<String>): RepeatScore {
+        val sentence = requireNotNull(sentencesById[sentenceId]) { "Unknown sentence $sentenceId" }
+        return repeatScorer.score(sentence, transcripts)
+    }
 
     /** The dictionary entry of a tapped token and where the learner stands with it; null for punctuation. */
     fun lookUp(token: Token): WordLookup? {

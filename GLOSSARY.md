@@ -25,6 +25,9 @@ _Avoid_: learned word, mastered word.
 **Repeat**: saying a sentence out loud after hearing it; the app checks how close it was. Practice, never a gate: if the learner can't speak right now, Repeat items are swapped for other kinds of practice for the rest of the lesson.
 _Avoid_: pronunciation test.
 
+**Repeat verdict**: how close a Repeat was, from what the phone heard: **Good**, **Close** or **Try again**. It comes with a score, the share of the sentence said right. Long vowels and particles count as right however they are spelled.
+_Avoid_: pass/fail, correct/wrong, grade.
+
 ## Structure
 
 **Lesson**: one unit of listening the learner starts and finishes. Its length depends on its content.
