@@ -17,7 +17,6 @@
     <string name="lesson_done_title">Lección terminada</string>
     <string name="action_back_home">Volver al inicio</string>
     <string name="action_start">Empezar</string>
-    <string name="action_colors">Colores</string>
     <string name="action_back">Volver</string>
     <string name="home_more_words">y %1$d más</string>
     <string name="colors_title">Colores</string>
@@ -33,6 +32,10 @@
     <string name="palette_violet">Violeta</string>
     <string name="lesson_heard_before">Ya la escuchaste</string>
     <string name="action_keep_going">Seguir</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_appearance">APARIENCIA</string>
+    <string name="settings_language">IDIOMA</string>
+    <string name="language_system">Automático</string>
     <plurals name="home_words_heard">
         <item quantity="one">%d palabra</item>
         <item quantity="many">%d palabras</item>
