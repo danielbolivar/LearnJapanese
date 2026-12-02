@@ -177,6 +177,11 @@
     <string name="anchor_after_work">When work is done</string>
     <string name="anchor_dinner">After dinner</string>
     <string name="anchor_before_bed">Before bed</string>
+    <string name="evening_switch">Evening review</string>
+    <string name="evening_detail">At %1$s, only if you already did a lesson today. Reviewing before sleep helps you remember.</string>
+    <string name="evening_channel">Evening review</string>
+    <string name="evening_title">A short review before bed?</string>
+    <string name="evening_text">A few minutes now help today\'s words stick.</string>
     <string name="streak_none">Start a streak today</string>
     <string name="streak_today_done">Today is done</string>
     <string name="streak_today_pending">Today is not done yet</string>

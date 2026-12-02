@@ -187,6 +187,11 @@
     <string name="anchor_after_work">Al terminar el trabajo</string>
     <string name="anchor_dinner">Después de cenar</string>
     <string name="anchor_before_bed">Antes de dormir</string>
+    <string name="evening_switch">Repaso de la noche</string>
+    <string name="evening_detail">A las %1$s, solo si hoy ya hiciste una lección. Repasar antes de dormir ayuda a recordar.</string>
+    <string name="evening_channel">Repaso de la noche</string>
+    <string name="evening_title">¿Un repaso corto antes de dormir?</string>
+    <string name="evening_text">Unos minutos ahora ayudan a que lo de hoy se quede.</string>
     <string name="streak_none">Empieza una racha hoy</string>
     <string name="streak_today_done">Hoy ya está hecho</string>
     <string name="streak_today_pending">Hoy todavía no</string>

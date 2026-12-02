@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import io.github.danielbolivar.learnjapanese.R
 import io.github.danielbolivar.learnjapanese.reminder.Anchor
+import io.github.danielbolivar.learnjapanese.reminder.EveningReview
 import io.github.danielbolivar.learnjapanese.reminder.Reminder
 import io.github.danielbolivar.learnjapanese.reminder.label
 import java.time.LocalTime
@@ -62,6 +63,24 @@ internal fun ReminderSection(reminder: Reminder, onChange: (Reminder) -> Unit) {
     var denied by remember { mutableStateOf(false) }
     var picking by rememberSaveable { mutableStateOf(false) }
     var anchoring by rememberSaveable { mutableStateOf(false) }
+    var evening by remember { mutableStateOf(EveningReview.isOn(context)) }
+    val eveningPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            EveningReview.set(context, true)
+            evening = true
+        }
+    }
+
+    fun setEvening(on: Boolean) {
+        val needsPermission = on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        if (needsPermission) {
+            eveningPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            EveningReview.set(context, on)
+            evening = on
+        }
+    }
 
     fun turnOn() {
         onChange(current.copy(enabled = true))
@@ -115,6 +134,13 @@ internal fun ReminderSection(reminder: Reminder, onChange: (Reminder) -> Unit) {
             SettingsRow(title = stringResource(R.string.reminder_time), onClick = { picking = true }) {
                 Text(formatTime(reminder.time), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             }
+        }
+        SettingsRow(
+            title = stringResource(R.string.evening_switch),
+            detail = stringResource(R.string.evening_detail, formatTime(EveningReview.TIME)),
+            onClick = { setEvening(!evening) },
+        ) {
+            Switch(checked = evening, onCheckedChange = ::setEvening, modifier = Modifier.padding(start = 12.dp))
         }
     }
 

@@ -97,6 +97,7 @@ class ReminderReceiver : BroadcastReceiver() {
 class ReminderRescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         DailyReminder.schedule(context.applicationContext)
+        EveningReview.schedule(context.applicationContext)
     }
 }
 
