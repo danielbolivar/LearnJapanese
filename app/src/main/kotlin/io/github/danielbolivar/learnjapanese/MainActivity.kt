@@ -247,7 +247,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 // Each sentence plays on its own, before any text is shown; Build it and Say it play it only
                 // once answered, since hearing it first would give the answer away.
                 LaunchedEffect(s.item.sentence.id, s.index, s.revealed) {
-                    if (s.revealed == produce) player.play(s.item.sentence.audio)
+                    if (s.revealed == produce) player.play(s.item.sentence.audio, pace = s.item.pace)
                 }
                 val speech = remember { JapaneseSpeech(context) }
                 var availability by remember { mutableStateOf<SpeechAvailability?>(null) }
@@ -255,7 +255,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 BackHandler { player.stop(); model.goHome() }
                 LessonScreen(
                     state = s,
-                    onReplay = { player.play(s.item.sentence.audio) },
+                    onReplay = { player.play(s.item.sentence.audio, pace = s.item.pace) },
                     onSlow = { player.play(s.item.sentence.slowAudio, slow = true) },
                     onPick = model::pick,
                     onNext = model::next,

@@ -25,6 +25,8 @@ data class LessonItem(
     val exercise: ExerciseKind? = null,
     /** A recent mistake relived: the same sentence and exercise that went wrong. */
     val relive: Boolean = false,
+    /** Playback speed for [sentence]'s audio: 1 as recorded (slower than natural), more as its words grow strong. */
+    val pace: Float = 1f,
 )
 
 /**
@@ -125,7 +127,20 @@ class LearningEngine(
             heard += word.id
             newWords++
         }
-        return Lesson((if (exerciseKinds.isEmpty()) items else withExercises(items, memory, used)) + again)
+        val lesson = (if (exerciseKinds.isEmpty()) items else withExercises(items, memory, used)) + again
+        return Lesson(lesson.map { it.copy(pace = paceFor(it, memory)) })
+    }
+
+    /**
+     * The native-speed ladder: a sentence whose words are all strong plays faster, up to just under natural
+     * speed ([Pace]). New words, checks, relived mistakes and words that just went wrong stay at recorded pace.
+     */
+    private fun paceFor(item: LessonItem, memory: Map<WordId, WordState>): Float {
+        if (item.kind != ItemKind.Review || item.relive) return 1f
+        if (memory[item.word.id]?.failedLast != false) return 1f
+        val weakest = item.sentence.wordIds.filter { it in wordsById }
+            .minOfOrNull { memory[it]?.memory?.stability ?: 0.0 } ?: return 1f
+        return Pace.forStability(weakest)
     }
 
     /**
@@ -510,3 +525,22 @@ private class WordState(private val needsProduction: Boolean) {
 }
 
 private fun daysBetween(from: Instant, to: Instant): Double = Duration.between(from, to).toMillis() / 86_400_000.0
+
+/**
+ * Steps of the native-speed ladder. Sentences are recorded at about 0.8x natural speed (audio rules in the plan),
+ * so 1.25 would be natural speed; the top step stays just under it so sentences never stop being clear (the
+ * owner's rule). Adaptation to faster speech: Dupoux & Green 1997; Adank & Janse 2009.
+ */
+object Pace {
+    /** Weakest word's FSRS stability (days) at which each faster step starts. */
+    const val STEP_1_DAYS = 7.0
+    const val STEP_2_DAYS = 30.0
+    const val STEP_1 = 1.1f
+    const val STEP_2 = 1.2f
+
+    fun forStability(days: Double): Float = when {
+        days >= STEP_2_DAYS -> STEP_2
+        days >= STEP_1_DAYS -> STEP_1
+        else -> 1f
+    }
+}

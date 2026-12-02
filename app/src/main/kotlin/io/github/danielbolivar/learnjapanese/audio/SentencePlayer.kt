@@ -11,11 +11,14 @@ class SentencePlayer(context: Context) {
     private val player = ExoPlayer.Builder(context).build()
     private val packs = (context.applicationContext as LearnJapaneseApp).audioPacks
 
-    /** Plays at normal speed, or slowed down further (pitch kept) for the Slow button. */
-    fun play(audioFile: String, slow: Boolean = false) {
+    /**
+     * Plays at [pace] (1 as recorded; faster for sentences of strong words), or slowed down further for the Slow
+     * button. Pitch is kept either way.
+     */
+    fun play(audioFile: String, slow: Boolean = false, pace: Float = 1f) {
         // Not downloaded yet: stay silent rather than fail; Home shows the download.
         val uri = packs.uri(audioFile) ?: return player.stop()
-        player.playbackParameters = PlaybackParameters(if (slow) SLOW_SPEED else 1f)
+        player.playbackParameters = PlaybackParameters(if (slow) SLOW_SPEED else pace)
         player.setMediaItem(MediaItem.fromUri(uri))
         player.prepare()
         player.seekTo(0)
