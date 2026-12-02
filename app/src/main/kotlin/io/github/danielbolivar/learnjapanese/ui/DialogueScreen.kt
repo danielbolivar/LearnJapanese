@@ -89,10 +89,14 @@ fun DialogueScreen(
         step += 1
     }
     LaunchedEffect(dialogue.id, run, step) {
-        when {
-            line == null -> if (!finished) { finished = true; onFinished() }
+        if (line == null) {
+            if (!finished) {
+                finished = true
+                onFinished()
+            }
+        } else if (!yourTurn) {
             // The app's lines play and move on by themselves.
-            !yourTurn -> play(line.audio) { advance() }
+            play(line.audio) { advance() }
         }
     }
     fun reveal() {

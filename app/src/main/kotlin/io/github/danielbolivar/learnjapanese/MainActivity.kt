@@ -61,6 +61,8 @@ import io.github.danielbolivar.learnjapanese.ui.PodcastScreen
 import io.github.danielbolivar.learnjapanese.ui.EpisodeQuizScreen
 import io.github.danielbolivar.learnjapanese.ui.EpisodeScreen
 import io.github.danielbolivar.learnjapanese.ui.DialogueScreen
+import io.github.danielbolivar.learnjapanese.ui.ReadingScreen
+import io.github.danielbolivar.learnjapanese.engine.ReadingItem
 import io.github.danielbolivar.learnjapanese.ui.HandsFreeScreen
 import io.github.danielbolivar.learnjapanese.handsfree.HandsFree
 import io.github.danielbolivar.learnjapanese.engine.Episode
@@ -143,6 +145,8 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     var handsFree by remember { mutableStateOf<Episode?>(null) }
     var handsFreeOpen by rememberSaveable { mutableStateOf(false) }
     var handsFreeLoading by remember { mutableStateOf(false) }
+    // The reading practice session showing, if any.
+    var reading by remember { mutableStateOf<List<ReadingItem>?>(null) }
     val scope = rememberCoroutineScope()
 
     Scaffold { padding ->
@@ -154,7 +158,12 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 val openStatus = episodes?.firstOrNull { it.episode.id.value == episodeId }
                 val open = openStatus?.episode
                 val session = handsFree
-                if (handsFreeOpen && session != null) {
+                val readingItems = reading
+                if (readingItems != null) {
+                    val close = { player.stop(); reading = null }
+                    BackHandler(onBack = close)
+                    ReadingScreen(readingItems, onPlay = { player.play(it) }, onBack = close, modifier = modifier)
+                } else if (handsFreeOpen && session != null) {
                     val state by podcast.state.collectAsStateWithLifecycle()
                     BackHandler { handsFreeOpen = false }
                     HandsFreeScreen(
@@ -233,6 +242,14 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                         onBack = { page = Page.None; model.goHome() },
                         modifier = modifier,
                         handsFreeLoading = handsFreeLoading,
+                        onReading = {
+                            player.stop()
+                            scope.launch {
+                                val items = model.readingItems(language)
+                                if (items.isEmpty()) Toast.makeText(context, R.string.reading_empty, Toast.LENGTH_LONG).show()
+                                else reading = items
+                            }
+                        },
                         onHandsFree = {
                             player.stop()
                             handsFreeLoading = true

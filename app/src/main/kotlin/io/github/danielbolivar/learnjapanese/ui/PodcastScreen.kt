@@ -93,6 +93,7 @@ fun PodcastScreen(
     modifier: Modifier = Modifier,
     onHandsFree: () -> Unit = {},
     handsFreeLoading: Boolean = false,
+    onReading: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     Column(modifier.fillMaxSize().padding(horizontal = 22.dp)) {
@@ -109,7 +110,14 @@ fun PodcastScreen(
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 32.dp)) {
             item(key = "hands-free") { HandsFreeCard(onHandsFree, handsFreeLoading) }
+            item(key = "reading") { ReadingCard(onReading) }
             val (dialogues, stories) = episodes.partition { it.episode.dialogue }
+            item(key = "stories") {
+                Column(Modifier.padding(top = 18.dp, bottom = 2.dp)) {
+                    Text(stringResource(R.string.podcast_stories), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.podcast_stories_detail), fontSize = 14.sp, color = colors.onSurfaceVariant)
+                }
+            }
             items(stories, key = { it.episode.id.value }) { status -> EpisodeRow(status, onOpen) }
             if (dialogues.isNotEmpty()) {
                 item(key = "dialogues") {
@@ -372,6 +380,31 @@ private fun QuizQuestion(
                     Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.podcast_quiz_right_answer), tint = colors.primary)
                 }
             }
+        }
+    }
+}
+
+/** Reading practice, for words already known by ear: kana first, kanji once a word is strong. */
+@Composable
+private fun ReadingCard(onStart: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 72.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(colors.surfaceContainer)
+            .clickable(role = Role.Button, onClick = onStart)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.reading_title), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.reading_detail), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
+        }
+        Spacer(Modifier.width(12.dp))
+        Box(Modifier.size(40.dp).background(colors.primary, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = colors.onPrimary)
         }
     }
 }

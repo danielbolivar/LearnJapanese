@@ -90,6 +90,7 @@ class LearningEngine(
     private val wordsById by lazy { content.words().associateBy { it.id } }
     private val repeatScorer by lazy { RepeatScorer(content) }
     private val dictionary = Dictionary(content)
+    private val readingPractice by lazy { ReadingPractice(content, dictionary) }
     private val conjugations = Conjugations(content, dictionary)
     private val exerciseMaker = ExerciseMaker(content)
 
@@ -479,6 +480,13 @@ class LearningEngine(
         return out
     }
 
+    /**
+     * A reading practice session of words the learner has met: kana while a word is young, kanji once it is strong.
+     * Meanings are in [language]. Empty until there are enough words to make options from.
+     */
+    fun readingItems(language: String, count: Int = READING_ITEMS, random: Random = Random.Default): List<ReadingItem> =
+        readingPractice.items(replay().mapValues { (_, m) -> m.memory?.stability }, wordsById, language, count, random)
+
     fun recordListeningCheck(check: ListeningCheck) = store.appendListeningCheck(check)
 
     fun listeningChecks(): List<ListeningCheck> = store.listeningChecks().sortedBy { it.at }
@@ -669,3 +677,6 @@ const val CHECK_IN_MIN_WORDS = 60
 
 /** How many sentences one hands-free review plays: about 5 minutes. A design choice. */
 const val HANDS_FREE_SENTENCES = 12
+
+/** Words in a reading practice session. A design choice: about two minutes. */
+const val READING_ITEMS = 10
