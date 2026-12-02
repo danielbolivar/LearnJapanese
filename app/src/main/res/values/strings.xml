@@ -252,6 +252,11 @@
     <string name="podcast_listen_again">Escuchar otra vez</string>
     <string name="podcast_quiz_done">Listo</string>
     <string name="podcast_quiz_right_answer">Respuesta correcta</string>
+    <string name="hands_free_title">Repaso manos libres</string>
+    <string name="hands_free_detail">Solo audio, para caminar. Unos 5 minutos con palabras que ya oíste.</string>
+    <string name="hands_free_how">Escucha la frase y di en voz alta lo que significa. Luego la oirás traducida y otra vez en japonés. Puedes apagar la pantalla.</string>
+    <string name="hands_free_progress">Frase %1$d de %2$d</string>
+    <string name="hands_free_empty">Aún no hay frases para repasar. Haz una lección primero.</string>
     <string name="podcast_title">Podcast</string>
     <string name="podcast_intro">Historias y diálogos cortos hechos con las palabras que ya aprendiste. Cada uno se abre cuando ya escuchaste el 95%% de sus palabras. Siguen sonando con la pantalla apagada.</string>
     <string name="podcast_minutes">Unos %1$d min</string>

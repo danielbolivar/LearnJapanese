@@ -1,6 +1,8 @@
 package io.github.danielbolivar.learnjapanese
 
 import android.os.Bundle
+import android.widget.Toast
+import androidx.compose.runtime.rememberCoroutineScope
 import android.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -45,6 +47,7 @@ import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
 import io.github.danielbolivar.learnjapanese.ui.untilNextLocalDay
 import java.time.ZonedDateTime
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import io.github.danielbolivar.learnjapanese.ui.PlacementOffer
 import io.github.danielbolivar.learnjapanese.ui.PlacementScreen
 import io.github.danielbolivar.learnjapanese.ui.WelcomeScreen
@@ -57,6 +60,9 @@ import io.github.danielbolivar.learnjapanese.ui.SourcesScreen
 import io.github.danielbolivar.learnjapanese.ui.PodcastScreen
 import io.github.danielbolivar.learnjapanese.ui.EpisodeQuizScreen
 import io.github.danielbolivar.learnjapanese.ui.EpisodeScreen
+import io.github.danielbolivar.learnjapanese.ui.HandsFreeScreen
+import io.github.danielbolivar.learnjapanese.handsfree.HandsFree
+import io.github.danielbolivar.learnjapanese.engine.Episode
 import io.github.danielbolivar.learnjapanese.ui.appLanguage
 import io.github.danielbolivar.learnjapanese.podcast.PodcastPlayer
 import io.github.danielbolivar.learnjapanese.engine.EpisodeStatus
@@ -132,6 +138,11 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     var episodeId by rememberSaveable { mutableStateOf<String?>(null) }
     // The episode whose listening questions are showing, after it played to the end.
     var quizEpisodeId by rememberSaveable { mutableStateOf<String?>(null) }
+    // The hands-free session being played, and whether its screen is open.
+    var handsFree by remember { mutableStateOf<Episode?>(null) }
+    var handsFreeOpen by rememberSaveable { mutableStateOf(false) }
+    var handsFreeLoading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     Scaffold { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
@@ -141,7 +152,22 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 LaunchedEffect(Unit) { episodes = model.episodes() }
                 val openStatus = episodes?.firstOrNull { it.episode.id.value == episodeId }
                 val open = openStatus?.episode
-                if (open != null && quizEpisodeId == open.id.value && open.questions.isNotEmpty()) {
+                val session = handsFree
+                if (handsFreeOpen && session != null) {
+                    val state by podcast.state.collectAsStateWithLifecycle()
+                    BackHandler { handsFreeOpen = false }
+                    HandsFreeScreen(
+                        session,
+                        state,
+                        onToggle = {
+                            if (state.episode == session.id) podcast.toggle()
+                            else podcast.play(session, context.getString(R.string.hands_free_title), onFinished = model::finishEpisode)
+                        },
+                        onNext = podcast::next,
+                        onBack = { handsFreeOpen = false },
+                        modifier = modifier,
+                    )
+                } else if (open != null && quizEpisodeId == open.id.value && open.questions.isNotEmpty()) {
                     BackHandler { quizEpisodeId = null; episodeId = null }
                     EpisodeQuizScreen(
                         open,
@@ -177,11 +203,31 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     )
                 } else {
                     BackHandler { page = Page.None; model.goHome() }
+                    val language = appLanguage()
                     PodcastScreen(
                         episodes,
                         onOpen = { player.stop(); episodeId = it.id.value },
                         onBack = { page = Page.None; model.goHome() },
                         modifier = modifier,
+                        handsFreeLoading = handsFreeLoading,
+                        onHandsFree = {
+                            player.stop()
+                            handsFreeLoading = true
+                            scope.launch {
+                                val sentences = model.handsFreeSentences()
+                                if (sentences.isEmpty()) {
+                                    Toast.makeText(context, R.string.hands_free_empty, Toast.LENGTH_LONG).show()
+                                } else {
+                                    val title = context.getString(R.string.hands_free_title)
+                                    val made = HandsFree.prepare(context, sentences, language, title)
+                                    handsFree = made
+                                    handsFreeOpen = true
+                                    // Finishing a hands-free review counts for the streak, like an episode.
+                                    podcast.play(made, title, onFinished = model::finishEpisode)
+                                }
+                                handsFreeLoading = false
+                            }
+                        },
                     )
                 }
                 return@Scaffold

@@ -529,6 +529,12 @@ class LessonViewModel(
     /** Podcast episodes with how much of each the learner can follow, easiest first. */
     suspend fun episodes(): List<EpisodeStatus> = withContext(Dispatchers.IO) { engine.await().episodes() }
 
+    /** Sentences for a hands-free review, due words first. */
+    suspend fun handsFreeSentences(): List<Sentence> = withContext(Dispatchers.IO) {
+        saving?.join()
+        engine.await().handsFreeSentences(now())
+    }
+
     /** An episode played to the end counts as a finished lesson for the streak. */
     fun finishEpisode() {
         val at = now()
