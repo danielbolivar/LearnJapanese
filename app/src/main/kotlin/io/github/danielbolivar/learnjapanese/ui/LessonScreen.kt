@@ -348,7 +348,7 @@ private fun Revealed(item: LessonItem, onLookUp: (Token) -> Unit) {
         Text(item.word.lemma, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
         Column(Modifier.padding(start = 14.dp)) {
             Text(
-                stringResource(if (item.kind == ItemKind.Review) R.string.lesson_heard_before else R.string.lesson_new_word).uppercase(),
+                stringResource(if (item.kind == ItemKind.New) R.string.lesson_new_word else R.string.lesson_heard_before).uppercase(),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.2.sp,

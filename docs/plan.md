@@ -141,4 +141,5 @@ These apply to the fixture now and to the real content pipeline later.
 | #43 | Exercise screens design pass | M8 | Done: canvas round 7, approved by the owner (asked for plausible options, now an engine rule) |
 | #44 | Meaning pick and Fill the gap by ear | M8 | Done |
 | #45 | Build it | M8 | Done: tiles with plausible extra tiles; the sentence plays only after answering |
+| #58 | Mistakes review | M8 | Done: Home offers "Review your mistakes" when words went wrong in the last 14 days; each is relived in its sentence, then retrieved again in another one, with the answer shown after each (Butler & Roediger 2008, Pashler et al. 2005, Nakata 2017 in the research doc) |
 | #46 | Say it | M8 | Done: scored on-device like Repeat; "I can't speak now" turns Say it into Build it; known words now need one production |

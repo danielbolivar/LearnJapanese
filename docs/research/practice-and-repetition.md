@@ -153,6 +153,10 @@ Wrong options must be plausible, or the exercise is solved by elimination and te
 
 Never one with the same meaning or reading as the right answer. For the meaning check, the wrong translations come from sentences that share the most words with the one heard (they sound alike), then the closest in length. For Build it, the extra tiles follow the same rule. Everything runs in the engine over the bundle; no AI at runtime.
 
+### Reviewing mistakes
+
+Added after the owner asked (2026-12-02) for a place to relive mistakes. A **mistakes review** on Home takes the words that went wrong in the last 14 days (until answered right twice) and retrieves each one twice in the same short session: first in the very sentence and exercise that went wrong, then, after the other words, in a different sentence. The answer, text, furigana and translation are shown after every try. Grounds: feedback after an error is what keeps the error from persisting (Butler & Roediger 2008; Pashler et al. 2005), a failed retrieval followed by the answer still helps (Kornell, Hays & Bjork 2009), repeated retrieval rather than restudy builds memory (Karpicke & Roediger 2008), spacing retrievals inside a session helps (Nakata 2017), and a new context makes the meaning more flexible (Bolger et al. 2008). Results feed FSRS like any exercise; spaced repetition still owns the long-term schedule.
+
 ### What we are not doing, and why
 
 - **Multiple-choice only.** Recognition is the weakest level of knowledge (Laufer & Goldstein 2004); the ladder must reach production.

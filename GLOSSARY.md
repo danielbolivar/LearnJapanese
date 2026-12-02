@@ -40,6 +40,10 @@ _Avoid_: quiz, test, question.
 
 **Say it**: an exercise where the learner sees a sentence's meaning and says the Japanese sentence out loud. Unlike **Repeat**, the learner hasn't just heard it.
 
+**Mistake**: a word that went wrong recently, in an exercise or a meaning check. It stays a mistake for 14 days, or until the learner gets it right twice. Never shown in red, never counted against the learner.
+
+**Mistakes review**: an optional session, offered on Home when there are mistakes, that relives up to 6 of them: first the same sentence and exercise that went wrong, then, after the others, the word again in a different sentence. It counts as a lesson for the streak.
+
 ## Structure
 
 **Lesson**: one unit of listening the learner starts and finishes. Its length depends on its content.
