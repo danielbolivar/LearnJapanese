@@ -196,6 +196,9 @@ private fun Line(state: Screen.Home, preview: List<LessonItem>, onContinue: () -
                 .padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (state.today?.welcomeBack == true && preview.isNotEmpty()) {
+                Text(stringResource(R.string.home_welcome_back), fontSize = 15.sp, color = colors.onSurfaceVariant)
+            }
             if (preview.isEmpty()) {
                 Text(stringResource(R.string.home_all_done), fontSize = 18.sp, fontWeight = FontWeight.Bold)
             } else {

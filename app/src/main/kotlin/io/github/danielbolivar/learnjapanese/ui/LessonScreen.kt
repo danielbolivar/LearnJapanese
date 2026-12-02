@@ -189,6 +189,7 @@ private fun ExerciseBody(
             wrongTitle = stringResource(R.string.exercise_wrong_title),
         )
         Furigana(exercise.sentence.tokens, highlight = { it.wordId == target.id }, onTap = { onLookUp(exercise.sentence.tokens, it) })
+        PitchLine(exercise.sentence)
         Text(exercise.sentence.translations[language].orEmpty(), fontSize = 19.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
         PlayRow(onReplay, onSlow)
         return
@@ -244,6 +245,7 @@ private fun ProducedBody(
         wrongTitle = stringResource(R.string.build_wrong_title),
     )
     Furigana(exercise.sentence.tokens, highlight = { it.wordId == exercise.target.id }, onTap = { onLookUp(exercise.sentence.tokens, it) })
+    PitchLine(exercise.sentence)
     Text(exercise.sentence.translations[language].orEmpty(), fontSize = 19.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
     if (heard != null) {
         Text(
@@ -334,6 +336,7 @@ private fun Revealed(item: LessonItem, onLookUp: (List<Token>, Int) -> Unit) {
     val language = appLanguage()
     val colors = MaterialTheme.colorScheme
     Furigana(item.sentence.tokens, highlight = { it.wordId == item.word.id }, onTap = { onLookUp(item.sentence.tokens, it) })
+    PitchLine(item.sentence)
     Text(
         item.sentence.translations[language].orEmpty(),
         fontSize = 19.sp,

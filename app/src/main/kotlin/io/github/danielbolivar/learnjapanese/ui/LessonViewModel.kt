@@ -21,7 +21,10 @@ import io.github.danielbolivar.learnjapanese.engine.WordLookup
 import io.github.danielbolivar.learnjapanese.engine.Word
 import io.github.danielbolivar.learnjapanese.engine.WordId
 import io.github.danielbolivar.learnjapanese.engine.Today
+import io.github.danielbolivar.learnjapanese.engine.EpisodeLine
+import io.github.danielbolivar.learnjapanese.engine.ReadingItem
 import io.github.danielbolivar.learnjapanese.engine.EpisodeStatus
+import io.github.danielbolivar.learnjapanese.engine.ListeningCheck
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -96,6 +99,11 @@ sealed interface Screen {
         val nowKnown: List<Word>? = null,
         /** The streak after this lesson; null while it is being saved. */
         val today: Today? = null,
+        /** A listening check-in is due: offered here, after a lesson, never in the way of one. */
+        val checkInDue: Boolean = false,
+        /** The check-in just finished, if this was one, and the one before it to compare with. */
+        val checkIn: ListeningCheck? = null,
+        val previousCheckIn: ListeningCheck? = null,
     ) : Screen
 }
 
@@ -259,8 +267,26 @@ class LessonViewModel(
         }
     }
 
+    /** Whether the running lesson is a listening check-in, and how many of its sentences were understood. */
+    private var inCheckIn = false
+    private var checkInRight = 0
+
+    /** From the end-of-lesson screen into a listening check-in. */
+    fun startCheckIn() {
+        if (_screen.value !is Screen.LessonDone) return
+        viewModelScope.launch {
+            saving?.join()
+            val check = withContext(Dispatchers.IO) { engine.await().listeningCheck(now()) }
+            if (_screen.value !is Screen.LessonDone || check.items.isEmpty()) return@launch
+            begin(check.items, emptyList())
+            inCheckIn = true
+        }
+    }
+
     private fun begin(items: List<LessonItem>, repeats: List<Sentence>) {
         if (items.isEmpty()) return
+        inCheckIn = false
+        checkInRight = 0
         this.repeats = repeats
         val previous = saving
         knownAtStart = viewModelScope.async(Dispatchers.IO) {
@@ -361,6 +387,7 @@ class LessonViewModel(
         val check = lesson.check ?: return
         if (lesson.revealed) return
         val answer = if (picked == null) Answer.NotUnderstood else check.answerFor(picked)
+        if (inCheckIn && answer == Answer.Understood) checkInRight++
         val sentenceId = lesson.item.sentence.id
         val at = now()
         // Each answer is saved as soon as it is given, so leaving midway loses nothing.
@@ -385,7 +412,17 @@ class LessonViewModel(
             // The lesson counts as finished once every sentence is answered: Repeat is never a gate,
             // so leaving during it keeps the day done.
             finishing = saveFinish(at)
-            if (repeats.isNotEmpty()) {
+            if (inCheckIn) {
+                val result = ListeningCheck(at, checkInRight, lesson.items.size)
+                inCheckIn = false
+                val previous = saving
+                saving = viewModelScope.launch(Dispatchers.IO) {
+                    previous?.join()
+                    engine.await().recordListeningCheck(result)
+                }
+                finishing = saving
+                showDone(lesson.items, checkIn = result)
+            } else if (repeats.isNotEmpty()) {
                 _screen.value = Screen.Repeat(repeats, index = 0, lessonItems = lesson.items)
             } else {
                 showDone(lesson.items)
@@ -409,10 +446,11 @@ class LessonViewModel(
     }
 
     /** Shows the end of the lesson, then the words now known and the streak, once the lesson is saved. */
-    private fun showDone(items: List<LessonItem>) {
+    private fun showDone(items: List<LessonItem>, checkIn: ListeningCheck? = null) {
         val done = Screen.LessonDone(
             newWords = items.filter { it.kind == ItemKind.New }.map { it.word },
-            reviews = items.count { it.kind == ItemKind.Review },
+            reviews = if (checkIn != null) 0 else items.count { it.kind == ItemKind.Review },
+            checkIn = checkIn,
         )
         _screen.value = done
         val before = knownAtStart
@@ -420,13 +458,19 @@ class LessonViewModel(
         val saved = finishing
         viewModelScope.launch {
             saved?.join()
-            val (nowKnown, today) = withContext(Dispatchers.IO) {
+            val loaded = withContext(Dispatchers.IO) {
                 val e = engine.await()
                 val known = e.knownWords() - (before?.await() ?: emptySet())
-                // Words of this lesson, in the order they were heard.
-                items.map { it.word }.distinct().filter { it.id in known } to e.today(now(), zone)
+                val checks = e.listeningChecks()
+                done.copy(
+                    // Words of this lesson, in the order they were heard.
+                    nowKnown = items.map { it.word }.distinct().filter { it.id in known },
+                    today = e.today(now(), zone),
+                    checkInDue = checkIn == null && e.listeningCheckDue(now()),
+                    previousCheckIn = if (checkIn != null) checks.dropLast(1).lastOrNull() else null,
+                )
             }
-            if (_screen.value == done) _screen.value = done.copy(nowKnown = nowKnown, today = today)
+            if (_screen.value == done) _screen.value = loaded
         }
     }
 
@@ -486,6 +530,22 @@ class LessonViewModel(
 
     /** Podcast episodes with how much of each the learner can follow, easiest first. */
     suspend fun episodes(): List<EpisodeStatus> = withContext(Dispatchers.IO) { engine.await().episodes() }
+
+    /** How close the learner's turn in a mini dialogue was; [transcripts] are the recognizer's alternatives. */
+    suspend fun scoreDialogueLine(line: EpisodeLine, transcripts: List<String>): RepeatScore =
+        withContext(Dispatchers.Default) { engine.await().scoreDialogueLine(line, transcripts) }
+
+    /** A reading practice session, meanings in [language]; empty until enough words have been heard. */
+    suspend fun readingItems(language: String): List<ReadingItem> = withContext(Dispatchers.IO) {
+        saving?.join()
+        engine.await().readingItems(language)
+    }
+
+    /** Sentences for a hands-free review, due words first. */
+    suspend fun handsFreeSentences(): List<Sentence> = withContext(Dispatchers.IO) {
+        saving?.join()
+        engine.await().handsFreeSentences(now())
+    }
 
     /** An episode played to the end counts as a finished lesson for the streak. */
     fun finishEpisode() {

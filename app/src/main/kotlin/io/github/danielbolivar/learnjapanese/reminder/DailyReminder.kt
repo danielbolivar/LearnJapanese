@@ -40,7 +40,8 @@ object DailyReminder {
 
     /** Called when the alarm fires. Blocking: reads the learner store. */
     fun remindIfNeeded(context: Context, progress: DayProgress = FinishedLessonDayProgress(DeviceLearnerStore(context))) {
-        if (!ReminderSettings(context).get().enabled) return
+        val reminder = ReminderSettings(context).get()
+        if (!reminder.enabled) return
         if (progress.isDone(LocalDate.now())) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -58,7 +59,10 @@ object DailyReminder {
         val notification = android.app.Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.reminder_title))
-            .setContentText(context.getString(R.string.reminder_text))
+            .setContentText(
+                reminder.anchor?.let { context.getString(R.string.reminder_text_anchor, context.getString(it.label)) }
+                    ?: context.getString(R.string.reminder_text),
+            )
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
@@ -93,5 +97,17 @@ class ReminderReceiver : BroadcastReceiver() {
 class ReminderRescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         DailyReminder.schedule(context.applicationContext)
+        EveningReview.schedule(context.applicationContext)
     }
 }
+
+/** How the anchor is named in a sentence ("after breakfast"). */
+val Anchor.label: Int
+    get() = when (this) {
+        Anchor.Breakfast -> R.string.anchor_breakfast
+        Anchor.Commute -> R.string.anchor_commute
+        Anchor.Lunch -> R.string.anchor_lunch
+        Anchor.AfterWork -> R.string.anchor_after_work
+        Anchor.Dinner -> R.string.anchor_dinner
+        Anchor.BeforeBed -> R.string.anchor_before_bed
+    }

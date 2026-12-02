@@ -57,3 +57,17 @@ lines:
   - {speaker: B, ja: ありがとう。その言葉、すごく嬉しいよ。, en: "Thanks. Those words make me really happy.", es: "Gracias. Esas palabras me hacen muy feliz."}
   - {speaker: N, ja: 二人は神社の階段をゆっくり下ります。, en: "The two slowly walk down the shrine steps.", es: "Los dos bajan despacio las escaleras del santuario."}
   - {speaker: N, ja: 町の窓に、電気がつき始めます。佐藤くんは、ようやく地元に帰ってきました。, en: "Lights start coming on in the windows of the town. Sato has finally come home.", es: "Las luces empiezan a encenderse en las ventanas del pueblo. Sato por fin volvió a su tierra."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "Why did Sato come back home?"
+    es: "¿Por qué volvió Sato a casa?"
+    options:
+      - {en: "His mom lives alone", es: "Su mamá vive sola"}
+      - {en: "He lost his job", es: "Perdió su trabajo"}
+      - {en: "For Yamada's wedding", es: "Para la boda de Yamada"}
+  - en: "What present does Sato give Yamada?"
+    es: "¿Qué regalo le da Sato a Yamada?"
+    options:
+      - {en: "A watch", es: "Un reloj"}
+      - {en: "A photo", es: "Una foto"}
+      - {en: "Some sweets", es: "Unos dulces"}

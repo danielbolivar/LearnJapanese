@@ -68,7 +68,12 @@ class PodcastService : MediaSessionService() {
         ): ListenableFuture<MutableList<MediaItem>> = Futures.immediateFuture(
             mediaItems.mapTo(mutableListOf()) { item ->
                 // A line whose pack is still downloading keeps its bundle path and is skipped as unplayable.
-                val uri = packs.uri(item.mediaId) ?: Uri.parse("asset:///${ContentBundle.AUDIO_DIR}/${item.mediaId}")
+                // Hands-free review adds files made on the phone (its pause and spoken meanings): `file:` ids.
+                val uri = if (item.mediaId.startsWith("file:")) {
+                    Uri.fromFile(java.io.File(item.mediaId.removePrefix("file:")))
+                } else {
+                    packs.uri(item.mediaId) ?: Uri.parse("asset:///${ContentBundle.AUDIO_DIR}/${item.mediaId}")
+                }
                 item.buildUpon().setUri(uri).build()
             },
         )

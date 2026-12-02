@@ -64,7 +64,7 @@ import io.github.danielbolivar.learnjapanese.speech.SpeechAvailability
 import kotlinx.coroutines.launch
 
 /** One Repeat attempt, as the screen shows it. */
-private sealed interface Attempt {
+internal sealed interface Attempt {
     data object None : Attempt
     data class Listening(val partial: String) : Attempt
     data class Scored(val score: RepeatScore, val heard: String) : Attempt
@@ -186,7 +186,7 @@ fun RepeatScreen(
 }
 
 @Composable
-private fun Mic(attempt: Attempt, onMic: () -> Unit) {
+internal fun Mic(attempt: Attempt, onMic: () -> Unit, tapHint: String = stringResource(R.string.repeat_tap_mic)) {
     val colors = MaterialTheme.colorScheme
     val listening = attempt is Attempt.Listening
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
@@ -206,7 +206,7 @@ private fun Mic(attempt: Attempt, onMic: () -> Unit) {
             )
         }
         val (line, detail) = when (attempt) {
-            Attempt.None -> stringResource(R.string.repeat_tap_mic) to stringResource(R.string.repeat_privacy)
+            Attempt.None -> tapHint to stringResource(R.string.repeat_privacy)
             is Attempt.Listening -> stringResource(R.string.repeat_listening) to attempt.partial
             is Attempt.Scored -> stringResource(attempt.score.verdict.label()) to
                 if (attempt.heard.isBlank()) stringResource(R.string.repeat_heard_nothing) else stringResource(R.string.repeat_heard, attempt.heard)
@@ -226,7 +226,7 @@ private fun Mic(attempt: Attempt, onMic: () -> Unit) {
 }
 
 @Composable
-private fun Note(text: String) {
+internal fun Note(text: String) {
     Box(
         Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(20.dp)).padding(16.dp),
     ) {

@@ -1,0 +1,9 @@
+id: d01
+title: {en: "Nice to meet you", es: "Mucho gusto"}
+lines:
+  - {speaker: A, ja: はじめまして。田中です。, en: "Nice to meet you. I'm Tanaka.", es: "Mucho gusto. Soy Tanaka."}
+  - {speaker: B, ja: はじめまして。よろしくお願いします。, en: "Nice to meet you. Pleased to meet you.", es: "Mucho gusto. Encantado de conocerte."}
+  - {speaker: A, ja: どこから来ましたか。, en: "Where are you from?", es: "¿De dónde eres?"}
+  - {speaker: B, ja: 日本の外から来ました。, en: "I came from outside Japan.", es: "Vengo de fuera de Japón."}
+  - {speaker: A, ja: 日本語、上手ですね。, en: "Your Japanese is good.", es: "Hablas bien japonés."}
+  - {speaker: B, ja: いいえ、まだまだです。, en: "No, I still have a long way to go.", es: "No, todavía me falta mucho."}

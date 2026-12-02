@@ -10,15 +10,16 @@ import io.github.danielbolivar.learnjapanese.engine.ExerciseKind
 import io.github.danielbolivar.learnjapanese.engine.ExerciseResult
 import io.github.danielbolivar.learnjapanese.engine.FinishedLesson
 import io.github.danielbolivar.learnjapanese.engine.LearnerStore
+import io.github.danielbolivar.learnjapanese.engine.ListeningCheck
 import io.github.danielbolivar.learnjapanese.engine.ProgressData
 import io.github.danielbolivar.learnjapanese.engine.SentenceId
 import io.github.danielbolivar.learnjapanese.engine.WordId
 import java.time.Instant
 import java.time.LocalDate
 
-/** The learner's answer log, exercise results and finished lessons, stored only on this phone (learner.db). Blocking: call off the main thread. */
+/** The learner's answer log, exercise results, finished lessons and listening check-ins, stored only on this phone (learner.db). Blocking: call off the main thread. */
 class DeviceLearnerStore(context: Context) : LearnerStore {
-    private val helper = object : SQLiteOpenHelper(context, "learner.db", null, 3) {
+    private val helper = object : SQLiteOpenHelper(context, "learner.db", null, 4) {
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL(
                 "CREATE TABLE answer (" +
@@ -29,11 +30,24 @@ class DeviceLearnerStore(context: Context) : LearnerStore {
             )
             createFinishedLessonTable(db)
             createExerciseTable(db)
+            createCheckInTable(db)
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
             if (oldVersion < 2) createFinishedLessonTable(db)
             if (oldVersion < 3) createExerciseTable(db)
+            if (oldVersion < 4) createCheckInTable(db)
+        }
+
+        /** One row per listening check-in: `right` of `total` unseen sentences understood. */
+        private fun createCheckInTable(db: SQLiteDatabase) {
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS check_in (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "at_epoch_ms INTEGER NOT NULL, " +
+                    "right_count INTEGER NOT NULL, " +
+                    "total INTEGER NOT NULL)",
+            )
         }
 
         /** One row per exercise; `is_right` is 1 or 0 and grades only `word_id`. */
@@ -81,9 +95,11 @@ class DeviceLearnerStore(context: Context) : LearnerStore {
             db.delete("answer", null, null)
             db.delete("finished_lesson", null, null)
             db.delete("exercise", null, null)
+            db.delete("check_in", null, null)
             data.answers.forEach { db.insertOrThrow("answer", null, it.toValues()) }
             data.finishedLessons.forEach { db.insertOrThrow("finished_lesson", null, it.toValues()) }
             data.exerciseResults.forEach { db.insertOrThrow("exercise", null, it.toValues()) }
+            data.listeningChecks.forEach { db.insertOrThrow("check_in", null, it.toValues()) }
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()
@@ -134,5 +150,22 @@ class DeviceLearnerStore(context: Context) : LearnerStore {
         put("word_id", wordId.value)
         put("is_right", if (right) 1 else 0)
         put("at_epoch_ms", at.toEpochMilli())
+    }
+
+    override fun listeningChecks(): List<ListeningCheck> =
+        helper.readableDatabase.rawQuery("SELECT at_epoch_ms, right_count, total FROM check_in ORDER BY id", null).use { c ->
+            buildList {
+                while (c.moveToNext()) add(ListeningCheck(Instant.ofEpochMilli(c.getLong(0)), c.getInt(1), c.getInt(2)))
+            }
+        }
+
+    override fun appendListeningCheck(check: ListeningCheck) {
+        helper.writableDatabase.insertOrThrow("check_in", null, check.toValues())
+    }
+
+    private fun ListeningCheck.toValues() = ContentValues().apply {
+        put("at_epoch_ms", at.toEpochMilli())
+        put("right_count", right)
+        put("total", total)
     }
 }

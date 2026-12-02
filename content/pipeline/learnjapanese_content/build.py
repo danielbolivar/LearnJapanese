@@ -32,10 +32,12 @@ from .dictionary import JMDICT_CREDIT, Jmdict, course_entries
 from .episodes import BundleEpisode, episode_files, load_episodes
 from .forms import load_forms, missing_forms
 from .frequency import load_frequency
+from .pitch import pitch_marks
 from .verifier import check_sentences, verify
 
 COURSE = Path(__file__).resolve().parents[2] / "course"
 EPISODES = Path(__file__).resolve().parents[2] / "episodes"
+DIALOGUES = Path(__file__).resolve().parents[2] / "dialogues"
 # Episode voices by speaker, as indexes into voicevox.VOICES: A and B talk, N narrates.
 SPEAKER_VOICE = {"A": 0, "B": 1, "N": 2}
 
@@ -178,20 +180,25 @@ def main(argv: list[str] | None = None) -> int:
     args.add_argument("--jmdict-eng", type=Path, help="jmdict-simplified English JSON")
     args.add_argument("--jmdict-spa", type=Path, help="jmdict-simplified Spanish JSON")
     args.add_argument("--episodes", type=Path, nargs="*", default=None, help="episode files (default: all in content/episodes)")
+    args.add_argument("--dialogues", type=Path, nargs="*", default=None,
+                      help="mini dialogue files (default: all in content/dialogues)")
     opts = args.parse_args(argv)
 
     sources = opts.course or course_files(COURSE)
     course = load_course(sources, load_frequency(COURSE / "tubelex-ja-top5000.tsv"))
     episodes, episode_problems, episode_speech = load_episodes(
         opts.episodes if opts.episodes is not None else episode_files(EPISODES), course.words)
+    dialogues, dialogue_problems, dialogue_speech = load_episodes(
+        opts.dialogues if opts.dialogues is not None else episode_files(DIALOGUES), course.words, dialogue=True)
+    episodes += dialogues
     forms, form_problems = load_forms()
     token_lists = [s.tokens for s in course.sentences] + [line.tokens for e in episodes for line in e.lines]
     problems = (course.problems + check_sentences(course.words, course.sentences) + episode_problems + form_problems
-                + missing_forms(token_lists, course.words, forms))
+                + dialogue_problems + missing_forms(token_lists, course.words, forms))
     if problems:
         print("\n".join(problems[:200]), file=sys.stderr)
         return 1
-    speech = course.speech | episode_speech
+    speech = course.speech | episode_speech | dialogue_speech
     entries, sentences, episodes = dictionary(opts, course, episodes)
     sentences = with_voices(sentences)
 
@@ -206,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from .voicevox import VOICES
 
+    sentences = [replace(s, pitch=pitch_marks(speech.get(s.id, s.japanese))) for s in sentences]
     credits = list(TEXT_CREDITS) + ([JMDICT_CREDIT] if entries else [])
     version = f"{len(course.words)}-words-{date.today().isoformat()}"
     write_bundle(Bundle(words=course.words, sentences=sentences, entries=entries, credits=credits, version=version,

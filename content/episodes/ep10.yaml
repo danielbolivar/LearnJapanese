@@ -56,3 +56,17 @@ lines:
   - {speaker: A, ja: 皆、そう言います。, en: "Everyone says that.", es: "Todos me dicen eso."}
   - {speaker: B, ja: 私は中村です。じゃあ、また今週末に。, en: "I'm Nakamura. See you this weekend, then.", es: "Yo soy Nakamura. Entonces, nos vemos el fin de semana."}
   - {speaker: N, ja: 外はまだ雪です。でも電車の中で、雪村さんは少し笑顔になりました。, en: "Outside it's still snowing. But on the train, Ms. Yukimura has started to smile a little.", es: "Afuera sigue nevando. Pero en el tren, la señora Yukimura ya sonríe un poco."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "Why is the train not coming?"
+    es: "¿Por qué no llega el tren?"
+    options:
+      - {en: "Because of the snow", es: "Por la nieve"}
+      - {en: "Because of an accident", es: "Por un accidente"}
+      - {en: "It's a holiday", es: "Es día festivo"}
+  - en: "What do they plan for the weekend?"
+    es: "¿Qué planean para el fin de semana?"
+    options:
+      - {en: "To look at shoes together", es: "Ir a ver zapatos juntos"}
+      - {en: "To go skiing", es: "Ir a esquiar"}
+      - {en: "To have a meeting", es: "Tener una reunión"}

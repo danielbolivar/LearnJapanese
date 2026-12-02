@@ -51,3 +51,17 @@ lines:
   - {speaker: A, ja: 本当に、感謝しています。, en: "I'm truly grateful.", es: "De verdad, se lo agradezco mucho."}
   - {speaker: A, ja: はい！必ず頑張ります！, en: "Yes! I'll give it my all!", es: "¡Sí! ¡Voy a dar lo mejor de mí!"}
   - {speaker: N, ja: 佐藤くんの新しい生活が、始まります。, en: "Sato's new life is about to begin.", es: "Empieza la nueva vida de Sato."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "What job does Sato want?"
+    es: "¿Qué trabajo quiere Sato?"
+    options:
+      - {en: "Working at a restaurant", es: "Trabajar en un restaurante"}
+      - {en: "Teaching English", es: "Enseñar inglés"}
+      - {en: "Working at a bank", es: "Trabajar en un banco"}
+  - en: "What is Sato's dream?"
+    es: "¿Cuál es el sueño de Sato?"
+    options:
+      - {en: "To have his own restaurant", es: "Tener su propio restaurante"}
+      - {en: "To live abroad", es: "Vivir en el extranjero"}
+      - {en: "To become a teacher", es: "Ser profesor"}

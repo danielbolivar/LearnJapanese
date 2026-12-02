@@ -11,6 +11,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,21 +43,53 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import io.github.danielbolivar.learnjapanese.R
+import io.github.danielbolivar.learnjapanese.reminder.Anchor
+import io.github.danielbolivar.learnjapanese.reminder.EveningReview
 import io.github.danielbolivar.learnjapanese.reminder.Reminder
+import io.github.danielbolivar.learnjapanese.reminder.label
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** Daily reminder on/off and its time. Turning it on asks for the notification permission first. */
+/**
+ * Daily reminder on/off, the moment of the day it is tied to, and its time. Turning it on asks for the notification
+ * permission first, then for the moment ("after breakfast"): a plan tied to an existing routine (Gollwitzer &
+ * Sheeran 2006).
+ */
 @Composable
 internal fun ReminderSection(reminder: Reminder, onChange: (Reminder) -> Unit) {
     val context = LocalContext.current
     val current by rememberUpdatedState(reminder)
     var denied by remember { mutableStateOf(false) }
     var picking by rememberSaveable { mutableStateOf(false) }
+    var anchoring by rememberSaveable { mutableStateOf(false) }
+    var evening by remember { mutableStateOf(EveningReview.isOn(context)) }
+    val eveningPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            EveningReview.set(context, true)
+            evening = true
+        }
+    }
+
+    fun setEvening(on: Boolean) {
+        val needsPermission = on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        if (needsPermission) {
+            eveningPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            EveningReview.set(context, on)
+            evening = on
+        }
+    }
+
+    fun turnOn() {
+        onChange(current.copy(enabled = true))
+        if (current.anchor == null) anchoring = true
+    }
+
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         denied = !granted
-        if (granted) onChange(current.copy(enabled = true))
+        if (granted) turnOn()
     }
 
     fun setEnabled(on: Boolean) {
@@ -66,7 +103,7 @@ internal fun ReminderSection(reminder: Reminder, onChange: (Reminder) -> Unit) {
             permission.launch(Manifest.permission.POST_NOTIFICATIONS)
         } else {
             denied = false
-            onChange(current.copy(enabled = true))
+            turnOn()
         }
     }
 
@@ -89,10 +126,34 @@ internal fun ReminderSection(reminder: Reminder, onChange: (Reminder) -> Unit) {
             Switch(checked = reminder.enabled, onCheckedChange = ::setEnabled, modifier = Modifier.padding(start = 12.dp))
         }
         if (reminder.enabled) {
+            SettingsRow(
+                title = stringResource(R.string.reminder_anchor),
+                detail = stringResource(reminder.anchor?.label ?: R.string.reminder_anchor_none),
+                onClick = { anchoring = true },
+            )
             SettingsRow(title = stringResource(R.string.reminder_time), onClick = { picking = true }) {
                 Text(formatTime(reminder.time), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             }
         }
+        SettingsRow(
+            title = stringResource(R.string.evening_switch),
+            detail = stringResource(R.string.evening_detail, formatTime(EveningReview.TIME)),
+            onClick = { setEvening(!evening) },
+        ) {
+            Switch(checked = evening, onCheckedChange = ::setEvening, modifier = Modifier.padding(start = 12.dp))
+        }
+    }
+
+    if (anchoring) {
+        AnchorDialog(
+            current = reminder.anchor,
+            onDismiss = { anchoring = false },
+            onPick = {
+                anchoring = false
+                // The moment comes with a fitting time; the learner can still change the time after.
+                onChange(current.copy(anchor = it, time = it.time))
+            },
+        )
     }
 
     if (picking) {
@@ -130,6 +191,44 @@ private fun TimeDialog(initial: LocalTime, onDismiss: () -> Unit, onPick: (Local
                 Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                     TextButton(onClick = { onPick(LocalTime.of(state.hour, state.minute)) }) { Text(stringResource(R.string.action_ok)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnchorDialog(current: Anchor?, onDismiss: () -> Unit, onPick: (Anchor) -> Unit) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            Column(Modifier.padding(vertical = 24.dp)) {
+                Text(
+                    stringResource(R.string.reminder_anchor_title),
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 24.dp),
+                )
+                Text(
+                    stringResource(R.string.reminder_anchor_hint),
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 12.dp),
+                )
+                Anchor.entries.forEach { anchor ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp)
+                            .selectable(selected = anchor == current, role = Role.RadioButton) { onPick(anchor) }
+                            .padding(horizontal = 16.dp),
+                    ) {
+                        RadioButton(selected = anchor == current, onClick = null)
+                        Text(stringResource(anchor.label), fontSize = 16.sp, modifier = Modifier.padding(start = 12.dp))
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                 }
             }
         }

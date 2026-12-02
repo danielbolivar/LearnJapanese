@@ -1,6 +1,8 @@
 package io.github.danielbolivar.learnjapanese
 
 import android.os.Bundle
+import android.widget.Toast
+import androidx.compose.runtime.rememberCoroutineScope
 import android.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -45,6 +47,7 @@ import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
 import io.github.danielbolivar.learnjapanese.ui.untilNextLocalDay
 import java.time.ZonedDateTime
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import io.github.danielbolivar.learnjapanese.ui.PlacementOffer
 import io.github.danielbolivar.learnjapanese.ui.PlacementScreen
 import io.github.danielbolivar.learnjapanese.ui.WelcomeScreen
@@ -55,7 +58,14 @@ import io.github.danielbolivar.learnjapanese.ui.Screen
 import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
 import io.github.danielbolivar.learnjapanese.ui.SourcesScreen
 import io.github.danielbolivar.learnjapanese.ui.PodcastScreen
+import io.github.danielbolivar.learnjapanese.ui.EpisodeQuizScreen
 import io.github.danielbolivar.learnjapanese.ui.EpisodeScreen
+import io.github.danielbolivar.learnjapanese.ui.DialogueScreen
+import io.github.danielbolivar.learnjapanese.ui.ReadingScreen
+import io.github.danielbolivar.learnjapanese.engine.ReadingItem
+import io.github.danielbolivar.learnjapanese.ui.HandsFreeScreen
+import io.github.danielbolivar.learnjapanese.handsfree.HandsFree
+import io.github.danielbolivar.learnjapanese.engine.Episode
 import io.github.danielbolivar.learnjapanese.ui.appLanguage
 import io.github.danielbolivar.learnjapanese.podcast.PodcastPlayer
 import io.github.danielbolivar.learnjapanese.engine.EpisodeStatus
@@ -129,6 +139,15 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     val podcast = remember { PodcastPlayer(context) }
     DisposableEffect(podcast) { onDispose { podcast.release() } }
     var episodeId by rememberSaveable { mutableStateOf<String?>(null) }
+    // The episode whose listening questions are showing, after it played to the end.
+    var quizEpisodeId by rememberSaveable { mutableStateOf<String?>(null) }
+    // The hands-free session being played, and whether its screen is open.
+    var handsFree by remember { mutableStateOf<Episode?>(null) }
+    var handsFreeOpen by rememberSaveable { mutableStateOf(false) }
+    var handsFreeLoading by remember { mutableStateOf(false) }
+    // The reading practice session showing, if any.
+    var reading by remember { mutableStateOf<List<ReadingItem>?>(null) }
+    val scope = rememberCoroutineScope()
 
     Scaffold { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
@@ -136,20 +155,72 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
             Page.Podcast -> {
                 var episodes by remember { mutableStateOf<List<EpisodeStatus>?>(null) }
                 LaunchedEffect(Unit) { episodes = model.episodes() }
-                val open = episodes?.firstOrNull { it.episode.id.value == episodeId }?.episode
-                if (open != null) {
+                val openStatus = episodes?.firstOrNull { it.episode.id.value == episodeId }
+                val open = openStatus?.episode
+                val session = handsFree
+                val readingItems = reading
+                if (readingItems != null) {
+                    val close = { player.stop(); reading = null }
+                    BackHandler(onBack = close)
+                    ReadingScreen(readingItems, onPlay = { player.play(it) }, onBack = close, modifier = modifier)
+                } else if (handsFreeOpen && session != null) {
+                    val state by podcast.state.collectAsStateWithLifecycle()
+                    BackHandler { handsFreeOpen = false }
+                    HandsFreeScreen(
+                        session,
+                        state,
+                        onToggle = {
+                            if (state.episode == session.id) podcast.toggle()
+                            else podcast.play(session, context.getString(R.string.hands_free_title), onFinished = model::finishEpisode)
+                        },
+                        onNext = podcast::next,
+                        onBack = { handsFreeOpen = false },
+                        modifier = modifier,
+                    )
+                } else if (open != null && open.dialogue) {
+                    val speech = remember { JapaneseSpeech(context) }
+                    var availability by remember { mutableStateOf<SpeechAvailability?>(null) }
+                    LaunchedEffect(Unit) { availability = speech.availability() }
+                    val close = { player.stop(); episodeId = null }
+                    BackHandler(onBack = close)
+                    DialogueScreen(
+                        open,
+                        speech = speech,
+                        availability = availability,
+                        score = model::scoreDialogueLine,
+                        play = { audio, onDone -> player.play(audio, onDone = onDone) },
+                        // Going through a dialogue counts for the streak, like an episode.
+                        onFinished = model::finishEpisode,
+                        onBack = close,
+                        modifier = modifier,
+                    )
+                } else if (open != null && quizEpisodeId == open.id.value && open.questions.isNotEmpty()) {
+                    BackHandler { quizEpisodeId = null; episodeId = null }
+                    EpisodeQuizScreen(
+                        open,
+                        onListenAgain = { quizEpisodeId = null; podcast.seekToLine(0) },
+                        onDone = { quizEpisodeId = null; episodeId = null },
+                        modifier = modifier,
+                    )
+                } else if (open != null) {
                     val state by podcast.state.collectAsStateWithLifecycle()
                     val language = appLanguage()
+                    // Finishing counts for the streak, then the listening questions come.
+                    val finished = { model.finishEpisode(); quizEpisodeId = open.id.value }
                     BackHandler { episodeId = null }
                     LaunchedEffect(open.id) {
-                        if (state.episode != open.id) podcast.play(open, open.titles[language].orEmpty(), onFinished = model::finishEpisode)
+                        // With questions to read first, the learner starts it; otherwise it plays right away.
+                        if (state.episode != open.id && open.questions.isEmpty()) {
+                            podcast.play(open, open.titles[language].orEmpty(), onFinished = finished)
+                        }
                     }
                     EpisodeScreen(
                         open,
+                        openStatus.newWords,
                         state,
                         onToggle = {
                             if (state.episode == open.id) podcast.toggle()
-                            else podcast.play(open, open.titles[language].orEmpty(), onFinished = model::finishEpisode)
+                            else podcast.play(open, open.titles[language].orEmpty(), onFinished = finished)
                         },
                         onPrevious = podcast::previous,
                         onNext = podcast::next,
@@ -159,11 +230,44 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     )
                 } else {
                     BackHandler { page = Page.None; model.goHome() }
+                    val language = appLanguage()
                     PodcastScreen(
                         episodes,
-                        onOpen = { player.stop(); episodeId = it.id.value },
+                        onOpen = {
+                            player.stop()
+                            // A dialogue needs quiet: the learner speaks.
+                            if (it.dialogue) podcast.pause()
+                            episodeId = it.id.value
+                        },
                         onBack = { page = Page.None; model.goHome() },
                         modifier = modifier,
+                        handsFreeLoading = handsFreeLoading,
+                        onReading = {
+                            player.stop()
+                            scope.launch {
+                                val items = model.readingItems(language)
+                                if (items.isEmpty()) Toast.makeText(context, R.string.reading_empty, Toast.LENGTH_LONG).show()
+                                else reading = items
+                            }
+                        },
+                        onHandsFree = {
+                            player.stop()
+                            handsFreeLoading = true
+                            scope.launch {
+                                val sentences = model.handsFreeSentences()
+                                if (sentences.isEmpty()) {
+                                    Toast.makeText(context, R.string.hands_free_empty, Toast.LENGTH_LONG).show()
+                                } else {
+                                    val title = context.getString(R.string.hands_free_title)
+                                    val made = HandsFree.prepare(context, sentences, language, title)
+                                    handsFree = made
+                                    handsFreeOpen = true
+                                    // Finishing a hands-free review counts for the streak, like an episode.
+                                    podcast.play(made, title, onFinished = model::finishEpisode)
+                                }
+                                handsFreeLoading = false
+                            }
+                        },
                     )
                 }
                 return@Scaffold
@@ -247,7 +351,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 // Each sentence plays on its own, before any text is shown; Build it and Say it play it only
                 // once answered, since hearing it first would give the answer away.
                 LaunchedEffect(s.item.sentence.id, s.index, s.revealed) {
-                    if (s.revealed == produce) player.play(s.item.sentence.audio)
+                    if (s.revealed == produce) player.play(s.item.sentence.audio, pace = s.item.pace)
                 }
                 val speech = remember { JapaneseSpeech(context) }
                 var availability by remember { mutableStateOf<SpeechAvailability?>(null) }
@@ -255,7 +359,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 BackHandler { player.stop(); model.goHome() }
                 LessonScreen(
                     state = s,
-                    onReplay = { player.play(s.item.sentence.audio) },
+                    onReplay = { player.play(s.item.sentence.audio, pace = s.item.pace) },
                     onSlow = { player.play(s.item.sentence.slowAudio, slow = true) },
                     onPick = model::pick,
                     onNext = model::next,
@@ -313,7 +417,13 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     modifier = modifier,
                 )
             }
-            is Screen.LessonDone -> LessonDoneScreen(s, onKeepGoing = model::keepGoing, onHome = model::goHome, modifier = modifier)
+            is Screen.LessonDone -> LessonDoneScreen(
+                s,
+                onKeepGoing = model::keepGoing,
+                onHome = model::goHome,
+                onCheckIn = model::startCheckIn,
+                modifier = modifier,
+            )
         }
     }
 }

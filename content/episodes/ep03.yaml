@@ -50,3 +50,17 @@ lines:
   - {speaker: A, ja: そうだね。たくさん撮ろう。, en: "Yeah. Let's take lots.", es: "Sí. Tomemos muchas."}
   - {speaker: N, ja: 外では、まだ雨が続いています。, en: "Outside, the rain is still going on.", es: "Afuera, la lluvia sigue."}
   - {speaker: N, ja: でも、部屋の中は、少し明るくなりました。, en: "But inside the room, things feel a little brighter.", es: "Pero dentro del cuarto, todo se siente un poco más luminoso."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "What do they look at because of the rain?"
+    es: "¿Qué miran por la lluvia?"
+    options:
+      - {en: "Old photos", es: "Fotos viejas"}
+      - {en: "A film", es: "Una película"}
+      - {en: "A map", es: "Un mapa"}
+  - en: "What do they plan to do after the rain?"
+    es: "¿Qué planean hacer cuando pare la lluvia?"
+    options:
+      - {en: "Go to the mountains", es: "Ir a la montaña"}
+      - {en: "Visit the teacher", es: "Visitar al profesor"}
+      - {en: "Go to the shop by the station", es: "Ir a la tienda de la estación"}

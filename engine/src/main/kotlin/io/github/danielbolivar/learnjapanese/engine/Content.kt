@@ -78,9 +78,23 @@ data class Sentence(
     val slowAudio: String,
     /** Who says it (a voice name); empty when the bundle doesn't say. */
     val voice: String = "",
+    /**
+     * Pitch accent as the voice says it: accent phrases separated by spaces, each mora followed by H (high) or L
+     * (low), e.g. "わLたHしHのH ほHんL". Empty in bundles made before pitch lines. Read it with [pitchPhrases].
+     */
+    val pitch: String = "",
 ) {
     val wordIds: Set<WordId> get() = tokens.mapNotNullTo(mutableSetOf()) { it.wordId }
+
+    /** The pitch line: accent phrases, each a list of morae, high or low. Empty when the bundle has none. */
+    fun pitchPhrases(): List<List<PitchMora>> =
+        pitch.split(' ').filter { it.isNotEmpty() }.map { phrase ->
+            Regex("([^HL]+)([HL])").findAll(phrase).map { PitchMora(it.groupValues[1], it.groupValues[2] == "H") }.toList()
+        }
 }
+
+/** One mora of a pitch line: its kana and whether it is said high. */
+data class PitchMora(val kana: String, val high: Boolean)
 
 /** Read-only port to the content bundle shipped with the app. */
 interface ContentSource {

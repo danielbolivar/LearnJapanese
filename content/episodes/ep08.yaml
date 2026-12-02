@@ -56,3 +56,17 @@ lines:
   - {speaker: N, ja: 鈴木さんは少し笑って、家に向かいました。, en: "Suzuki smiled a little and headed home.", es: "Suzuki sonrió un poco y se fue a casa."}
   - {speaker: N, ja: 帰る途中で、野菜と卵と水を買いました。, en: "On the way, he bought vegetables, eggs and water.", es: "En el camino compró verduras, huevos y agua."}
   - {speaker: A, ja: 今日は、何も考えないで寝よう。, en: "Today I'm going to sleep and not think about anything.", es: "Hoy voy a dormir sin pensar en nada."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "Why does Suzuki go to the doctor?"
+    es: "¿Por qué va Suzuki al médico?"
+    options:
+      - {en: "His head hurts and he feels heavy", es: "Le duele la cabeza y se siente pesado"}
+      - {en: "He hurt his leg", es: "Se lastimó la pierna"}
+      - {en: "He needs a check for work", es: "Necesita un chequeo para el trabajo"}
+  - en: "What does the doctor say is the main cause?"
+    es: "¿Cuál dice el médico que es la causa principal?"
+    options:
+      - {en: "Not sleeping enough", es: "No dormir lo suficiente"}
+      - {en: "Eating too much", es: "Comer demasiado"}
+      - {en: "The cold weather", es: "El frío"}

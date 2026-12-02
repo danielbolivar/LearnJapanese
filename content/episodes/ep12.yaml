@@ -54,3 +54,17 @@ lines:
   - {speaker: A, ja: 今度、私にもまた歌を教えて。今度は寝ないから。, en: "Teach me songs again sometime. This time I won't fall asleep.", es: "Enséñame canciones otra vez algún día. Esta vez no me voy a dormir."}
   - {speaker: N, ja: 婆ちゃんは、電話の向こうで少しだけ歌いました。, en: "On the other end of the line, Grandma sang just a little.", es: "Del otro lado de la línea, la abuela cantó un poquito."}
   - {speaker: N, ja: 昔と同じ、優しい声でした。, en: "It was the same gentle voice as long ago.", es: "Era la misma voz dulce de siempre."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "Why is Grandma on the news?"
+    es: "¿Por qué sale la abuela en las noticias?"
+    options:
+      - {en: "She sang at the new hall's show", es: "Cantó en el espectáculo del nuevo salón"}
+      - {en: "She won a prize", es: "Ganó un premio"}
+      - {en: "She helped build the hall", es: "Ayudó a construir el salón"}
+  - en: "What does Grandma do with children?"
+    es: "¿Qué hace la abuela con los niños?"
+    options:
+      - {en: "She teaches them singing", es: "Les enseña a cantar"}
+      - {en: "She reads them stories", es: "Les lee cuentos"}
+      - {en: "She cooks for them", es: "Les cocina"}

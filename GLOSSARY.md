@@ -54,7 +54,7 @@ _Avoid_: session (when talking about content).
 
 **Path**: the progress route through blocks of the frequency list, where each stop is a lesson. Nothing is locked.
 
-**Episode**: a podcast-mode story or dialogue of a few minutes, built from known words plus a few new ones. Episodes unlock as coverage grows. Finishing an episode counts as finishing a lesson.
+**Episode**: a podcast-mode story or dialogue of a few minutes, built from known words plus a few new ones. Episodes unlock as coverage grows. Finishing an episode counts as finishing a lesson. Before it plays, the learner sees its **listening questions** and the words in it they haven't heard yet; after it ends, they answer the questions and can listen again.
 
 ## Habit
 
@@ -62,3 +62,19 @@ _Avoid_: session (when talking about content).
 
 **Freeze**: a day without a lesson that doesn't break the streak. It is automatic: never earned, spent or bought. Up to 3 consecutive days without a lesson are frozen; the 4th consecutive day breaks the streak. The streak motivates, it never punishes.
 _Avoid_: shield, life.
+
+**Welcome back**: the first lesson after 2 or more missed days: only reviews, no new words, and a kind word on Home. Never a reproach.
+
+**Habit plan**: the moment of the day the learner ties the lesson to ("after breakfast"), chosen when turning on the daily reminder. The reminder names it.
+
+**Listening check-in**: every two weeks, 10 sentences the learner has never heard, made of words they know, close to native speed. Offered at the end of a lesson, never in the way; it shows how much they really understand, next to the last time.
+
+**Hands-free review**: audio-only practice for walks: a known sentence in Japanese, a pause to say its meaning out loud, its meaning, then the Japanese again. It plays with the screen off and counts for the streak.
+
+**Mini dialogue**: a short everyday dialogue on the More practice page where the phone says one part and the learner says the other out loud, seeing first what to say in their language. Opens like an episode; counts for the streak.
+
+**More practice page**: the page beside lessons with hands-free review, reading practice, stories (podcast episodes) and mini dialogues. It was called the Podcast page before it held more than episodes.
+
+**Reading practice**: words the learner already knows by ear, shown written: in kana while a word is young, with its kanji once it is strong. Practice only; nothing is graded.
+
+**Pitch line**: after a reveal, the sentence in kana as the voice says it, with a thin line showing which morae are high or low.

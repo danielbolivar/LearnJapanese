@@ -1,0 +1,9 @@
+id: d03
+title: {en: "Asking the way", es: "Preguntar el camino"}
+lines:
+  - {speaker: B, ja: すみません、駅はどこですか。, en: "Excuse me, where is the station?", es: "Disculpe, ¿dónde está la estación?"}
+  - {speaker: A, ja: 駅ですか。この道をまっすぐ行ってください。, en: "The station? Go straight down this street.", es: "¿La estación? Siga recto por esta calle."}
+  - {speaker: B, ja: 遠いですか。, en: "Is it far?", es: "¿Está lejos?"}
+  - {speaker: A, ja: いいえ、歩いて五分ぐらいです。, en: "No, about five minutes on foot.", es: "No, unos cinco minutos a pie."}
+  - {speaker: B, ja: 分かりました。ありがとうございます。, en: "Got it. Thank you very much.", es: "Entendido. Muchas gracias."}
+  - {speaker: A, ja: いいえ、気をつけて。, en: "You're welcome, take care.", es: "De nada, cuídese."}

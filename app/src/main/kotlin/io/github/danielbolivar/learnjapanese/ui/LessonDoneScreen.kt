@@ -37,6 +37,7 @@ fun LessonDoneScreen(
     state: Screen.LessonDone,
     onKeepGoing: () -> Unit,
     onHome: () -> Unit,
+    onCheckIn: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -46,6 +47,20 @@ fun LessonDoneScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(stringResource(R.string.lesson_done_title), fontSize = 30.sp, fontWeight = FontWeight.Bold)
+            state.checkIn?.let { check ->
+                Section(stringResource(R.string.check_in_result, check.right, check.total)) {
+                    val before = state.previousCheckIn
+                    Text(
+                        if (before != null) {
+                            stringResource(R.string.check_in_compare, (before.share * 100).toInt(), (check.share * 100).toInt())
+                        } else {
+                            stringResource(R.string.check_in_first)
+                        },
+                        fontSize = 16.sp,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+            }
 
             if (state.newWords.isNotEmpty()) {
                 Section(pluralStringResource(R.plurals.lesson_done_new_words, state.newWords.size, state.newWords.size)) {
@@ -67,6 +82,14 @@ fun LessonDoneScreen(
                 }
             }
             state.today?.let { today -> StreakSummary(today, modifier = Modifier.padding(top = 8.dp)) }
+            if (state.checkInDue) {
+                Section(stringResource(R.string.check_in_offer_title)) {
+                    Text(stringResource(R.string.check_in_offer_text), fontSize = 16.sp, color = colors.onSurfaceVariant)
+                    OutlinedButton(onClick = onCheckIn, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                        Text(stringResource(R.string.check_in_start), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 8.dp)) {

@@ -48,3 +48,17 @@ lines:
   - {speaker: A, ja: 翔太、また夏に来ようね。, en: "Shota, let's come again next summer.", es: "Shota, volvamos el próximo verano."}
   - {speaker: B, ja: うん。絶対に来よう。, en: "Yeah. We'll definitely come.", es: "Sí. Seguro que volvemos."}
   - {speaker: N, ja: 二人は、海の音を聞きながら、星を見ていました。, en: "Listening to the sound of the sea, the two kept looking at the stars.", es: "Escuchando el sonido del mar, los dos siguieron mirando las estrellas."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "What was the weather like at first?"
+    es: "¿Cómo estaba el tiempo al principio?"
+    options:
+      - {en: "It was raining", es: "Llovía"}
+      - {en: "It was snowing", es: "Nevaba"}
+      - {en: "It was very hot", es: "Hacía mucho calor"}
+  - en: "Who made the food?"
+    es: "¿Quién hizo la comida?"
+    options:
+      - {en: "Shota's mom", es: "La mamá de Shota"}
+      - {en: "Shota", es: "Shota"}
+      - {en: "Misaki", es: "Misaki"}

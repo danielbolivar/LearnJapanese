@@ -1,0 +1,9 @@
+id: d04
+title: {en: "Say it again, please", es: "Otra vez, por favor"}
+lines:
+  - {speaker: A, ja: 明日の会議は何時からですか。, en: "What time does tomorrow's meeting start?", es: "¿A qué hora empieza la reunión de mañana?"}
+  - {speaker: B, ja: すみません、もう一度お願いします。, en: "Sorry, once more, please.", es: "Perdón, otra vez, por favor."}
+  - {speaker: A, ja: 明日の、会議は、何時からですか。, en: "Tomorrow's meeting, what time does it start?", es: "La reunión de mañana, ¿a qué hora empieza?"}
+  - {speaker: B, ja: ああ、十時からです。, en: "Ah, it starts at ten.", es: "Ah, empieza a las diez."}
+  - {speaker: A, ja: ありがとう。助かります。, en: "Thanks. That helps.", es: "Gracias. Me ayuda mucho."}
+  - {speaker: B, ja: いいえ、大丈夫です。, en: "No problem.", es: "No hay problema."}

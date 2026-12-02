@@ -31,7 +31,8 @@ CREATE TABLE sentence (
     translation_es TEXT NOT NULL,
     audio TEXT NOT NULL,
     audio_slow TEXT NOT NULL,
-    voice TEXT NOT NULL DEFAULT ''     -- who says it (VOICEVOX character), so reviews can change voice
+    voice TEXT NOT NULL DEFAULT '',    -- who says it (VOICEVOX character), so reviews can change voice
+    pitch TEXT NOT NULL DEFAULT ''     -- accent phrases, each mora followed by H or L (pitch.py)
 );
 CREATE TABLE entry (
     id TEXT PRIMARY KEY,               -- JMdict sequence number, or a pipeline id for hand-made entries
@@ -67,7 +68,8 @@ CREATE TABLE episode (
     id TEXT PRIMARY KEY,
     position INTEGER NOT NULL UNIQUE,  -- easiest first
     title_en TEXT NOT NULL,
-    title_es TEXT NOT NULL
+    title_es TEXT NOT NULL,
+    dialogue INTEGER NOT NULL DEFAULT 0 -- 1: a mini dialogue whose B lines the learner says
 );
 CREATE TABLE episode_line (
     episode_id TEXT NOT NULL REFERENCES episode(id),
@@ -88,6 +90,14 @@ CREATE TABLE episode_token (
     word_id TEXT,
     entry_id TEXT REFERENCES entry(id),
     PRIMARY KEY (episode_id, line, position)
+);
+CREATE TABLE episode_question (        -- shown before an episode, answered after it
+    episode_id TEXT NOT NULL REFERENCES episode(id),
+    question INTEGER NOT NULL,
+    option INTEGER NOT NULL,           -- -1 is the question itself; 0 is the right answer, then the wrong ones
+    text_en TEXT NOT NULL,
+    text_es TEXT NOT NULL,
+    PRIMARY KEY (episode_id, question, option)
 );
 """
 
@@ -137,6 +147,8 @@ class BundleSentence:
     audio: str
     audio_slow: str
     voice: str = ""    # who says it; empty for episode lines (their voice comes from the speaker)
+    # Pitch accent as the voice says it (see pitch.py); empty when unknown.
+    pitch: str = ""
 
 
 @dataclass(frozen=True)
@@ -181,9 +193,9 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
         db.execute("INSERT INTO word VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                    (w.id, w.path_index, w.display, w.reading, w.meaning_en, w.meaning_es, w.freq_rank, w.freq_share, w.pos))
     for position, s in enumerate(bundle.sentences):
-        db.execute("INSERT INTO sentence VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        db.execute("INSERT INTO sentence VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                    (s.id, position, s.slot, s.japanese, s.translation_en, s.translation_es, s.audio, s.audio_slow,
-                    s.voice))
+                    s.voice, s.pitch))
         for i, t in enumerate(s.tokens):
             db.execute("INSERT INTO token VALUES (?, ?, ?, ?, ?, ?)",
                        (s.id, i, t.surface, t.reading, t.word_id, t.entry_id))
@@ -194,13 +206,17 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
     for c in bundle.credits:
         db.execute("INSERT INTO credit VALUES (?, ?, ?)", (c.subject, c.credit, c.license))
     for position, e in enumerate(bundle.episodes):
-        db.execute("INSERT INTO episode VALUES (?, ?, ?, ?)", (e.id, position, e.title_en, e.title_es))
+        db.execute("INSERT INTO episode VALUES (?, ?, ?, ?, ?)",
+                   (e.id, position, e.title_en, e.title_es, int(e.dialogue)))
         for n, (line, speaker) in enumerate(zip(e.lines, e.speakers)):
             db.execute("INSERT INTO episode_line VALUES (?, ?, ?, ?, ?, ?, ?)",
                        (e.id, n, speaker, line.japanese, line.translation_en, line.translation_es, line.audio))
             for i, t in enumerate(line.tokens):
                 db.execute("INSERT INTO episode_token VALUES (?, ?, ?, ?, ?, ?, ?)",
                            (e.id, n, i, t.surface, t.reading, t.word_id, t.entry_id))
+        for q, question in enumerate(e.questions):
+            for o, (en, es) in enumerate([(question.en, question.es)] + list(question.options), start=-1):
+                db.execute("INSERT INTO episode_question VALUES (?, ?, ?, ?, ?)", (e.id, q, o, en, es))
     db.commit()
     db.execute("VACUUM")
     db.close()
@@ -215,12 +231,13 @@ def read_bundle(path: Path) -> Bundle:
         for sid, surface, reading, word_id, entry_id in db.execute(
                 "SELECT sentence_id, surface, reading, word_id, entry_id FROM token ORDER BY sentence_id, position"):
             tokens.setdefault(sid, []).append(BundleToken(surface, reading, word_id, entry_id))
+        pitch = ", pitch" if any(c[1] == "pitch" for c in db.execute("PRAGMA table_info(sentence)")) else ", ''"
         sentences = [
             BundleSentence(id=sid, slot=slot, japanese=ja, translation_en=en, translation_es=es,
-                           tokens=tokens.get(sid, []), audio=audio, audio_slow=slow, voice=voice)
-            for sid, slot, ja, en, es, audio, slow, voice in db.execute(
-                "SELECT id, slot, japanese, translation_en, translation_es, audio, audio_slow, voice FROM sentence "
-                "ORDER BY position")
+                           tokens=tokens.get(sid, []), audio=audio, audio_slow=slow, voice=voice, pitch=marks)
+            for sid, slot, ja, en, es, audio, slow, voice, marks in db.execute(
+                "SELECT id, slot, japanese, translation_en, translation_es, audio, audio_slow, voice" + pitch
+                + " FROM sentence ORDER BY position")
         ]
         entries = [BundleEntry(*row) for row in db.execute(
             "SELECT id, headword, reading, gloss_en, gloss_es, gloss_es_source, audio FROM entry ORDER BY rowid")]
@@ -233,7 +250,7 @@ def read_bundle(path: Path) -> Bundle:
 
 
 def _read_episodes(db: sqlite3.Connection) -> list:
-    from .episodes import BundleEpisode
+    from .episodes import BundleEpisode, EpisodeQuestion
 
     if not db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'episode'").fetchone():
         return []
@@ -242,11 +259,20 @@ def _read_episodes(db: sqlite3.Connection) -> list:
             "SELECT episode_id, line, surface, reading, word_id, entry_id FROM episode_token ORDER BY episode_id, line, position"):
         tokens.setdefault((eid, line), []).append(BundleToken(surface, reading, word_id, entry_id))
     episodes = []
-    for eid, en, es in db.execute("SELECT id, title_en, title_es FROM episode ORDER BY position").fetchall():
+    has_dialogue = any(c[1] == "dialogue" for c in db.execute("PRAGMA table_info(episode)"))
+    select = "SELECT id, title_en, title_es" + (", dialogue" if has_dialogue else ", 0") + " FROM episode ORDER BY position"
+    for eid, en, es, dialogue in db.execute(select).fetchall():
         rows = db.execute("SELECT position, speaker, japanese, translation_en, translation_es, audio FROM episode_line "
                           "WHERE episode_id = ? ORDER BY position", (eid,)).fetchall()
         lines = [BundleSentence(id=f"{eid}-{n + 1:02d}", slot=0, japanese=ja, translation_en=l_en, translation_es=l_es,
                                 tokens=tokens.get((eid, n), []), audio=audio, audio_slow="")
                  for n, _, ja, l_en, l_es, audio in rows]
-        episodes.append(BundleEpisode(eid, en, es, lines, [r[1] for r in rows]))
+        questions = []
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'episode_question'").fetchone():
+            texts: dict[int, list[tuple[str, str]]] = {}
+            for q, q_en, q_es in db.execute("SELECT question, text_en, text_es FROM episode_question "
+                                            "WHERE episode_id = ? ORDER BY question, option", (eid,)):
+                texts.setdefault(q, []).append((q_en, q_es))
+            questions = [EpisodeQuestion(t[0][0], t[0][1], t[1:]) for _, t in sorted(texts.items())]
+        episodes.append(BundleEpisode(eid, en, es, lines, [r[1] for r in rows], questions, bool(dialogue)))
     return episodes

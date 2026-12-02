@@ -59,6 +59,10 @@
             android:name=".reminder.ReminderReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".reminder.EveningReviewReceiver"
+            android:exported="false" />
+
         <!-- Only system broadcasts, which other apps can't send. -->
         <receiver
             android:name=".reminder.ReminderRescheduleReceiver"

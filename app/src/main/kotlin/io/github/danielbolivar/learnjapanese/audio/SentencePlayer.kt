@@ -3,6 +3,7 @@ package io.github.danielbolivar.learnjapanese.audio
 import android.content.Context
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import io.github.danielbolivar.learnjapanese.LearnJapaneseApp
 
@@ -10,19 +11,37 @@ import io.github.danielbolivar.learnjapanese.LearnJapaneseApp
 class SentencePlayer(context: Context) {
     private val player = ExoPlayer.Builder(context).build()
     private val packs = (context.applicationContext as LearnJapaneseApp).audioPacks
+    private var onDone: (() -> Unit)? = null
 
-    /** Plays at normal speed, or slowed down further (pitch kept) for the Slow button. */
-    fun play(audioFile: String, slow: Boolean = false) {
+    init {
+        player.addListener(object : Player.Listener {
+            override fun onPlaybackStateChanged(state: Int) {
+                if (state == Player.STATE_ENDED) onDone?.also { onDone = null }?.invoke()
+            }
+        })
+    }
+
+    /**
+     * Plays at [pace] (1 as recorded; faster for sentences of strong words), or slowed down further for the Slow
+     * button. Pitch is kept either way.
+     */
+    fun play(audioFile: String, slow: Boolean = false, pace: Float = 1f, onDone: (() -> Unit)? = null) {
+        this.onDone = null
         // Not downloaded yet: stay silent rather than fail; Home shows the download.
-        val uri = packs.uri(audioFile) ?: return player.stop()
-        player.playbackParameters = PlaybackParameters(if (slow) SLOW_SPEED else 1f)
+        val uri = packs.uri(audioFile) ?: return player.stop().also { onDone?.invoke() }
+        this.onDone = onDone
+        player.playbackParameters = PlaybackParameters(if (slow) SLOW_SPEED else pace)
         player.setMediaItem(MediaItem.fromUri(uri))
         player.prepare()
         player.seekTo(0)
         player.play()
     }
 
-    fun stop() = player.stop()
+    /** Stops playing; a pending [play] onDone is dropped. */
+    fun stop() {
+        onDone = null
+        player.stop()
+    }
 
     fun release() = player.release()
 

@@ -45,7 +45,7 @@ internal fun ProgressSection(store: DeviceLearnerStore, onImported: () -> Unit) 
         scope.launch {
             status = withContext(Dispatchers.IO) {
                 runCatching {
-                    val text = ProgressFile.encode(ProgressData(store.answers(), store.finishedLessons(), store.exerciseResults()))
+                    val text = ProgressFile.encode(ProgressData(store.answers(), store.finishedLessons(), store.exerciseResults(), store.listeningChecks()))
                     context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
                 }.fold(onSuccess = { R.string.progress_exported }, onFailure = { R.string.progress_export_failed })
             }

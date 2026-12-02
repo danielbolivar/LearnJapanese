@@ -45,3 +45,17 @@ lines:
   - {speaker: B, ja: いいよ。僕も楽しかった。, en: "Sure. I had fun too.", es: "No hay de qué. Yo también me divertí."}
   - {speaker: A, ja: じゃあ、今度は佐藤くんの物を見に行こう。, en: "Then next time, let's go look at something for you.", es: "Entonces la próxima vez vamos a ver algo para ti."}
   - {speaker: B, ja: 本当？それはいいね。, en: "Really? That sounds good.", es: "¿En serio? Me parece bien."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "Who is the present for?"
+    es: "¿Para quién es el regalo?"
+    options:
+      - {en: "Yamada", es: "Yamada"}
+      - {en: "Tanaka", es: "Tanaka"}
+      - {en: "The shop clerk", es: "El dependiente"}
+  - en: "How do they pay for it?"
+    es: "¿Cómo lo pagan?"
+    options:
+      - {en: "Sato chips in too", es: "Sato también pone dinero"}
+      - {en: "Tanaka pays it all", es: "Tanaka lo paga todo"}
+      - {en: "Yamada pays", es: "Yamada lo paga"}

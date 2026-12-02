@@ -106,7 +106,7 @@ private val particleAsSaid = mapOf('は' to 'わ', 'へ' to 'え', 'を' to 'お
 
 private fun toHiragana(c: Char): Char = if (c in 'ァ'..'ヶ') c - 0x60 else c
 
-private fun isKanji(c: Char): Boolean =
+internal fun isKanji(c: Char): Boolean =
     Character.UnicodeScript.of(c.code) == Character.UnicodeScript.HAN
 
 private val vowelRows: Map<Char, String> = mapOf(

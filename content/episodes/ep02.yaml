@@ -42,3 +42,17 @@ lines:
   - {speaker: A, ja: あ、やっぱり、ずっと待ってたんだ。, en: "Ah, so you were waiting a long time after all.", es: "Ah, entonces sí me esperaste mucho."}
   - {speaker: B, ja: いや、ちょっとだけ。ちょっとだけだよ。, en: "No, just a little. Only a little.", es: "No, solo un poco. Solo un poquito."}
   - {speaker: N, ja: 二人は、話しながら店まで歩いて行きました。, en: "The two of them walked on to the restaurant, chatting.", es: "Los dos siguieron caminando hasta el restaurante, platicando."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "Why was Tanaka late?"
+    es: "¿Por qué llegó tarde Tanaka?"
+    options:
+      - {en: "Work wouldn't end", es: "El trabajo no terminaba"}
+      - {en: "She missed the train", es: "Perdió el tren"}
+      - {en: "She was sick", es: "Estaba enferma"}
+  - en: "Where do they decide to go?"
+    es: "¿Adónde deciden ir?"
+    options:
+      - {en: "The restaurant from last time", es: "Al restaurante de la última vez"}
+      - {en: "A new café", es: "A un café nuevo"}
+      - {en: "Sato's house", es: "A casa de Sato"}

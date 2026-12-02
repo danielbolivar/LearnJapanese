@@ -50,3 +50,17 @@ lines:
   - {speaker: A, ja: 今日は、すごい経験だったね。, en: "Today was quite an experience, huh.", es: "Hoy fue toda una experiencia, ¿no?"}
   - {speaker: B, ja: うん。タマ、もう外に逃げちゃ駄目だよ。, en: "Yeah. Tama, no more running off outside.", es: "Sí. Tama, ya no te escapes, ¿eh?"}
   - {speaker: N, ja: 猫は、由紀の手の中で寝ています。, en: "The cat is sleeping in Yuki's arms.", es: "La gata duerme en los brazos de Yuki."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "What is Yuki looking for?"
+    es: "¿Qué busca Yuki?"
+    options:
+      - {en: "Her cat", es: "Su gata"}
+      - {en: "Her phone", es: "Su teléfono"}
+      - {en: "Her friend", es: "A su amigo"}
+  - en: "Where do they find Tama?"
+    es: "¿Dónde encuentran a Tama?"
+    options:
+      - {en: "Up a tree by the station", es: "En un árbol junto a la estación"}
+      - {en: "Inside a shop", es: "Dentro de una tienda"}
+      - {en: "Under Yuki's bed", es: "Debajo de la cama de Yuki"}

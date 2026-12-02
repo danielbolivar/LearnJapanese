@@ -25,6 +25,8 @@ data class LessonItem(
     val exercise: ExerciseKind? = null,
     /** A recent mistake relived: the same sentence and exercise that went wrong. */
     val relive: Boolean = false,
+    /** Playback speed for [sentence]'s audio: 1 as recorded (slower than natural), more as its words grow strong. */
+    val pace: Float = 1f,
 )
 
 /**
@@ -34,6 +36,8 @@ data class LessonItem(
 data class Lesson(
     val items: List<LessonItem>,
     val repeats: List<Sentence> = items.filter { it.kind != ItemKind.Check }.takeLast(REPEATS_PER_LESSON).map { it.sentence },
+    /** A listening check-in ([LearningEngine.listeningCheck]) rather than a lesson. */
+    val checkIn: Boolean = false,
 ) {
     val newWords: List<Word> get() = items.filter { it.kind == ItemKind.New }.map { it.word }
     val reviews: Int get() = items.count { it.kind == ItemKind.Review }
@@ -86,6 +90,7 @@ class LearningEngine(
     private val wordsById by lazy { content.words().associateBy { it.id } }
     private val repeatScorer by lazy { RepeatScorer(content) }
     private val dictionary = Dictionary(content)
+    private val readingPractice by lazy { ReadingPractice(content, dictionary) }
     private val conjugations = Conjugations(content, dictionary)
     private val exerciseMaker = ExerciseMaker(content)
 
@@ -114,10 +119,17 @@ class LearningEngine(
             reviews++
         }
 
-        // Then new words, in frequency order, each in a sentence where it is the only unheard word.
+        // Then new words, in frequency order, each in a sentence where it is the only unheard word. Back after a
+        // gap with reviews waiting, the lesson is only those reviews: short and familiar.
+        val tuning = tuning()
+        val newWordsToday = when {
+            reviews > 0 && today(at, zone).welcomeBack -> 0
+            tuning == Tuning.Easier -> maxOf(MIN_NEW_WORDS_WHEN_EASIER, maxNewWordsPerLesson - 1)
+            else -> maxNewWordsPerLesson
+        }
         var newWords = 0
         for (word in content.words().sortedBy { it.rank }) {
-            if (newWords == maxNewWordsPerLesson || items.size >= maxItemsPerLesson) break
+            if (newWords >= newWordsToday || items.size >= maxItemsPerLesson) break
             if (word.id in heard) continue
             val sentence = content.sentences().firstOrNull { it.id !in used && it.teachesOnly(word.id, heard) } ?: continue
             items += LessonItem(sentence, word, ItemKind.New)
@@ -125,7 +137,20 @@ class LearningEngine(
             heard += word.id
             newWords++
         }
-        return Lesson((if (exerciseKinds.isEmpty()) items else withExercises(items, memory, used)) + again)
+        val lesson = (if (exerciseKinds.isEmpty()) items else withExercises(items, memory, used, tuning)) + again
+        return Lesson(lesson.map { it.copy(pace = paceFor(it, memory)) })
+    }
+
+    /**
+     * The native-speed ladder: a sentence whose words are all strong plays faster, up to just under natural
+     * speed ([Pace]). New words, checks, relived mistakes and words that just went wrong stay at recorded pace.
+     */
+    private fun paceFor(item: LessonItem, memory: Map<WordId, WordState>): Float {
+        if (item.kind != ItemKind.Review || item.relive) return 1f
+        if (memory[item.word.id]?.failedLast != false) return 1f
+        val weakest = item.sentence.wordIds.filter { it in wordsById }
+            .minOfOrNull { memory[it]?.memory?.stability ?: 0.0 } ?: return 1f
+        return Pace.forStability(weakest)
     }
 
     /**
@@ -136,9 +161,10 @@ class LearningEngine(
         items: List<LessonItem>,
         memory: Map<WordId, WordState>,
         used: MutableSet<SentenceId>,
+        tuning: Tuning = Tuning.Normal,
     ): List<LessonItem> {
         val reviews = items.filter { it.kind == ItemKind.Review && !it.relive }
-            .map { it.copy(exercise = available(stepFor(memory.getValue(it.word.id)))) }
+            .map { it.copy(exercise = available(stepFor(memory.getValue(it.word.id), tuning))) }
         val news = items.filter { it.kind == ItemKind.New }
         val mixed = items.filterTo(mutableListOf()) { it.relive }
         for (i in 0 until maxOf(reviews.size, news.size)) {
@@ -163,13 +189,31 @@ class LearningEngine(
     }
 
     /** The exercise a word is ready for: the stronger its memory, the closer to producing it. */
-    private fun stepFor(state: WordState): ExerciseKind {
-        val stability = state.memory?.stability ?: 0.0
+    private fun stepFor(state: WordState, tuning: Tuning = Tuning.Normal): ExerciseKind {
+        // Easier: a word needs a stronger memory before each harder step; harder: it climbs sooner.
+        val stability = (state.memory?.stability ?: 0.0) / tuning.thresholdScale
         return when {
             state.failedLast || stability < 1.0 -> ExerciseKind.MeaningPick
             stability < 4.0 -> ExerciseKind.FillGap
             stability < 14.0 -> ExerciseKind.BuildIt
             else -> ExerciseKind.SayIt
+        }
+    }
+
+    /**
+     * How lessons should lean, from the share of recent answers that were right: aiming at about 85% right, where
+     * practice is hard enough to teach and easy enough to succeed (Wilson et al. 2019; Bjork & Bjork 2011).
+     */
+    fun tuning(): Tuning {
+        val recent = (store.answers().map { it.at to (it.answer == Answer.Understood) } +
+            store.exerciseResults().map { it.at to it.right })
+            .sortedBy { it.first }.takeLast(TUNING_WINDOW)
+        if (recent.size < TUNING_MIN_ANSWERS) return Tuning.Normal
+        val right = recent.count { it.second }.toDouble() / recent.size
+        return when {
+            right < TUNING_LOW -> Tuning.Easier
+            right > TUNING_HIGH -> Tuning.Harder
+            else -> Tuning.Normal
         }
     }
 
@@ -276,6 +320,13 @@ class LearningEngine(
         return meaningCheckFor(sentence, content.sentences(), random)
     }
 
+    /**
+     * How close the learner's turn in a mini dialogue was: [line] is the line they tried to say, scored like
+     * Repeat. Practice only: nothing is recorded.
+     */
+    fun scoreDialogueLine(line: EpisodeLine, transcripts: List<String>): RepeatScore =
+        repeatScorer.score(line.asSentence(line.audio), transcripts)
+
     /** How a Say it attempt went, scored like Repeat. Good and Close count as right. */
     fun scoreSayIt(exercise: Exercise, transcripts: List<String>): RepeatScore =
         repeatScorer.score(exercise.sentence, transcripts)
@@ -376,7 +427,73 @@ class LearningEngine(
      */
     fun episodes(): List<EpisodeStatus> {
         val met = replay().keys
-        return content.episodes().map { EpisodeStatus(it, episodeCoverage(it, met)) }
+        return content.episodes().map { episode ->
+            val unmet = episode.wordTokens.distinct().filter { it !in met }.mapNotNull { wordsById[it] }
+            EpisodeStatus(episode, episodeCoverage(episode, met), unmet)
+        }
+    }
+
+    /**
+     * Whether a listening check-in is due: the learner has heard at least [CHECK_IN_MIN_WORDS] words, there are
+     * enough unseen sentences for one, and the last was [CHECK_IN_EVERY_DAYS] days ago or more.
+     */
+    fun listeningCheckDue(at: Instant): Boolean {
+        val last = store.listeningChecks().maxOfOrNull { it.at }
+        if (last != null && Duration.between(last, at).toDays() < CHECK_IN_EVERY_DAYS) return false
+        val heard = replay().keys
+        return heard.size >= CHECK_IN_MIN_WORDS && unseenSentences(heard).size >= CHECK_IN_SENTENCES
+    }
+
+    /**
+     * A listening check-in: [CHECK_IN_SENTENCES] sentences the learner has never answered, made only of words
+     * they have heard, played near native speed, each with the usual meaning check. It shows real listening
+     * growth rather than a feeling of it (Bjork, Dunlosky & Kornell 2013); its answers also count as reviews.
+     */
+    fun listeningCheck(at: Instant, random: Random = Random.Default): Lesson {
+        val memory = replay()
+        val chosen = unseenSentences(memory.keys).shuffled(random).take(CHECK_IN_SENTENCES)
+        val items = chosen.mapNotNull { sentence ->
+            // The item's word is the sentence's weakest one, only so the item has one; the check grades the sentence.
+            val word = sentence.wordIds.mapNotNull { wordsById[it] }.minByOrNull { memory[it.id]?.memory?.stability ?: 0.0 }
+                ?: return@mapNotNull null
+            LessonItem(sentence, word, ItemKind.Review, pace = Pace.STEP_2)
+        }
+        return Lesson(items, repeats = emptyList(), checkIn = true)
+    }
+
+    /**
+     * Sentences for hands-free review (audio only, for walks): sentences of due words first, most forgotten first,
+     * then of the words heard most recently, each made only of heard words. Nothing new is taught without a screen.
+     */
+    fun handsFreeSentences(at: Instant, count: Int = HANDS_FREE_SENTENCES): List<Sentence> {
+        val memory = replay()
+        val used = mutableSetOf<SentenceId>()
+        val out = mutableListOf<Sentence>()
+        val due = memory.entries.filter { (_, m) -> m.isDue(at) }.sortedBy { (_, m) -> m.retrievability(at) }
+        val recent = memory.entries.sortedByDescending { (_, m) -> m.lastReviewAt }
+        for ((id, m) in due + recent) {
+            if (out.size == count) break
+            val sentence = reviewSentence(id, memory.keys, used, m) ?: continue
+            out += sentence
+            used += sentence.id
+        }
+        return out
+    }
+
+    /**
+     * A reading practice session of words the learner has met: kana while a word is young, kanji once it is strong.
+     * Meanings are in [language]. Empty until there are enough words to make options from.
+     */
+    fun readingItems(language: String, count: Int = READING_ITEMS, random: Random = Random.Default): List<ReadingItem> =
+        readingPractice.items(replay().mapValues { (_, m) -> m.memory?.stability }, wordsById, language, count, random)
+
+    fun recordListeningCheck(check: ListeningCheck) = store.appendListeningCheck(check)
+
+    fun listeningChecks(): List<ListeningCheck> = store.listeningChecks().sortedBy { it.at }
+
+    private fun unseenSentences(heard: Set<WordId>): List<Sentence> {
+        val seen = store.answers().mapTo(mutableSetOf()) { it.sentenceId } + store.exerciseResults().map { it.sentenceId }
+        return content.sentences().filter { it.id !in seen && it.wordIds.isNotEmpty() && heard.containsAll(it.wordIds) }
     }
 
     /** Listening to an episode to the end counts as finishing a lesson for the streak. */
@@ -455,6 +572,7 @@ private class WordState(private val needsProduction: Boolean) {
     var memory: Memory? = null
         private set
     private var lastReview: Instant = Instant.EPOCH
+    val lastReviewAt: Instant get() = lastReview
     private val sentencesUnderstood = mutableSetOf<SentenceId>()
     private val daysUnderstood = mutableSetOf<LocalDate>()
     private var failsInARow = 0
@@ -510,3 +628,55 @@ private class WordState(private val needsProduction: Boolean) {
 }
 
 private fun daysBetween(from: Instant, to: Instant): Double = Duration.between(from, to).toMillis() / 86_400_000.0
+
+/**
+ * Steps of the native-speed ladder. Sentences are recorded at about 0.8x natural speed (audio rules in the plan),
+ * so 1.25 would be natural speed; the top step stays just under it so sentences never stop being clear (the
+ * owner's rule). Adaptation to faster speech: Dupoux & Green 1997; Adank & Janse 2009.
+ */
+object Pace {
+    /** Weakest word's FSRS stability (days) at which each faster step starts. */
+    const val STEP_1_DAYS = 7.0
+    const val STEP_2_DAYS = 30.0
+    const val STEP_1 = 1.1f
+    const val STEP_2 = 1.2f
+
+    fun forStability(days: Double): Float = when {
+        days >= STEP_2_DAYS -> STEP_2
+        days >= STEP_1_DAYS -> STEP_1
+        else -> 1f
+    }
+}
+
+/**
+ * Which way lessons lean to keep about 85% of answers right. [thresholdScale] multiplies the memory strength a word
+ * needs before each harder exercise.
+ */
+enum class Tuning(val thresholdScale: Double) {
+    /** Under [TUNING_LOW] right: one new word less per lesson, and words stay longer on recognition. */
+    Easier(2.0),
+    Normal(1.0),
+
+    /** Over [TUNING_HIGH] right: words move to Build it and Say it sooner. New words stay as they are. */
+    Harder(0.5),
+}
+
+/** The recent answers [LearningEngine.tuning] looks at, and how many it needs before it leans either way. */
+const val TUNING_WINDOW = 40
+const val TUNING_MIN_ANSWERS = 20
+const val TUNING_LOW = 0.80
+const val TUNING_HIGH = 0.90
+
+/** New words per lesson never drop below this when lessons lean easier. */
+const val MIN_NEW_WORDS_WHEN_EASIER = 2
+
+/** A listening check-in: how often, how long, and how many words the learner needs first. Design choices. */
+const val CHECK_IN_EVERY_DAYS = 14L
+const val CHECK_IN_SENTENCES = 10
+const val CHECK_IN_MIN_WORDS = 60
+
+/** How many sentences one hands-free review plays: about 5 minutes. A design choice. */
+const val HANDS_FREE_SENTENCES = 12
+
+/** Words in a reading practice session. A design choice: about two minutes. */
+const val READING_ITEMS = 10

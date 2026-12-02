@@ -52,6 +52,12 @@ class InMemoryLearnerStore : LearnerStore {
         finishedLessons += record
     }
 
+    private val checks = mutableListOf<ListeningCheck>()
+    override fun listeningChecks(): List<ListeningCheck> = checks.toList()
+    override fun appendListeningCheck(check: ListeningCheck) {
+        checks += check
+    }
+
     private val exercises = mutableListOf<ExerciseResult>()
     override fun exerciseResults(): List<ExerciseResult> = exercises.toList()
     override fun appendExerciseResult(result: ExerciseResult) {
