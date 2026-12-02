@@ -51,6 +51,17 @@ CREATE TABLE token (
     entry_id TEXT REFERENCES entry(id), -- dictionary entry; NULL only for punctuation
     PRIMARY KEY (sentence_id, position)
 );
+CREATE TABLE conjugated_form (
+    surface TEXT NOT NULL,             -- a conjugated verb or adjective as written in sentences (見ました)
+    word_id TEXT NOT NULL,             -- the word it conjugates (見る; 為る for 勉強しました)
+    meaning_en TEXT NOT NULL,          -- what the whole form means ("saw")
+    meaning_es TEXT NOT NULL,
+    PRIMARY KEY (surface, word_id)
+);
+CREATE TABLE speech (
+    id TEXT PRIMARY KEY,               -- sentence id, or episode line id
+    text TEXT NOT NULL                 -- what the voice was given (kana where it misreads the kanji)
+);
 CREATE TABLE credit (subject TEXT NOT NULL, credit TEXT NOT NULL, license TEXT NOT NULL);
 CREATE TABLE episode (
     id TEXT PRIMARY KEY,
@@ -129,6 +140,14 @@ class BundleSentence:
 
 
 @dataclass(frozen=True)
+class BundleFormMeaning:
+    surface: str
+    word_id: str
+    meaning_en: str
+    meaning_es: str
+
+
+@dataclass(frozen=True)
 class Credit:
     subject: str
     credit: str
@@ -143,6 +162,8 @@ class Bundle:
     version: str = "dev"
     entries: list[BundleEntry] = field(default_factory=list)
     episodes: list = field(default_factory=list)  # list[episodes.BundleEpisode]
+    forms: list[BundleFormMeaning] = field(default_factory=list)
+    speech: dict[str, str] = field(default_factory=dict)  # sentence or line id -> text given to the voice
 
 
 def write_bundle(bundle: Bundle, out: Path) -> None:
@@ -166,6 +187,10 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
         for i, t in enumerate(s.tokens):
             db.execute("INSERT INTO token VALUES (?, ?, ?, ?, ?, ?)",
                        (s.id, i, t.surface, t.reading, t.word_id, t.entry_id))
+    for sid, text in bundle.speech.items():
+        db.execute("INSERT INTO speech VALUES (?, ?)", (sid, text))
+    for f in bundle.forms:
+        db.execute("INSERT INTO conjugated_form VALUES (?, ?, ?, ?)", (f.surface, f.word_id, f.meaning_en, f.meaning_es))
     for c in bundle.credits:
         db.execute("INSERT INTO credit VALUES (?, ?, ?)", (c.subject, c.credit, c.license))
     for position, e in enumerate(bundle.episodes):

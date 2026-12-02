@@ -8,6 +8,7 @@ import io.github.danielbolivar.learnjapanese.engine.EntryId
 import io.github.danielbolivar.learnjapanese.engine.Episode
 import io.github.danielbolivar.learnjapanese.engine.EpisodeId
 import io.github.danielbolivar.learnjapanese.engine.EpisodeLine
+import io.github.danielbolivar.learnjapanese.engine.FormMeaning
 import io.github.danielbolivar.learnjapanese.engine.Sentence
 import io.github.danielbolivar.learnjapanese.engine.SentenceId
 import io.github.danielbolivar.learnjapanese.engine.Token
@@ -24,11 +25,13 @@ class ContentBundle private constructor(
     private val sentences: List<Sentence>,
     private val entries: List<DictionaryEntry>,
     private val episodes: List<Episode>,
+    private val formMeanings: List<FormMeaning>,
 ) : ContentSource {
     override fun words(): List<Word> = words
     override fun sentences(): List<Sentence> = sentences
     override fun entries(): List<DictionaryEntry> = entries
     override fun episodes(): List<Episode> = episodes
+    override fun formMeanings(): List<FormMeaning> = formMeanings
 
     companion object {
         private const val ASSET = "content/content.db"
@@ -44,6 +47,7 @@ class ContentBundle private constructor(
                     readSentences(db, hasDictionary),
                     if (hasDictionary) readEntries(db) else emptyList(),
                     if (db.hasTable("episode")) readEpisodes(db) else emptyList(),
+                    if (db.hasTable("conjugated_form")) readFormMeanings(db) else emptyList(),
                 )
             }
         }
@@ -142,6 +146,16 @@ class ContentBundle private constructor(
 
         private fun SQLiteDatabase.hasColumn(table: String, column: String): Boolean =
             rawQuery("SELECT 1 FROM pragma_table_info(?) WHERE name = ?", arrayOf(table, column)).use { it.moveToFirst() }
+
+        /** What each conjugated form means (bundles from #61 on). */
+        private fun readFormMeanings(db: SQLiteDatabase): List<FormMeaning> =
+            db.rawQuery("SELECT surface, word_id, meaning_en, meaning_es FROM conjugated_form", null).use { c ->
+                buildList {
+                    while (c.moveToNext()) {
+                        add(FormMeaning(c.getString(0), WordId(c.getString(1)), mapOf("en" to c.getString(2), "es" to c.getString(3))))
+                    }
+                }
+            }
 
         /** Dictionary entries (bundles from #10 on). Older bundles have none; course words then fall back to the word list. */
         private fun readEntries(db: SQLiteDatabase): List<DictionaryEntry> =
