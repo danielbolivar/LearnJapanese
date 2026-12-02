@@ -292,8 +292,14 @@ class LearningEngine(
      * Like [lookUp] for the token at [index] of a sentence, plus the conjugated word it belongs to (見 in
      * 見ました shows 見ました, from 見る, polite and past).
      */
-    fun lookUp(tokens: List<Token>, index: Int): WordLookup? =
-        lookUp(tokens[index])?.copy(form = conjugations.formAt(tokens, index))
+    fun lookUp(tokens: List<Token>, index: Int): WordLookup? {
+        val token = tokens[index]
+        val found = lookUp(token) ?: return null
+        val readingHere = token.reading.takeIf {
+            token.surface == found.entry.headword && it.isNotBlank() && it != found.entry.reading
+        }
+        return found.copy(form = conjugations.formAt(tokens, index), readingHere = readingHere)
+    }
 
     /** Known by the known-word rule ([knownWords]), heard in an answered sentence, or new. */
     fun wordStatus(id: WordId): WordStatus {

@@ -55,6 +55,8 @@ data class ConjugatedForm(
     val reading: String,
     val dictionaryForm: String,
     val inflections: List<Inflection>,
+    /** What the whole form means, per app language code ("vi, miré"); empty when the bundle doesn't say. */
+    val meanings: Map<String, String> = emptyMap(),
 )
 
 /**
@@ -63,6 +65,7 @@ data class ConjugatedForm(
  */
 internal class Conjugations(content: ContentSource, private val dictionary: Dictionary) {
     private val classes by lazy { content.words().associate { it.id.value to it.partOfSpeech.ifEmpty { it.wordClass } } }
+    private val meanings by lazy { content.formMeanings().associate { (it.surface to it.wordId.value) to it.meanings } }
 
     /** The conjugated word that the token at [index] belongs to, or null when it is a plain word. */
     fun formAt(tokens: List<Token>, index: Int): ConjugatedForm? {
@@ -79,6 +82,7 @@ internal class Conjugations(content: ContentSource, private val dictionary: Dict
             reading = pieces.joinToString("") { it.reading },
             dictionaryForm = dictionaryForm,
             inflections = inflections(pieces.drop(headIndex + 1)),
+            meanings = meanings[surface to id(head)].orEmpty(),
         )
     }
 

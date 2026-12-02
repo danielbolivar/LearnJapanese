@@ -66,6 +66,14 @@ fun DictionarySheet(
                     if (entry.reading != entry.headword) {
                         Text(entry.reading, fontSize = 20.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
                     }
+                    lookup.readingHere?.let { here ->
+                        Text(
+                            stringResource(R.string.dictionary_read_here, here),
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.primary,
+                        )
+                    }
                 }
                 entry.audio?.let { audio ->
                     FilledIconButton(
@@ -133,6 +141,14 @@ private fun ConjugatedFormCard(form: ConjugatedForm) {
         Text(form.surface, fontSize = 32.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
         if (form.reading != form.surface) {
             Text(form.reading, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+        }
+        (form.meanings[appLanguage()] ?: form.meanings["en"])?.let { meaning ->
+            Text(
+                stringResource(R.string.dictionary_means_here, meaning),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.primary,
+            )
         }
         Text(
             "${stringResource(R.string.dictionary_from)} ${form.dictionaryForm}",

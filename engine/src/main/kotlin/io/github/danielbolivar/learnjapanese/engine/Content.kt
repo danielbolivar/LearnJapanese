@@ -93,4 +93,17 @@ interface ContentSource {
 
     /** Podcast episodes, easiest first. Empty for bundles made before podcast mode. */
     fun episodes(): List<Episode> = emptyList()
+
+    /** What each conjugated form of the course means (見ました: "vi, miré"). Empty for older bundles. */
+    fun formMeanings(): List<FormMeaning> = emptyList()
 }
+
+/**
+ * The meaning of a conjugated form as a whole: [surface] as written in sentences (勉強しました), [wordId] the
+ * verb or adjective it conjugates (為る), [meanings] per app language code.
+ */
+data class FormMeaning(
+    val surface: String,
+    val wordId: WordId,
+    val meanings: Map<String, String>,
+)

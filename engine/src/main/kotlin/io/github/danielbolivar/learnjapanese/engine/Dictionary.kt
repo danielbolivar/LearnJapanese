@@ -21,6 +21,8 @@ data class WordLookup(
     val wordId: WordId?,
     val status: WordStatus?,
     val form: ConjugatedForm? = null,
+    /** How the token is read in its sentence, when that differs from the entry's reading (人: じん in 日本人). */
+    val readingHere: String? = null,
 )
 
 /** Finds the dictionary entry of a token. */

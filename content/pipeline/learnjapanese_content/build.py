@@ -30,6 +30,7 @@ from .bundle import Bundle, BundleEntry, BundleSentence, Credit, write_bundle
 from .course import course_files, load_course
 from .dictionary import JMDICT_CREDIT, Jmdict, course_entries
 from .episodes import BundleEpisode, episode_files, load_episodes
+from .forms import load_forms, missing_forms
 from .frequency import load_frequency
 from .verifier import check_sentences, verify
 
@@ -56,15 +57,19 @@ def entry_audio(entry: BundleEntry) -> str:
 
 
 def reusable(previous: Path | None) -> tuple[dict[str, str], dict[str, tuple[str, str]]]:
-    """An earlier bundle's sentence and episode line ids -> Japanese, and entry id -> (reading, audio file)."""
+    """An earlier bundle's sentence and episode line ids -> text the voice was given (the Japanese, for
+    bundles made before the speech table), and entry id -> (reading, audio file)."""
     if previous is None or not (previous / "content.db").is_file():
         return {}, {}
     db = sqlite3.connect(previous / "content.db")
     try:
-        sentences = dict(db.execute("SELECT id, japanese FROM sentence"))
-        if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'episode_line'").fetchone():
+        def has(table: str) -> bool:
+            return db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)).fetchone() is not None
+        said = dict(db.execute("SELECT id, text FROM speech")) if has("speech") else {}
+        sentences = {i: said.get(i, ja) for i, ja in db.execute("SELECT id, japanese FROM sentence")}
+        if has("episode_line"):
             # A line's audio file is named by its id, and its voice by its speaker.
-            sentences |= {audio[:-5] + "/" + speaker: ja for audio, speaker, ja in
+            sentences |= {audio[:-5] + "/" + speaker: said.get(audio[:-5], ja) for audio, speaker, ja in
                           db.execute("SELECT audio, speaker, japanese FROM episode_line")}
         entries = {}
         if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'entry'").fetchone():
@@ -98,7 +103,7 @@ def synthesize(sentences: list[BundleSentence], entries: list[BundleEntry], spee
     made = 0
     for i, s in enumerate(sentences):
         names = [s.audio, s.audio_slow]
-        if previous and old_sentences.get(s.id) == s.japanese and all((previous / "audio" / n).is_file() for n in names):
+        if previous and old_sentences.get(s.id) == speech[s.id] and all((previous / "audio" / n).is_file() for n in names):
             for n in names:
                 shutil.copyfile(previous / "audio" / n, audio / n)
             continue
@@ -110,7 +115,7 @@ def synthesize(sentences: list[BundleSentence], entries: list[BundleEntry], spee
             print(f"audio {i + 1}/{len(sentences)}", flush=True)
     for line, speaker in lines:
         old = previous / "audio" / line.audio if previous else None
-        if old and old_sentences.get(f"{line.id}/{speaker}") == line.japanese and old.is_file():
+        if old and old_sentences.get(f"{line.id}/{speaker}") == speech[line.id] and old.is_file():
             shutil.copyfile(old, audio / line.audio)
             continue
         eng, v = voice(SPEAKER_VOICE[speaker])
@@ -165,7 +170,10 @@ def main(argv: list[str] | None = None) -> int:
     course = load_course(sources, load_frequency(COURSE / "tubelex-ja-top5000.tsv"))
     episodes, episode_problems, episode_speech = load_episodes(
         opts.episodes if opts.episodes is not None else episode_files(EPISODES), course.words)
-    problems = course.problems + check_sentences(course.words, course.sentences) + episode_problems
+    forms, form_problems = load_forms()
+    token_lists = [s.tokens for s in course.sentences] + [line.tokens for e in episodes for line in e.lines]
+    problems = (course.problems + check_sentences(course.words, course.sentences) + episode_problems + form_problems
+                + missing_forms(token_lists, course.words, forms))
     if problems:
         print("\n".join(problems[:200]), file=sys.stderr)
         return 1
@@ -186,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
     credits = list(TEXT_CREDITS) + ([JMDICT_CREDIT] if entries else [])
     version = f"{len(course.words)}-words-{date.today().isoformat()}"
     write_bundle(Bundle(words=course.words, sentences=sentences, entries=entries, credits=credits, version=version,
-                        episodes=episodes), opts.out)
+                        episodes=episodes, forms=forms, speech=speech), opts.out)
     if opts.no_audio:
         print(f"{len(course.words)} words, {len(sentences)} sentences, {len(entries)} entries, "
               f"{len(episodes)} episodes; text checks passed")
@@ -208,7 +216,7 @@ def main(argv: list[str] | None = None) -> int:
     credits += [Credit("Audio", "Generated with VOICEVOX (https://voicevox.hiroshiba.jp/)", AUDIO_TERMS)]
     credits += [Credit("Voice", f"VOICEVOX:{name}", AUDIO_TERMS) for name in used]
     write_bundle(Bundle(words=course.words, sentences=sentences, entries=voiced, credits=credits, version=version,
-                        episodes=episodes), opts.out)
+                        episodes=episodes, forms=forms, speech=speech), opts.out)
 
     problems = verify(opts.out, require_entries=bool(entries))
     if problems:
