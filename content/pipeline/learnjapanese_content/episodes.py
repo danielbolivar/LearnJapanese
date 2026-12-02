@@ -19,6 +19,7 @@ import yaml
 
 from .bundle import BundleSentence, BundleToken, BundleWord
 from .course import is_unteachable, tokenize
+from .readings import voice_readings
 
 SPEAKERS = ("A", "B", "N")
 
@@ -54,9 +55,13 @@ def load_episodes(paths: list[Path], words: list[BundleWord]) -> tuple[list[Bund
             speaker = line.get("speaker")
             if speaker not in SPEAKERS:
                 problems.append(f"{lid}: speaker must be one of {', '.join(SPEAKERS)}")
-            speech[lid] = line.get("tts", line["ja"])
+            morphemes = tokenize(line["ja"])
+            if "tts" in line:
+                speech[lid], said = line["tts"], [m.reading for m in morphemes]
+            else:
+                speech[lid], said, _ = voice_readings(morphemes)
             tokens = []
-            for m in tokenize(line["ja"]):
+            for m, reading in zip(morphemes, said):
                 word_id = None
                 if not is_unteachable(m):
                     if m.lemma in index:
@@ -64,7 +69,7 @@ def load_episodes(paths: list[Path], words: list[BundleWord]) -> tuple[list[Bund
                         positions.append(index[m.lemma])
                     else:
                         problems.append(f"{lid}: {m.surface} ({m.lemma}, {m.pos}) is not a course word")
-                tokens.append(BundleToken(m.surface, m.reading, word_id))
+                tokens.append(BundleToken(m.surface, reading, word_id))
             lines.append(BundleSentence(
                 id=lid, slot=0, japanese=line["ja"], translation_en=str(line.get("en", "")),
                 translation_es=str(line.get("es", "")), tokens=tokens, audio=f"{lid}.opus", audio_slow="",

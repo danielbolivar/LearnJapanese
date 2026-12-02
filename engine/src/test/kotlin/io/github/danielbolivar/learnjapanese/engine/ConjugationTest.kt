@@ -33,6 +33,7 @@ class ConjugationTest {
         override fun words() = words
         override fun sentences() = emptyList<Sentence>()
         override fun entries() = entries
+        override fun formMeanings() = listOf(FormMeaning("見ました", WordId("見る"), mapOf("es" to "vi, miré", "en" to "saw")))
     }
     private val engine = LearningEngine(content, InMemoryLearnerStore())
 
@@ -119,5 +120,20 @@ class ConjugationTest {
 
         assertNull(engine.lookUp(plain, 0)!!.form)
         assertNull(engine.lookUp(plain, 1)!!.form)
+    }
+
+    @Test
+    fun `a conjugated form carries what it means as a whole`() {
+        val tokens = listOf(mi, t("まし", "まし", "ます"), t("た", "た", "た"))
+
+        assertEquals(mapOf("es" to "vi, miré", "en" to "saw"), engine.lookUp(tokens, 0)!!.form!!.meanings)
+    }
+
+    @Test
+    fun `a token read differently from its entry says how it is read here`() {
+        val tokens = listOf(t("日本", "にほん", null), t("見る", "けん", "見る", "mi"))
+
+        assertEquals("けん", engine.lookUp(tokens, 1)!!.readingHere)
+        assertNull(engine.lookUp(listOf(t("見る", "みる", "見る", "mi")), 0)!!.readingHere)
     }
 }

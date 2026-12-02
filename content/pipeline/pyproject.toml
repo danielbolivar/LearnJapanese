@@ -3,10 +3,10 @@ name = "learnjapanese-content"
 version = "0.1.0"
 description = "Build-time content pipeline and verifier for LearnJapanese"
 requires-python = ">=3.11"
-dependencies = ["fugashi>=1.3", "unidic-lite>=1.0.8", "pyyaml>=6"]
+dependencies = ["fugashi>=1.3", "unidic-lite>=1.0.8", "pyyaml>=6", "pyopenjtalk>=0.3"]
 
 [project.optional-dependencies]
-audio = ["pyopenjtalk>=0.3", "numpy"]
+audio = ["numpy"]
 test = ["pytest>=8"]
 
 [tool.pytest.ini_options]

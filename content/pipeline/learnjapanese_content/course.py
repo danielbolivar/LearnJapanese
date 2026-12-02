@@ -16,6 +16,7 @@ import yaml
 
 from .bundle import BundleSentence, BundleToken, BundleWord
 from .frequency import Entry
+from .readings import voice_readings
 
 
 @dataclass(frozen=True)
@@ -142,10 +143,15 @@ def load_course(source: Path | list[Path], frequency: list[Entry]) -> Course:
     for word, w in zip(words, data["words"]):
         for n, s in enumerate(w.get("sentences", []), start=1):
             sid = f"w{serial[word.id]:03d}-{n}"
-            # `tts` spells a sentence for the voice when it would misread the written one.
-            speech[sid] = s.get("tts", s["ja"])
+            morphemes = tokenize(s["ja"])
+            fallback = [readings.get(m.surface, m.reading) for m in morphemes]
+            if "tts" in s:
+                # `tts` spells a sentence for the voice by hand; the furigana then come from UniDic.
+                speech[sid], said = s["tts"], fallback
+            else:
+                speech[sid], said, _ = voice_readings(morphemes, fallback)
             tokens = []
-            for m in tokenize(s["ja"]):
+            for m, reading in zip(morphemes, said):
                 if is_unteachable(m):
                     word_id = None
                 elif m.lemma in ids:
@@ -153,7 +159,6 @@ def load_course(source: Path | list[Path], frequency: list[Entry]) -> Course:
                 else:
                     word_id = None
                     problems.append(f"{sid}: {m.surface} ({m.lemma}, {m.pos}) is not a course word")
-                reading = readings.get(m.surface, m.reading)
                 tokens.append(BundleToken(m.surface, reading, word_id))
             sentences.append(BundleSentence(
                 id=sid, slot=word.path_index, japanese=s["ja"],
