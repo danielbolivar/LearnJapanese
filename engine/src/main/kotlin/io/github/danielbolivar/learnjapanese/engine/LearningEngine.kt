@@ -149,8 +149,10 @@ class LearningEngine(
         news.withIndex().reversed().forEach { (n, item) ->
             // Words heard by the time of the check: before the lesson, plus this lesson's new words up to this one.
             val heard = memory.keys + news.take(n + 1).map { it.word.id }
+            // Another sentence, in another voice when there is one, so the word is heard as said by someone else.
             val sentence = content.sentences()
-                .firstOrNull { it.id !in used && item.word.id in it.wordIds && heard.containsAll(it.wordIds) }
+                .filter { it.id !in used && item.word.id in it.wordIds && heard.containsAll(it.wordIds) }
+                .minByOrNull { item.sentence.voice.isNotEmpty() && it.voice == item.sentence.voice }
                 ?: item.sentence
             used += sentence.id
             val kind = available(if (n % 2 == 0) ExerciseKind.MeaningPick else ExerciseKind.FillGap)
@@ -389,11 +391,16 @@ class LearningEngine(
     fun today(at: Instant, zone: java.time.ZoneId): Today =
         streakOn(at.atZone(zone).toLocalDate(), store.finishedLessons().mapTo(mutableSetOf()) { it.date })
 
-    /** A sentence to bring [wordId] back in: never one already in this lesson, preferably one not heard yet. */
-    private fun reviewSentence(wordId: WordId, heard: Set<WordId>, used: Set<SentenceId>, m: WordState): Sentence? =
-        content.sentences()
+    /**
+     * A sentence to bring [wordId] back in: never one already in this lesson, preferably one not heard yet, and
+     * then one in a different voice from the last time the word was heard (talker variability: Barcroft & Sommers 2005).
+     */
+    private fun reviewSentence(wordId: WordId, heard: Set<WordId>, used: Set<SentenceId>, m: WordState): Sentence? {
+        val lastVoice = m.lastSentence?.let { sentencesById[it]?.voice }.orEmpty()
+        return content.sentences()
             .filter { it.id !in used && wordId in it.wordIds && heard.containsAll(it.wordIds) }
-            .minByOrNull { m.timesHeard[it.id] ?: 0 }
+            .minWithOrNull(compareBy({ m.timesHeard[it.id] ?: 0 }, { lastVoice.isNotEmpty() && it.voice == lastVoice }))
+    }
 
     private fun Sentence.teachesOnly(newWord: WordId, heard: Set<WordId>): Boolean =
         newWord in wordIds && (wordIds - heard) == setOf(newWord)
@@ -454,6 +461,9 @@ private class WordState(private val needsProduction: Boolean) {
     val failedLast: Boolean get() = failsInARow > 0
     private var producedRight = false
     val timesHeard = mutableMapOf<SentenceId, Int>()
+    /** The sentence the word was last reviewed in. */
+    var lastSentence: SentenceId? = null
+        private set
     var known = false
         private set
 
@@ -468,6 +478,7 @@ private class WordState(private val needsProduction: Boolean) {
         val current = memory
         memory = if (current == null) Fsrs.first(grade) else Fsrs.review(current, grade, daysBetween(lastReview, at))
         lastReview = at
+        lastSentence = sentence
         timesHeard[sentence] = (timesHeard[sentence] ?: 0) + 1
         if (grade == Grade.Good) {
             if (mistake != null && ++rightSinceMistake >= MISTAKE_CLEARED_AFTER) mistake = null

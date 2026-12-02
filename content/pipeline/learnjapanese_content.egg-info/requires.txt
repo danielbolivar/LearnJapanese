@@ -1,0 +1,10 @@
+fugashi>=1.3
+unidic-lite>=1.0.8
+pyyaml>=6
+
+[audio]
+pyopenjtalk>=0.3
+numpy
+
+[test]
+pytest>=8

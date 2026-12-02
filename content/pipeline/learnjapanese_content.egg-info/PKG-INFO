@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: learnjapanese-content
+Version: 0.1.0
+Summary: Build-time content pipeline and verifier for LearnJapanese
+Requires-Python: >=3.11
+Requires-Dist: fugashi>=1.3
+Requires-Dist: unidic-lite>=1.0.8
+Requires-Dist: pyyaml>=6
+Provides-Extra: audio
+Requires-Dist: pyopenjtalk>=0.3; extra == "audio"
+Requires-Dist: numpy; extra == "audio"
+Provides-Extra: test
+Requires-Dist: pytest>=8; extra == "test"

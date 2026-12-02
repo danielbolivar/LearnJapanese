@@ -173,6 +173,7 @@ The owner asked (2026-12-02) that every learning rule be checked against the lit
 | Each new word is checked again 3 items after it is taught | Within-session retrieval after a short gap (Nakata 2017; Barcroft 2007) | None found |
 | Reviews pick the exercise by memory strength (recognition first, production later) | Laufer & Goldstein (2004) strength ladder; each direction trains its own knowledge (Webb 2009; Griffin & Harley 1996) | Thresholds on FSRS stability are design choices |
 | A word is known only after it was also produced | Form recall is the strongest level of word knowledge (Laufer & Goldstein 2004); production from meaning beats imitation (Kang, Gollan & Pashler 2013) | Makes "known" slower to reach, by design |
+| A review or check prefers a sentence in a different voice from the last time the word was heard (after preferring a sentence not heard yet) | Words heard from several talkers are learned and recognized better (Barcroft & Sommers 2005; Sommers & Barcroft 2007); high variability training generalizes to new voices (Thomson 2018). See `features-from-the-literature.md` | Five voices is a design choice; the studies used up to six talkers. TTS voices vary less than people do |
 
 ### What we are not doing, and why
 

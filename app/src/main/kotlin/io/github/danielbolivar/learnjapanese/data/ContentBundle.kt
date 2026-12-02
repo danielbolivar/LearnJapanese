@@ -144,6 +144,9 @@ class ContentBundle private constructor(
         private fun SQLiteDatabase.hasTable(name: String): Boolean =
             rawQuery("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", arrayOf(name)).use { it.moveToFirst() }
 
+        private fun SQLiteDatabase.hasColumn(table: String, column: String): Boolean =
+            rawQuery("SELECT 1 FROM pragma_table_info(?) WHERE name = ?", arrayOf(table, column)).use { it.moveToFirst() }
+
         /** What each conjugated form means (bundles from #61 on). */
         private fun readFormMeanings(db: SQLiteDatabase): List<FormMeaning> =
             db.rawQuery("SELECT surface, word_id, meaning_en, meaning_es FROM conjugated_form", null).use { c ->
@@ -189,8 +192,10 @@ class ContentBundle private constructor(
                 }
                 bySentence
             }
+            // Bundles made before sentences named their voice have no voice column.
+            val voiceColumn = if (db.hasColumn("sentence", "voice")) "voice" else "''"
             return db.rawQuery(
-                "SELECT id, japanese, translation_en, translation_es, audio, audio_slow FROM sentence ORDER BY position",
+                "SELECT id, japanese, translation_en, translation_es, audio, audio_slow, $voiceColumn FROM sentence ORDER BY position",
                 null,
             ).use { c ->
                 buildList {
@@ -204,6 +209,7 @@ class ContentBundle private constructor(
                                 translations = mapOf("en" to c.getString(2), "es" to c.getString(3)),
                                 audio = c.getString(4),
                                 slowAudio = c.getString(5),
+                                voice = c.getString(6),
                             ),
                         )
                     }
