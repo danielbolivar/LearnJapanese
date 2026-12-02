@@ -17,6 +17,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.CircularProgressIndicator
@@ -53,7 +60,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
 import io.github.danielbolivar.learnjapanese.engine.Episode
+import io.github.danielbolivar.learnjapanese.engine.EpisodeQuestion
 import io.github.danielbolivar.learnjapanese.engine.EpisodeStatus
+import io.github.danielbolivar.learnjapanese.engine.Word
 import io.github.danielbolivar.learnjapanese.podcast.PodcastState
 import kotlin.math.roundToInt
 
@@ -148,6 +157,7 @@ fun PodcastScreen(episodes: List<EpisodeStatus>?, onOpen: (Episode) -> Unit, onB
 @Composable
 fun EpisodeScreen(
     episode: Episode,
+    newWords: List<Word>,
     state: PodcastState,
     onToggle: () -> Unit,
     onPrevious: () -> Unit,
@@ -161,7 +171,8 @@ fun EpisodeScreen(
     var translated by rememberSaveable { mutableStateOf(false) }
     val current = if (state.episode == episode.id) state.line else -1
     val list = rememberLazyListState()
-    LaunchedEffect(current) { if (current >= 0) list.animateScrollToItem(current) }
+    // Item 0 is the listening brief; lines follow it.
+    LaunchedEffect(current) { if (current >= 0) list.animateScrollToItem(current + 1) }
 
     Column(modifier.fillMaxSize().padding(horizontal = 22.dp)) {
         PageHeader(episode.titles[language].orEmpty(), onBack)
@@ -173,6 +184,7 @@ fun EpisodeScreen(
             )
         }
         LazyColumn(state = list, modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            item { ListeningBrief(episode, newWords) }
             itemsIndexed(episode.lines) { index, line ->
                 val now = index == current
                 Column(
@@ -219,6 +231,117 @@ fun EpisodeScreen(
             }
             IconButton(onClick = onNext, modifier = Modifier.size(56.dp)) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.podcast_next), modifier = Modifier.size(36.dp))
+            }
+        }
+    }
+}
+
+/**
+ * Before listening: the questions to listen for (prequestions: Pan & Carpenter 2023; a purpose for listening:
+ * Vandergrift & Tafaghodtari 2010) and the few words in it the learner hasn't met yet.
+ */
+@Composable
+private fun ListeningBrief(episode: Episode, newWords: List<Word>) {
+    if (episode.questions.isEmpty() && newWords.isEmpty()) return
+    val colors = MaterialTheme.colorScheme
+    val language = appLanguage()
+    Column(
+        Modifier.fillMaxWidth().padding(bottom = 10.dp).clip(RoundedCornerShape(20.dp)).background(colors.surfaceContainer)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (episode.questions.isNotEmpty()) {
+            Text(stringResource(R.string.podcast_listen_for), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.primary)
+            episode.questions.forEach { Text("· " + it.question[language].orEmpty(), fontSize = 16.sp) }
+        }
+        if (newWords.isNotEmpty()) {
+            Text(
+                stringResource(R.string.podcast_new_words),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.primary,
+                modifier = Modifier.padding(top = if (episode.questions.isEmpty()) 0.dp else 8.dp),
+            )
+            newWords.forEach { word ->
+                Text("${word.lemma}（${word.reading}）· ${word.meanings[language].orEmpty()}", fontSize = 15.sp)
+            }
+        }
+    }
+}
+
+/**
+ * After the episode: its questions, each answered once with the right answer shown, then listen again or finish.
+ * It checks the gist only; it is not graded into word memory.
+ */
+@Composable
+fun EpisodeQuizScreen(
+    episode: Episode,
+    onListenAgain: () -> Unit,
+    onDone: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val language = appLanguage()
+    val shuffled = remember(episode.id) { episode.questions.map { q -> q to q.options.shuffled() } }
+    val picked = remember(episode.id) { mutableStateListOf<Int?>().apply { repeat(shuffled.size) { add(null) } } }
+    Column(modifier.fillMaxSize().padding(horizontal = 22.dp)) {
+        PageHeader(episode.titles[language].orEmpty(), onDone)
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Text(stringResource(R.string.podcast_quiz_title), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            shuffled.forEachIndexed { n, (question, options) ->
+                QuizQuestion(question, options, picked[n], language) { picked[n] = it }
+            }
+            if (picked.all { it != null }) {
+                val right = shuffled.indices.count { shuffled[it].second[picked[it]!!] == shuffled[it].first.right }
+                Text(stringResource(R.string.podcast_quiz_score, right, shuffled.size), fontSize = 16.sp, color = colors.onSurfaceVariant)
+            }
+        }
+        OutlinedButton(onClick = onListenAgain, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(56.dp)) {
+            Text(stringResource(R.string.podcast_listen_again))
+        }
+        Button(onClick = onDone, modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp).height(56.dp)) {
+            Text(stringResource(R.string.podcast_quiz_done))
+        }
+    }
+}
+
+@Composable
+private fun QuizQuestion(
+    question: EpisodeQuestion,
+    options: List<Map<String, String>>,
+    picked: Int?,
+    language: String,
+    onPick: (Int) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(question.question[language].orEmpty(), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        options.forEachIndexed { i, option ->
+            val isRight = option == question.right
+            // Once answered, the right option is marked and a wrong pick is muted; mistakes are never red.
+            val background = when {
+                picked == null -> colors.surfaceContainer
+                isRight -> colors.primaryContainer
+                i == picked -> colors.surfaceContainerHighest
+                else -> colors.surfaceContainer
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 52.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(background)
+                    .clickable(enabled = picked == null, role = Role.Button) { onPick(i) }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            ) {
+                Text(option[language].orEmpty(), fontSize = 16.sp, modifier = Modifier.weight(1f))
+                if (picked != null && isRight) {
+                    Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.podcast_quiz_right_answer), tint = colors.primary)
+                }
             }
         }
     }

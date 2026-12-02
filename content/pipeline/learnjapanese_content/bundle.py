@@ -89,6 +89,14 @@ CREATE TABLE episode_token (
     entry_id TEXT REFERENCES entry(id),
     PRIMARY KEY (episode_id, line, position)
 );
+CREATE TABLE episode_question (        -- shown before an episode, answered after it
+    episode_id TEXT NOT NULL REFERENCES episode(id),
+    question INTEGER NOT NULL,
+    option INTEGER NOT NULL,           -- -1 is the question itself; 0 is the right answer, then the wrong ones
+    text_en TEXT NOT NULL,
+    text_es TEXT NOT NULL,
+    PRIMARY KEY (episode_id, question, option)
+);
 """
 
 
@@ -201,6 +209,9 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
             for i, t in enumerate(line.tokens):
                 db.execute("INSERT INTO episode_token VALUES (?, ?, ?, ?, ?, ?, ?)",
                            (e.id, n, i, t.surface, t.reading, t.word_id, t.entry_id))
+        for q, question in enumerate(e.questions):
+            for o, (en, es) in enumerate([(question.en, question.es)] + list(question.options), start=-1):
+                db.execute("INSERT INTO episode_question VALUES (?, ?, ?, ?, ?)", (e.id, q, o, en, es))
     db.commit()
     db.execute("VACUUM")
     db.close()
@@ -233,7 +244,7 @@ def read_bundle(path: Path) -> Bundle:
 
 
 def _read_episodes(db: sqlite3.Connection) -> list:
-    from .episodes import BundleEpisode
+    from .episodes import BundleEpisode, EpisodeQuestion
 
     if not db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'episode'").fetchone():
         return []
@@ -248,5 +259,12 @@ def _read_episodes(db: sqlite3.Connection) -> list:
         lines = [BundleSentence(id=f"{eid}-{n + 1:02d}", slot=0, japanese=ja, translation_en=l_en, translation_es=l_es,
                                 tokens=tokens.get((eid, n), []), audio=audio, audio_slow="")
                  for n, _, ja, l_en, l_es, audio in rows]
-        episodes.append(BundleEpisode(eid, en, es, lines, [r[1] for r in rows]))
+        questions = []
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'episode_question'").fetchone():
+            texts: dict[int, list[tuple[str, str]]] = {}
+            for q, q_en, q_es in db.execute("SELECT question, text_en, text_es FROM episode_question "
+                                            "WHERE episode_id = ? ORDER BY question, option", (eid,)):
+                texts.setdefault(q, []).append((q_en, q_es))
+            questions = [EpisodeQuestion(t[0][0], t[0][1], t[1:]) for _, t in sorted(texts.items())]
+        episodes.append(BundleEpisode(eid, en, es, lines, [r[1] for r in rows], questions))
     return episodes

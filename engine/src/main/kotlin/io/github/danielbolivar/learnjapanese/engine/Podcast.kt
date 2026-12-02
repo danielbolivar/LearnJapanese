@@ -20,9 +20,22 @@ data class Episode(
     /** Title per app language code ("es", "en"). */
     val titles: Map<String, String>,
     val lines: List<EpisodeLine>,
+    /** Listening questions: shown before the episode plays, answered after it. Empty in older bundles. */
+    val questions: List<EpisodeQuestion> = emptyList(),
 ) {
     /** Every token that is a course word, counted as often as it is said. */
     val wordTokens: List<WordId> get() = lines.flatMap { line -> line.tokens.mapNotNull { it.wordId } }
+}
+
+/**
+ * A question to listen for (Vandergrift & Tafaghodtari 2010; prequestions: Pan & Carpenter 2023). Texts are per app
+ * language code; [options] come right answer first, so show them shuffled.
+ */
+data class EpisodeQuestion(
+    val question: Map<String, String>,
+    val options: List<Map<String, String>>,
+) {
+    val right: Map<String, String> get() = options.first()
 }
 
 /** An episode and where the learner stands with it. */
@@ -30,6 +43,8 @@ data class EpisodeStatus(
     val episode: Episode,
     /** Share of the episode's word tokens the learner has met (0 to 1). */
     val coverage: Double,
+    /** Course words in the episode the learner hasn't met yet, in order of first appearance: worth a look first. */
+    val newWords: List<Word> = emptyList(),
 ) {
     val unlocked: Boolean get() = coverage >= UNLOCK_COVERAGE
 

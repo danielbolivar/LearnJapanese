@@ -417,7 +417,10 @@ class LearningEngine(
      */
     fun episodes(): List<EpisodeStatus> {
         val met = replay().keys
-        return content.episodes().map { EpisodeStatus(it, episodeCoverage(it, met)) }
+        return content.episodes().map { episode ->
+            val unmet = episode.wordTokens.distinct().filter { it !in met }.mapNotNull { wordsById[it] }
+            EpisodeStatus(episode, episodeCoverage(episode, met), unmet)
+        }
     }
 
     /** Listening to an episode to the end counts as finishing a lesson for the streak. */

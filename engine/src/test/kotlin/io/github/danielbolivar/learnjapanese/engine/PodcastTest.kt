@@ -81,4 +81,17 @@ class PodcastTest {
         assertTrue(today.doneToday)
         assertEquals(1, today.streak)
     }
+
+    @Test
+    fun `an episode lists the words in it the learner hasn't met`() {
+        hear(19)
+
+        assertEquals(listOf("w20"), engine.episodes().single().newWords.map { it.lemma })
+    }
+
+    @Test
+    fun `a question's right answer is its first option`() {
+        val q = EpisodeQuestion(mapOf("en" to "Who?"), listOf(mapOf("en" to "Yamada"), mapOf("en" to "Tanaka")))
+        assertEquals("Yamada", q.right["en"])
+    }
 }

@@ -57,3 +57,17 @@ lines:
   - {speaker: A, ja: 謎が解決して、よかったね。, en: "I'm glad the mystery's solved.", es: "Qué bueno que se resolvió el misterio."}
   - {speaker: B, ja: うん。でも、今日から窓はちゃんと閉めよう。, en: "Yeah. But from now on, let's close the window properly.", es: "Sí. Pero desde hoy, cerremos bien la ventana."}
   - {speaker: A, ja: そうだね。でも、クロが来ないのは、ちょっと残念だな。, en: "True. But it's a little sad that Kuro won't come anymore.", es: "Sí. Aunque es una lástima que Kuro ya no venga."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "What keeps going missing?"
+    es: "¿Qué sigue desapareciendo?"
+    options:
+      - {en: "Food", es: "Comida"}
+      - {en: "Money", es: "Dinero"}
+      - {en: "Keys", es: "Llaves"}
+  - en: "Who was taking it?"
+    es: "¿Quién se la llevaba?"
+    options:
+      - {en: "The neighbor's cat", es: "El gato de la vecina"}
+      - {en: "Kobayashi", es: "Kobayashi"}
+      - {en: "A thief", es: "Un ladrón"}

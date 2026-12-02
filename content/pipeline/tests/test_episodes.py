@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from learnjapanese_content.bundle import BundleSentence, BundleToken, read_bundle, write_bundle
-from learnjapanese_content.episodes import BundleEpisode, load_episodes
+from learnjapanese_content.episodes import BundleEpisode, EpisodeQuestion, load_episodes
 from learnjapanese_content.verifier import verify
 
 from test_verifier import build, word
@@ -70,3 +70,11 @@ def test_the_verifier_flags_missing_line_audio_and_strange_words(tmp_path):
     assert "episode ep01: missing title" in problems
     assert "ep01-01: missing audio ep01-01.opus" in problems
     assert "ep01-01: token 猫 is not a course word" in problems
+
+
+def test_listening_questions_survive_the_bundle_round_trip(tmp_path):
+    question = EpisodeQuestion("Who?", "¿Quién?", [("Yamada", "Yamada"), ("Tanaka", "Tanaka"), ("Sato", "Sato")])
+    episode = BundleEpisode("ep01", "Test", "Prueba", EPISODE.lines, EPISODE.speakers, [question, question])
+    out = build_with_episode(tmp_path, episode)
+
+    assert read_bundle(out).episodes[0].questions == [question, question]

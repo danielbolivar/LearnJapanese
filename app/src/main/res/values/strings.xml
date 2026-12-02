@@ -234,6 +234,13 @@
     <string name="sources_app">App: LearnJapanese</string>
     <string name="sources_font">Fuente tipográfica: DM Sans</string>
     <string name="home_podcast">Podcast</string>
+    <string name="podcast_listen_for">ESCUCHA PARA SABER</string>
+    <string name="podcast_new_words">PALABRAS QUE AÚN NO HAS OÍDO</string>
+    <string name="podcast_quiz_title">¿Qué entendiste?</string>
+    <string name="podcast_quiz_score">%1$d de %2$d. Escucharlo otra vez ayuda mucho.</string>
+    <string name="podcast_listen_again">Escuchar otra vez</string>
+    <string name="podcast_quiz_done">Listo</string>
+    <string name="podcast_quiz_right_answer">Respuesta correcta</string>
     <string name="podcast_title">Podcast</string>
     <string name="podcast_intro">Historias y diálogos cortos hechos con las palabras que ya aprendiste. Cada uno se abre cuando ya escuchaste el 95%% de sus palabras. Siguen sonando con la pantalla apagada.</string>
     <string name="podcast_minutes">Unos %1$d min</string>

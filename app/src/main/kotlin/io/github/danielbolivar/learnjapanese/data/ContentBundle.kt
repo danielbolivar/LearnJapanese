@@ -8,6 +8,7 @@ import io.github.danielbolivar.learnjapanese.engine.EntryId
 import io.github.danielbolivar.learnjapanese.engine.Episode
 import io.github.danielbolivar.learnjapanese.engine.EpisodeId
 import io.github.danielbolivar.learnjapanese.engine.EpisodeLine
+import io.github.danielbolivar.learnjapanese.engine.EpisodeQuestion
 import io.github.danielbolivar.learnjapanese.engine.FormMeaning
 import io.github.danielbolivar.learnjapanese.engine.Sentence
 import io.github.danielbolivar.learnjapanese.engine.SentenceId
@@ -92,10 +93,34 @@ class ContentBundle private constructor(
                     )
                 }
             }
+            // Listening questions (bundles from M9 on): option -1 is the question, 0 the right answer.
+            val texts = mutableMapOf<Pair<String, Int>, MutableList<Map<String, String>>>()
+            if (db.hasTable("episode_question")) {
+                db.rawQuery(
+                    "SELECT episode_id, question, text_en, text_es FROM episode_question ORDER BY episode_id, question, option",
+                    null,
+                ).use { c ->
+                    while (c.moveToNext()) {
+                        texts.getOrPut(c.getString(0) to c.getInt(1)) { mutableListOf() } +=
+                            mapOf("en" to c.getString(2), "es" to c.getString(3))
+                    }
+                }
+            }
+            val questions = texts.entries.sortedBy { it.key.second }.groupBy({ it.key.first }) { (_, t) ->
+                EpisodeQuestion(question = t.first(), options = t.drop(1))
+            }
             return db.rawQuery("SELECT id, title_en, title_es FROM episode ORDER BY position", null).use { c ->
                 buildList {
                     while (c.moveToNext()) {
-                        add(Episode(EpisodeId(c.getString(0)), mapOf("en" to c.getString(1), "es" to c.getString(2)), lines[c.getString(0)].orEmpty()))
+                        val id = c.getString(0)
+                        add(
+                            Episode(
+                                EpisodeId(id),
+                                mapOf("en" to c.getString(1), "es" to c.getString(2)),
+                                lines[id].orEmpty(),
+                                questions[id].orEmpty(),
+                            ),
+                        )
                     }
                 }
             }

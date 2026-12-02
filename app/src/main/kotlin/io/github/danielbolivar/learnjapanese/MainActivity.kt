@@ -55,6 +55,7 @@ import io.github.danielbolivar.learnjapanese.ui.Screen
 import io.github.danielbolivar.learnjapanese.ui.SettingsScreen
 import io.github.danielbolivar.learnjapanese.ui.SourcesScreen
 import io.github.danielbolivar.learnjapanese.ui.PodcastScreen
+import io.github.danielbolivar.learnjapanese.ui.EpisodeQuizScreen
 import io.github.danielbolivar.learnjapanese.ui.EpisodeScreen
 import io.github.danielbolivar.learnjapanese.ui.appLanguage
 import io.github.danielbolivar.learnjapanese.podcast.PodcastPlayer
@@ -129,6 +130,8 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     val podcast = remember { PodcastPlayer(context) }
     DisposableEffect(podcast) { onDispose { podcast.release() } }
     var episodeId by rememberSaveable { mutableStateOf<String?>(null) }
+    // The episode whose listening questions are showing, after it played to the end.
+    var quizEpisodeId by rememberSaveable { mutableStateOf<String?>(null) }
 
     Scaffold { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
@@ -136,20 +139,35 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
             Page.Podcast -> {
                 var episodes by remember { mutableStateOf<List<EpisodeStatus>?>(null) }
                 LaunchedEffect(Unit) { episodes = model.episodes() }
-                val open = episodes?.firstOrNull { it.episode.id.value == episodeId }?.episode
-                if (open != null) {
+                val openStatus = episodes?.firstOrNull { it.episode.id.value == episodeId }
+                val open = openStatus?.episode
+                if (open != null && quizEpisodeId == open.id.value && open.questions.isNotEmpty()) {
+                    BackHandler { quizEpisodeId = null; episodeId = null }
+                    EpisodeQuizScreen(
+                        open,
+                        onListenAgain = { quizEpisodeId = null; podcast.seekToLine(0) },
+                        onDone = { quizEpisodeId = null; episodeId = null },
+                        modifier = modifier,
+                    )
+                } else if (open != null) {
                     val state by podcast.state.collectAsStateWithLifecycle()
                     val language = appLanguage()
+                    // Finishing counts for the streak, then the listening questions come.
+                    val finished = { model.finishEpisode(); quizEpisodeId = open.id.value }
                     BackHandler { episodeId = null }
                     LaunchedEffect(open.id) {
-                        if (state.episode != open.id) podcast.play(open, open.titles[language].orEmpty(), onFinished = model::finishEpisode)
+                        // With questions to read first, the learner starts it; otherwise it plays right away.
+                        if (state.episode != open.id && open.questions.isEmpty()) {
+                            podcast.play(open, open.titles[language].orEmpty(), onFinished = finished)
+                        }
                     }
                     EpisodeScreen(
                         open,
+                        openStatus.newWords,
                         state,
                         onToggle = {
                             if (state.episode == open.id) podcast.toggle()
-                            else podcast.play(open, open.titles[language].orEmpty(), onFinished = model::finishEpisode)
+                            else podcast.play(open, open.titles[language].orEmpty(), onFinished = finished)
                         },
                         onPrevious = podcast::previous,
                         onNext = podcast::next,

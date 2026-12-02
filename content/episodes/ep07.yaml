@@ -56,3 +56,17 @@ lines:
   - {speaker: N, ja: 部屋を出る前に、山田さんはまた窓の外を見ました。, en: "Before leaving the apartment, Yamada looked out the window again.", es: "Antes de salir, Yamada volvió a mirar por la ventana."}
   - {speaker: N, ja: 知らない町、知らない空。でも、なんだか嬉しい気持ちでした。, en: "An unfamiliar town, an unfamiliar sky. But somehow she felt happy.", es: "Una ciudad desconocida, un cielo desconocido. Pero, de algún modo, se sentía feliz."}
   - {speaker: A, ja: ここの生活、楽しみだな。, en: "I'm looking forward to life here.", es: "Tengo muchas ganas de vivir aquí."}
+# Listening questions: shown before the episode, answered after it. The first option is the right one.
+questions:
+  - en: "Why did Yamada come to Osaka?"
+    es: "¿Por qué vino Yamada a Osaka?"
+    options:
+      - {en: "She starts at a new company", es: "Empieza en una empresa nueva"}
+      - {en: "She is on holiday", es: "Está de vacaciones"}
+      - {en: "To visit her family", es: "Para visitar a su familia"}
+  - en: "What is her new apartment like?"
+    es: "¿Cómo es su nuevo apartamento?"
+    options:
+      - {en: "Bright, but empty", es: "Luminoso, pero vacío"}
+      - {en: "Big and full of furniture", es: "Grande y lleno de muebles"}
+      - {en: "Dark and noisy", es: "Oscuro y ruidoso"}

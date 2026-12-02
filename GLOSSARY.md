@@ -54,7 +54,7 @@ _Avoid_: session (when talking about content).
 
 **Path**: the progress route through blocks of the frequency list, where each stop is a lesson. Nothing is locked.
 
-**Episode**: a podcast-mode story or dialogue of a few minutes, built from known words plus a few new ones. Episodes unlock as coverage grows. Finishing an episode counts as finishing a lesson.
+**Episode**: a podcast-mode story or dialogue of a few minutes, built from known words plus a few new ones. Episodes unlock as coverage grows. Finishing an episode counts as finishing a lesson. Before it plays, the learner sees its **listening questions** and the words in it they haven't heard yet; after it ends, they answer the questions and can listen again.
 
 ## Habit
 
