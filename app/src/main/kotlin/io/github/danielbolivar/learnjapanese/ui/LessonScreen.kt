@@ -81,7 +81,7 @@ fun LessonScreen(
     speechAvailability: SpeechAvailability?,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
-    onLookUp: (Token) -> Unit = {},
+    onLookUp: (List<Token>, Int) -> Unit = { _, _ -> },
 ) {
     val colors = MaterialTheme.colorScheme
     val language = appLanguage()
@@ -176,7 +176,7 @@ private fun ExerciseBody(
     onReplay: () -> Unit,
     onSlow: () -> Unit,
     onPickWord: (Word?) -> Unit,
-    onLookUp: (Token) -> Unit,
+    onLookUp: (List<Token>, Int) -> Unit,
 ) {
     val language = appLanguage()
     val colors = MaterialTheme.colorScheme
@@ -188,7 +188,7 @@ private fun ExerciseBody(
             translation = "${target.lemma} (${target.reading}) · ${target.meanings[language].orEmpty()}",
             wrongTitle = stringResource(R.string.exercise_wrong_title),
         )
-        Furigana(exercise.sentence.tokens, highlight = { it.wordId == target.id }, onTap = onLookUp)
+        Furigana(exercise.sentence.tokens, highlight = { it.wordId == target.id }, onTap = { onLookUp(exercise.sentence.tokens, it) })
         Text(exercise.sentence.translations[language].orEmpty(), fontSize = 19.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
         PlayRow(onReplay, onSlow)
         return
@@ -234,7 +234,7 @@ private fun ProducedBody(
     heard: String?,
     onReplay: () -> Unit,
     onSlow: () -> Unit,
-    onLookUp: (Token) -> Unit,
+    onLookUp: (List<Token>, Int) -> Unit,
 ) {
     val language = appLanguage()
     val colors = MaterialTheme.colorScheme
@@ -243,7 +243,7 @@ private fun ProducedBody(
         translation = exercise.sentence.japanese,
         wrongTitle = stringResource(R.string.build_wrong_title),
     )
-    Furigana(exercise.sentence.tokens, highlight = { it.wordId == exercise.target.id }, onTap = onLookUp)
+    Furigana(exercise.sentence.tokens, highlight = { it.wordId == exercise.target.id }, onTap = { onLookUp(exercise.sentence.tokens, it) })
     Text(exercise.sentence.translations[language].orEmpty(), fontSize = 19.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
     if (heard != null) {
         Text(
@@ -330,10 +330,10 @@ internal fun Stations(count: Int, current: Int, description: String, modifier: M
 }
 
 @Composable
-private fun Revealed(item: LessonItem, onLookUp: (Token) -> Unit) {
+private fun Revealed(item: LessonItem, onLookUp: (List<Token>, Int) -> Unit) {
     val language = appLanguage()
     val colors = MaterialTheme.colorScheme
-    Furigana(item.sentence.tokens, highlight = { it.wordId == item.word.id }, onTap = onLookUp)
+    Furigana(item.sentence.tokens, highlight = { it.wordId == item.word.id }, onTap = { onLookUp(item.sentence.tokens, it) })
     Text(
         item.sentence.translations[language].orEmpty(),
         fontSize = 19.sp,
@@ -377,7 +377,7 @@ private fun Char.isKanji() = this in '一'..'鿿' || this in '㐀'..'䶿' || thi
 internal fun Furigana(
     tokens: List<Token>,
     highlight: (Token) -> Boolean,
-    onTap: (Token) -> Unit = {},
+    onTap: (index: Int) -> Unit = {},
     gap: Int = -1,
     fontSize: TextUnit = 34.sp,
 ) {
@@ -395,7 +395,7 @@ internal fun Furigana(
             }
             val highlighted = highlight(token)
             val shape = RoundedCornerShape(10.dp)
-            val tappable = if (token.isWord()) Modifier.clip(shape).clickable { onTap(token) } else Modifier
+            val tappable = if (token.isWord()) Modifier.clip(shape).clickable { onTap(index) } else Modifier
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = if (highlighted) {

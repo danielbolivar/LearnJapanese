@@ -21,6 +21,9 @@ _Avoid_: "Understood" button, self-grade.
 
 **Reveal**: showing the text and meaning of a sentence after hearing it.
 
+**Conjugated form**: a verb or adjective as it appears in a sentence (見ました), shown in the dictionary next to its dictionary form (見る) and what each ending adds (polite, past).
+_Avoid_: inflected token, chain.
+
 **Coverage**: the percentage of everyday spoken Japanese covered by the learner's known words, according to the frequency list.
 
 **Placement test**: an audio test of about 2 minutes, at the start, that marks as known the words the learner already understands. It doesn't change the path, it only decides where the learner starts.

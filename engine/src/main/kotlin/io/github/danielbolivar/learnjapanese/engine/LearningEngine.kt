@@ -83,6 +83,7 @@ class LearningEngine(
     private val wordsById by lazy { content.words().associateBy { it.id } }
     private val repeatScorer by lazy { RepeatScorer(content) }
     private val dictionary = Dictionary(content)
+    private val conjugations = Conjugations(content, dictionary)
     private val exerciseMaker = ExerciseMaker(content)
 
     fun nextLesson(at: Instant): Lesson {
@@ -232,6 +233,13 @@ class LearningEngine(
         val entry = dictionary.entryFor(token) ?: return null
         return WordLookup(entry, token.wordId, token.wordId?.let(::wordStatus))
     }
+
+    /**
+     * Like [lookUp] for the token at [index] of a sentence, plus the conjugated word it belongs to (見 in
+     * 見ました shows 見ました, from 見る, polite and past).
+     */
+    fun lookUp(tokens: List<Token>, index: Int): WordLookup? =
+        lookUp(tokens[index])?.copy(form = conjugations.formAt(tokens, index))
 
     /** Known by the known-word rule ([knownWords]), heard in an answered sentence, or new. */
     fun wordStatus(id: WordId): WordStatus {

@@ -142,3 +142,4 @@ These apply to the fixture now and to the real content pipeline later.
 | #44 | Meaning pick and Fill the gap by ear | M8 | Done |
 | #45 | Build it | M8 | Done: tiles with plausible extra tiles; the sentence plays only after answering |
 | #46 | Say it | M8 | Done: scored on-device like Repeat; "I can't speak now" turns Say it into Build it; known words now need one production |
+| — | Conjugated form in the dictionary | M8 | Done: tapping any piece of a conjugated verb or adjective shows the whole word as it appears (見ました), its dictionary form (見る) and what each ending adds (polite, past), worked out on the device from the sentence's tokens |
