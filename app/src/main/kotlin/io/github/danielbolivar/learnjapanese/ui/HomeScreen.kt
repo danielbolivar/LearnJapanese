@@ -239,7 +239,6 @@ private fun Line(state: Screen.Home, preview: List<LessonItem>, onContinue: () -
                     Text(stringResource(R.string.action_start), fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
             }
-            }
         }
     }
 
