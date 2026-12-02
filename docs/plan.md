@@ -142,5 +142,6 @@ These apply to the fixture now and to the real content pipeline later.
 | #44 | Meaning pick and Fill the gap by ear | M8 | Done |
 | #45 | Build it | M8 | Done: tiles with plausible extra tiles; the sentence plays only after answering |
 | #60 | Mistakes review | M8 | Done: Home offers "Review your mistakes" when words went wrong in the last 14 days; each is relived in its sentence, then retrieved again in another one, with the answer shown after each (Butler & Roediger 2008, Pashler et al. 2005, Nakata 2017 in the research doc) |
+| #61 | Mistakes inside lessons, shorter lessons | M8 | Done: the owner's feedback after trying #60: no separate button; every lesson opens by reliving up to 2 recent mistakes and ends by retrieving them again in another sentence. Lessons are shorter: at most 4 new words (was 8), 5 reviews (was 10), 10 sentences before checks (was 15) |
 | #46 | Say it | M8 | Done: scored on-device like Repeat; "I can't speak now" turns Say it into Build it; known words now need one production |
 | — | Conjugated form in the dictionary | M8 | Done: tapping any piece of a conjugated verb or adjective shows the whole word as it appears (見ました), its dictionary form (見る) and what each ending adds (polite, past), worked out on the device from the sentence's tokens |

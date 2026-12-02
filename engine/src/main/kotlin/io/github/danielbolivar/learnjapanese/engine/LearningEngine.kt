@@ -23,6 +23,8 @@ data class LessonItem(
     val kind: ItemKind = ItemKind.New,
     /** The exercise to do with [word] in [sentence]; null means listen and pass the meaning check. */
     val exercise: ExerciseKind? = null,
+    /** A recent mistake relived: the same sentence and exercise that went wrong. */
+    val relive: Boolean = false,
 )
 
 /**
@@ -78,6 +80,7 @@ class LearningEngine(
     private val zone: ZoneId = ZoneOffset.UTC,
     private val knownNeedsProduction: Boolean = false,
     private val exerciseKinds: Set<ExerciseKind> = emptySet(),
+    private val mistakesPerLesson: Int = 0,
 ) {
     private val sentencesById by lazy { content.sentences().associateBy { it.id } }
     private val wordsById by lazy { content.words().associateBy { it.id } }
@@ -92,16 +95,23 @@ class LearningEngine(
         val used = mutableSetOf<SentenceId>()
         val items = mutableListOf<LessonItem>()
 
-        // Due reviews first, the most forgotten first.
+        // Recent mistakes open the lesson, relived as they happened; each comes back again at its end.
+        val (relive, again) = mistakeRounds(memory, at, mistakesPerLesson, used)
+        items += relive
+        val mistaken = relive.mapTo(mutableSetOf()) { it.word.id }
+
+        // Then due reviews, the most forgotten first.
         val due = memory.entries
-            .filter { (_, m) -> m.isDue(at) }
+            .filter { (id, m) -> id !in mistaken && m.isDue(at) }
             .sortedBy { (_, m) -> m.retrievability(at) }
+        var reviews = 0
         for ((wordId, m) in due) {
-            if (items.size == maxReviewsPerLesson) break
+            if (reviews == maxReviewsPerLesson) break
             val word = wordsById[wordId] ?: continue
             val sentence = reviewSentence(wordId, heard, used, m) ?: continue
             items += LessonItem(sentence, word, ItemKind.Review)
             used += sentence.id
+            reviews++
         }
 
         // Then new words, in frequency order, each in a sentence where it is the only unheard word.
@@ -115,7 +125,7 @@ class LearningEngine(
             heard += word.id
             newWords++
         }
-        return if (exerciseKinds.isEmpty()) Lesson(items) else Lesson(withExercises(items, memory, used))
+        return Lesson((if (exerciseKinds.isEmpty()) items else withExercises(items, memory, used)) + again)
     }
 
     /**
@@ -127,10 +137,10 @@ class LearningEngine(
         memory: Map<WordId, WordState>,
         used: MutableSet<SentenceId>,
     ): List<LessonItem> {
-        val reviews = items.filter { it.kind == ItemKind.Review }
+        val reviews = items.filter { it.kind == ItemKind.Review && !it.relive }
             .map { it.copy(exercise = available(stepFor(memory.getValue(it.word.id)))) }
         val news = items.filter { it.kind == ItemKind.New }
-        val mixed = mutableListOf<LessonItem>()
+        val mixed = items.filterTo(mutableListOf()) { it.relive }
         for (i in 0 until maxOf(reviews.size, news.size)) {
             reviews.getOrNull(i)?.let(mixed::add)
             news.getOrNull(i)?.let(mixed::add)
@@ -177,23 +187,26 @@ class LearningEngine(
             .sortedByDescending { (_, m) -> m.at }
 
     /**
-     * A session to relive recent [mistakes] (up to [MISTAKES_PER_SESSION] words), in two rounds, so each word is
-     * retrieved twice with the answer shown after each try (retrieval with feedback, spaced within the session):
-     * first the same sentence and exercise that went wrong ([ItemKind.Review]), then, after the other words, the
-     * word again in a different sentence the learner can follow ([ItemKind.Check]). Recognition mistakes switch
-     * exercise in the second round; production mistakes are produced again.
+     * Up to [count] recent [mistakes], retrieved twice in a lesson with the answer shown after each try (retrieval
+     * with feedback, spaced within the lesson): first the same sentence and exercise that went wrong ([relive][LessonItem.relive]),
+     * then, at the end of the lesson, the word again in a different sentence the learner can follow
+     * ([ItemKind.Check]). Recognition mistakes switch exercise the second time; production mistakes are produced again.
      */
-    fun mistakesLesson(at: Instant): Lesson {
-        val memory = replay()
-        val pending = pendingMistakes(memory, at).take(MISTAKES_PER_SESSION)
-        val used = mutableSetOf<SentenceId>()
-        val relive = pending.mapNotNull { (id, mistake) ->
+    private fun mistakeRounds(
+        memory: Map<WordId, WordState>,
+        at: Instant,
+        count: Int,
+        used: MutableSet<SentenceId>,
+    ): Pair<List<LessonItem>, List<LessonItem>> {
+        if (count <= 0) return emptyList<LessonItem>() to emptyList()
+        val pending = pendingMistakes(memory, at).mapNotNull { (id, mistake) ->
             val word = wordsById[id] ?: return@mapNotNull null
-            val sentence = sentencesById[mistake.sentence] ?: return@mapNotNull null
-            used += sentence.id
-            LessonItem(sentence, word, ItemKind.Review, mistake.kind?.takeIf { exerciseKinds.isNotEmpty() }?.let(::available))
-        }
-        val again = relive.zip(pending.map { it.second }) { item, mistake ->
+            val sentence = sentencesById[mistake.sentence]?.takeIf { it.id !in used } ?: return@mapNotNull null
+            val kind = mistake.kind?.takeIf { exerciseKinds.isNotEmpty() }?.let(::available)
+            LessonItem(sentence, word, ItemKind.Review, kind, relive = true) to mistake
+        }.distinctBy { it.first.sentence.id }.take(count)
+        pending.forEach { (item, _) -> used += item.sentence.id }
+        val again = pending.map { (item, mistake) ->
             val sentence = reviewSentence(item.word.id, memory.keys, used, memory.getValue(item.word.id)) ?: item.sentence
             used += sentence.id
             val kind = when (mistake.kind) {
@@ -203,7 +216,7 @@ class LearningEngine(
             }
             LessonItem(sentence, item.word, ItemKind.Check, if (exerciseKinds.isEmpty()) null else available(kind))
         }
-        return Lesson(relive + again)
+        return pending.map { it.first } to again
     }
 
     /** A fresh placement test over the path (see [PlacementTest]); pass its result to [applyPlacement]. */
@@ -417,9 +430,6 @@ class LearningEngine(
 
 /** Where and how a word last went wrong: [kind] is the exercise, null for a sentence not understood. */
 internal data class Mistake(val sentence: SentenceId, val kind: ExerciseKind?, val at: Instant)
-
-/** How many words a mistakes session relives. */
-const val MISTAKES_PER_SESSION = 6
 
 /** How long a mistake stays in the mistakes review; after that, spaced repetition alone brings the word back. */
 const val MISTAKE_WINDOW_DAYS = 14L

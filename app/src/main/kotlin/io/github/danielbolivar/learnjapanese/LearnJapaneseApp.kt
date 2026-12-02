@@ -90,6 +90,11 @@ class LearnJapaneseApp : Application() {
                 exerciseKinds = ExerciseKind.entries.toSet(),
                 // A word is known only once it was also produced (Build it or Say it), not only recognized.
                 knownNeedsProduction = true,
+                // Short lessons: a few new words, each retrieved again in the lesson, plus recent mistakes relived.
+                maxNewWordsPerLesson = 4,
+                maxReviewsPerLesson = 5,
+                maxItemsPerLesson = 10,
+                mistakesPerLesson = 2,
             )
         }
     }
