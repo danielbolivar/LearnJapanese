@@ -49,7 +49,10 @@ class ConjugationTest {
         val lookup = engine.lookUp(tokens, 1)!!
 
         assertEquals("見る", lookup.entry.headword)
-        assertEquals(ConjugatedForm("見ました", "みました", "見る", listOf(Inflection.Polite, Inflection.Past)), lookup.form)
+        assertEquals(
+            ConjugatedForm("見ました", "みました", "見る", listOf(Inflection.Polite, Inflection.Past), mapOf("es" to "vi, miré", "en" to "saw")),
+            lookup.form,
+        )
     }
 
     @Test
