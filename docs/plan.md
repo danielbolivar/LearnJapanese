@@ -101,7 +101,7 @@ The one test that matters for every milestone: **does listening to it make me un
 
 **Done when:** after a week of daily use, the owner says words feel learned, and about 85% of exercises are answered right.
 
-### M9. Next features from the literature (proposed; the owner picks)
+### M9. Next features from the literature (picked by the owner; built)
 
 **Goal:** pick the next features by how much they help the learner understand and speak, and how much more comfortable they make daily use, each backed by papers.
 **Why now:** M8 is done and the owner asked for a wider literature review and new feature ideas. The review ([`docs/research/features-from-the-literature.md`](research/features-from-the-literature.md)) covers listening and speech perception, speaking, reading and kanji, motivation and habit, learning-app design and studies of real language apps (~75 new sources).
@@ -167,4 +167,5 @@ These apply to the fixture now and to the real content pipeline later.
 | — | Conjugated form in the dictionary | M8 | Done: tapping any piece of a conjugated verb or adjective shows the whole word as it appears (見ました), its dictionary form (見る) and what each ending adds (polite, past), worked out on the device from the sentence's tokens |
 | — | Meaning of the form, and readings that match the voice | M8 | Done: the sheet says what the whole form means there (見ました: vi, miré; 2400 forms in content/course/conjugated-forms.tsv, the build fails on a missing one) and "Aquí se lee" when a word's reading differs from its entry. Furigana now come from the voice's own analyzer (OpenJTalk); words it misreads are spoken from kana (この人, 日本, 何です). See docs/research/conjugated-forms-and-readings.md |
 | — | Features from the literature | M9 | Picked by the owner: all but "Hear the difference"; building in the order above |
-| #64 | Many voices | M9 | In review: reviews and checks prefer another voice; 5 voices (audio rebuilt once) |
+| #64 | Many voices | M9 | Done: reviews and checks prefer another voice; 5 voices (audio rebuilt once) |
+| — | The rest of M9 | M9 | In review (one PR): native-speed ladder (1.1x/1.2x, capped below natural speed at the owner's ask), welcome back, habit plan, auto-tune to ~85%, podcast questions, evening review, listening check-in, hands-free review, 8 mini dialogues, reading practice (kana, then kanji), pitch lines. The Podcast page is now "More practice" |
