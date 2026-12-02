@@ -92,6 +92,24 @@ class StreakTest {
     }
 
     @Test
+    fun `a lesson at 1 pm is due again any time the next day, not 24 hours later`() {
+        engine.finishLesson(at("2026-12-01T13:00"), bogota)
+
+        // Next morning, before 13:00: the streak holds and the new day simply asks for a lesson.
+        val morning = engine.today(at("2026-12-02T08:00"), bogota)
+        assertEquals(1, morning.streak)
+        assertFalse(morning.doneToday)
+        assertEquals(emptyList(), morning.frozenDates)
+
+        // A lesson late that next evening, well past 24 hours, still makes it two days in a row.
+        engine.finishLesson(at("2026-12-02T23:30"), bogota)
+        val night = engine.today(at("2026-12-02T23:45"), bogota)
+        assertEquals(2, night.streak)
+        assertTrue(night.doneToday)
+        assertEquals(emptyList(), night.frozenDates)
+    }
+
+    @Test
     fun `today not done yet keeps yesterday's streak and breaks nothing`() {
         finishOn("2026-11-29", "2026-11-30")
 
