@@ -3,6 +3,8 @@ package io.github.danielbolivar.learnjapanese.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,12 +31,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
+import io.github.danielbolivar.learnjapanese.engine.ConjugatedForm
+import io.github.danielbolivar.learnjapanese.engine.Inflection
 import io.github.danielbolivar.learnjapanese.engine.WordLookup
 import io.github.danielbolivar.learnjapanese.engine.WordStatus
 
 /**
- * The dictionary sheet for a tapped word: the word, its reading, whether the learner knows it,
- * its meaning in the app language, and a button that says the word on its own.
+ * The dictionary sheet for a tapped word: the conjugated word it is part of (if any), then the word, its
+ * reading, whether the learner knows it, its meaning in the app language, and a button that says it alone.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,6 +59,7 @@ fun DictionarySheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
         ) {
+            lookup.form?.let { ConjugatedFormCard(it) }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(entry.headword, fontSize = 44.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
@@ -110,4 +115,74 @@ private fun StatusPill(status: WordStatus) {
             color = if (known) colors.onPrimaryContainer else colors.onSurfaceVariant,
         )
     }
+}
+
+/** The word as it appears in the sentence (見ました), the dictionary form it comes from, and what each ending adds. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ConjugatedFormCard(form: ConjugatedForm) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.surfaceContainerHigh, RoundedCornerShape(20.dp))
+            .padding(16.dp),
+    ) {
+        Text(stringResource(R.string.dictionary_in_sentence), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+        Text(form.surface, fontSize = 32.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
+        if (form.reading != form.surface) {
+            Text(form.reading, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+        }
+        Text(
+            "${stringResource(R.string.dictionary_from)} ${form.dictionaryForm}",
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Medium,
+            color = colors.onSurface,
+        )
+        if (form.inflections.isNotEmpty()) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(top = 4.dp),
+            ) {
+                form.inflections.forEach { inflection ->
+                    Text(
+                        stringResource(inflection.label()),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.onPrimaryContainer,
+                        modifier = Modifier
+                            .background(colors.primaryContainer, RoundedCornerShape(50))
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun Inflection.label(): Int = when (this) {
+    Inflection.TeForm -> R.string.inflection_te_form
+    Inflection.Past -> R.string.inflection_past
+    Inflection.Polite -> R.string.inflection_polite
+    Inflection.Negative -> R.string.inflection_negative
+    Inflection.Want -> R.string.inflection_want
+    Inflection.Ongoing -> R.string.inflection_ongoing
+    Inflection.Request -> R.string.inflection_request
+    Inflection.Try -> R.string.inflection_try
+    Inflection.Favor -> R.string.inflection_favor
+    Inflection.Completion -> R.string.inflection_completion
+    Inflection.InAdvance -> R.string.inflection_in_advance
+    Inflection.LeftDone -> R.string.inflection_left_done
+    Inflection.TowardHere -> R.string.inflection_toward_here
+    Inflection.OnwardFromHere -> R.string.inflection_onward_from_here
+    Inflection.Conditional -> R.string.inflection_conditional
+    Inflection.While -> R.string.inflection_while
+    Inflection.Listing -> R.string.inflection_listing
+    Inflection.PassiveOrPotential -> R.string.inflection_passive_or_potential
+    Inflection.Causative -> R.string.inflection_causative
+    Inflection.Hearsay -> R.string.inflection_hearsay
+    Inflection.Should -> R.string.inflection_should
+    Inflection.Respectful -> R.string.inflection_respectful
 }

@@ -12,11 +12,15 @@ enum class WordStatus {
     Known,
 }
 
-/** What the dictionary sheet shows for a tapped token. [status] is null for words outside the frequency list. */
+/**
+ * What the dictionary sheet shows for a tapped token. [status] is null for words outside the frequency list;
+ * [form] is the conjugated word the token is part of, null for a plain word.
+ */
 data class WordLookup(
     val entry: DictionaryEntry,
     val wordId: WordId?,
     val status: WordStatus?,
+    val form: ConjugatedForm? = null,
 )
 
 /** Finds the dictionary entry of a token. */

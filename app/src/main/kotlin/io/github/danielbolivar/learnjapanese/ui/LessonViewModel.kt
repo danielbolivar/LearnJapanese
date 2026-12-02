@@ -448,10 +448,10 @@ class LessonViewModel(
         withContext(Dispatchers.Default) { engine.await().scoreRepeat(sentence.id, transcripts) }
 
     /** Opens the dictionary sheet for a tapped word of the revealed sentence. */
-    fun lookUp(token: Token) {
+    fun lookUp(tokens: List<Token>, index: Int) {
         viewModelScope.launch {
             saving?.join()
-            val found = withContext(Dispatchers.IO) { engine.await().lookUp(token) }
+            val found = withContext(Dispatchers.IO) { engine.await().lookUp(tokens, index) }
             if (_screen.value is Screen.Lesson) _lookup.value = found
         }
     }
