@@ -32,6 +32,7 @@ from .dictionary import JMDICT_CREDIT, Jmdict, course_entries
 from .episodes import BundleEpisode, episode_files, load_episodes
 from .forms import load_forms, missing_forms
 from .frequency import load_frequency
+from .pitch import pitch_marks
 from .verifier import check_sentences, verify
 
 COURSE = Path(__file__).resolve().parents[2] / "course"
@@ -212,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from .voicevox import VOICES
 
+    sentences = [replace(s, pitch=pitch_marks(speech.get(s.id, s.japanese))) for s in sentences]
     credits = list(TEXT_CREDITS) + ([JMDICT_CREDIT] if entries else [])
     version = f"{len(course.words)}-words-{date.today().isoformat()}"
     write_bundle(Bundle(words=course.words, sentences=sentences, entries=entries, credits=credits, version=version,

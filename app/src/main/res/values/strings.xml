@@ -276,6 +276,7 @@
     <string name="reading_how_read">¿Cómo se lee?</string>
     <string name="reading_done">%1$d de %2$d. Leer lo que ya oyes ayuda a recordarlo.</string>
     <string name="reading_empty">Escucha unas lecciones más y aquí podrás leer tus palabras.</string>
+    <string name="pitch_description">Línea de tono: dónde la voz sube y baja</string>
     <string name="podcast_title">Más práctica</string>
     <string name="podcast_intro">Más formas de practicar con las palabras que ya aprendiste.</string>
     <string name="podcast_minutes">Unos %1$d min</string>

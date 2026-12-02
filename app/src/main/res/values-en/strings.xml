@@ -264,6 +264,7 @@
     <string name="reading_how_read">How is it read?</string>
     <string name="reading_done">%1$d of %2$d. Reading what you already hear helps you remember it.</string>
     <string name="reading_empty">Do a few more lessons and you can read your words here.</string>
+    <string name="pitch_description">Pitch line: where the voice goes up and down</string>
     <string name="podcast_title">More practice</string>
     <string name="podcast_intro">More ways to practice with the words you have learned.</string>
     <string name="podcast_minutes">About %1$d min</string>

@@ -76,3 +76,5 @@ _Avoid_: shield, life.
 **More practice page**: the page beside lessons with hands-free review, reading practice, stories (podcast episodes) and mini dialogues. It was called the Podcast page before it held more than episodes.
 
 **Reading practice**: words the learner already knows by ear, shown written: in kana while a word is young, with its kanji once it is strong. Practice only; nothing is graded.
+
+**Pitch line**: after a reveal, the sentence in kana as the voice says it, with a thin line showing which morae are high or low.

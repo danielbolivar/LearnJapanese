@@ -169,12 +169,6 @@ class ContentBundle private constructor(
             }
         }
 
-        private fun SQLiteDatabase.hasColumn(table: String, column: String): Boolean =
-            rawQuery("PRAGMA table_info($table)", null).use { c ->
-                val name = c.getColumnIndexOrThrow("name")
-                generateSequence { if (c.moveToNext()) c.getString(name) else null }.any { it == column }
-            }
-
         private fun SQLiteDatabase.hasTable(name: String): Boolean =
             rawQuery("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", arrayOf(name)).use { it.moveToFirst() }
 
@@ -229,7 +223,9 @@ class ContentBundle private constructor(
             // Bundles made before sentences named their voice have no voice column.
             val voiceColumn = if (db.hasColumn("sentence", "voice")) "voice" else "''"
             return db.rawQuery(
-                "SELECT id, japanese, translation_en, translation_es, audio, audio_slow, $voiceColumn FROM sentence ORDER BY position",
+                // Pitch lines came later: older bundles have no pitch column.
+                "SELECT id, japanese, translation_en, translation_es, audio, audio_slow, $voiceColumn, " +
+                    (if (db.hasColumn("sentence", "pitch")) "pitch" else "''") + " FROM sentence ORDER BY position",
                 null,
             ).use { c ->
                 buildList {
@@ -244,6 +240,7 @@ class ContentBundle private constructor(
                                 audio = c.getString(4),
                                 slowAudio = c.getString(5),
                                 voice = c.getString(6),
+                                pitch = c.getString(7),
                             ),
                         )
                     }
