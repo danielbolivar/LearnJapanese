@@ -50,21 +50,34 @@ def voice_index(sentence_id: str, voices: int) -> int:
     return int(hashlib.sha1(sentence_id.encode()).hexdigest(), 16) % voices
 
 
+def with_voices(sentences: list[BundleSentence]) -> list[BundleSentence]:
+    """Names who says each sentence, so the app can bring a word back in a different voice."""
+    from .voicevox import VOICES
+    return [replace(s, voice=VOICES[voice_index(s.id, len(VOICES))][0]) for s in sentences]
+
+
 def entry_audio(entry: BundleEntry) -> str:
     """The file of an entry said on its own, named by its id so it stays put as the course grows."""
     return f"entry-{hashlib.sha1(entry.id.encode()).hexdigest()[:12]}.opus"
 
 
 def reusable(previous: Path | None) -> tuple[dict[str, str], dict[str, tuple[str, str]]]:
-    """An earlier bundle's sentence and episode line ids -> Japanese, and entry id -> (reading, audio file)."""
+    """An earlier bundle's sentence and episode line ids -> (Japanese, voice), and entry id -> (reading, audio file)."""
     if previous is None or not (previous / "content.db").is_file():
         return {}, {}
     db = sqlite3.connect(previous / "content.db")
     try:
-        sentences = dict(db.execute("SELECT id, japanese FROM sentence"))
+        columns = {row[1] for row in db.execute("PRAGMA table_info(sentence)")}
+        if "voice" in columns:
+            sentences = {i: (ja, v) for i, ja, v in db.execute("SELECT id, japanese, voice FROM sentence")}
+        else:
+            # Made before sentences named their voice: they used the first three voices.
+            from .voicevox import LEGACY_VOICES
+            sentences = {i: (ja, LEGACY_VOICES[voice_index(i, len(LEGACY_VOICES))][0])
+                         for i, ja in db.execute("SELECT id, japanese FROM sentence")}
         if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'episode_line'").fetchone():
             # A line's audio file is named by its id, and its voice by its speaker.
-            sentences |= {audio[:-5] + "/" + speaker: ja for audio, speaker, ja in
+            sentences |= {audio[:-5] + "/" + speaker: (ja, "") for audio, speaker, ja in
                           db.execute("SELECT audio, speaker, japanese FROM episode_line")}
         entries = {}
         if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'entry'").fetchone():
@@ -98,11 +111,11 @@ def synthesize(sentences: list[BundleSentence], entries: list[BundleEntry], spee
     made = 0
     for i, s in enumerate(sentences):
         names = [s.audio, s.audio_slow]
-        if previous and old_sentences.get(s.id) == s.japanese and all((previous / "audio" / n).is_file() for n in names):
+        if previous and old_sentences.get(s.id) == (s.japanese, s.voice) and all((previous / "audio" / n).is_file() for n in names):
             for n in names:
                 shutil.copyfile(previous / "audio" / n, audio / n)
             continue
-        eng, v = voice(voice_index(s.id, len(VOICES)))
+        eng, v = voice([name for name, _ in VOICES].index(s.voice))
         write_opus(eng.wav(speech[s.id], v, slow=False), audio / s.audio)
         write_opus(eng.wav(speech[s.id], v, slow=True), audio / s.audio_slow)
         made += 1
@@ -110,7 +123,7 @@ def synthesize(sentences: list[BundleSentence], entries: list[BundleEntry], spee
             print(f"audio {i + 1}/{len(sentences)}", flush=True)
     for line, speaker in lines:
         old = previous / "audio" / line.audio if previous else None
-        if old and old_sentences.get(f"{line.id}/{speaker}") == line.japanese and old.is_file():
+        if old and old_sentences.get(f"{line.id}/{speaker}") == (line.japanese, "") and old.is_file():
             shutil.copyfile(old, audio / line.audio)
             continue
         eng, v = voice(SPEAKER_VOICE[speaker])
@@ -171,6 +184,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     speech = course.speech | episode_speech
     entries, sentences, episodes = dictionary(opts, course, episodes)
+    sentences = with_voices(sentences)
 
     if opts.shard:
         k, n = (int(x) for x in opts.shard.split("/"))
@@ -203,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
         synthesize(sentences, entries, speech, audio, opts.voicevox, opts.reuse, episode_lines(episodes))
     voiced = [replace(e, audio=entry_audio(e)) for e in entries]
 
-    used = sorted({VOICES[voice_index(s.id, len(VOICES))][0] for s in sentences}
+    used = sorted({s.voice for s in sentences}
                   | {VOICES[SPEAKER_VOICE[sp]][0] for _, sp in episode_lines(episodes)})
     credits += [Credit("Audio", "Generated with VOICEVOX (https://voicevox.hiroshiba.jp/)", AUDIO_TERMS)]
     credits += [Credit("Voice", f"VOICEVOX:{name}", AUDIO_TERMS) for name in used]

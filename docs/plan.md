@@ -105,16 +105,21 @@ The one test that matters for every milestone: **does listening to it make me un
 
 **Goal:** pick the next features by how much they help the learner understand and speak, and how much more comfortable they make daily use, each backed by papers.
 **Why now:** M8 is done and the owner asked for a wider literature review and new feature ideas. The review ([`docs/research/features-from-the-literature.md`](research/features-from-the-literature.md)) covers listening and speech perception, speaking, reading and kanji, motivation and habit, learning-app design and studies of real language apps (~75 new sources).
-**Proposed, ranked** (nothing is built until the owner chooses):
-1. **Many voices**: each re-encounter of a word in a different voice, plus 2 to 3 more voices (strong evidence).
-2. **Hear the difference**: short minimal-pair drills for Japanese vowel length and double consonants, many voices, instant feedback (strong).
-3. **Native-speed ladder**: sentences of strong words play closer to natural speed (moderate).
-4. **Welcome back**: after missed days, a short lesson and a capped review pile (moderate; high comfort).
-5. **Habit plan**: the reminder asks "when and after what?" and uses that anchor (strong).
-6. **Hands-free mode**: audio-only review answered out loud, for walks (moderate to weak; very high comfort).
-7. **Podcast with a purpose**: questions before, a check after, a second listen, unknown words taught first (moderate).
-8. **Phrases and mini-dialogues**: everyday chunks, then dialogues where the learner says one part (moderate; high for speaking).
-9. Auto-tune to ~85% (already planned in M8), 10. pitch lines, 11. listening check-in, 12. evening mini-review, 13. kana then kanji track.
+**The owner's pick (2026-12-02):** build everything on the list except "Hear the difference" (length drills), in this order. The native-speed ladder stops at natural speed: it must never get so fast that sentences stop being understandable.
+1. **Many voices** (#64): each re-encounter of a word prefers a sentence in a different voice than last time; two more voices (冥鳴ひまり, 白上虎太郎), so sentences rotate among five.
+2. **Native-speed ladder**: sentences of strong words play closer to natural speed, capped at natural speed.
+3. **Welcome back**: after missed days, a short lesson and a capped review pile.
+4. **Habit plan**: the reminder asks "when and after what?" and uses that anchor.
+5. **Auto-tune to ~85%** (from M8).
+6. **Pitch lines** over the revealed sentence.
+7. **Podcast with a purpose**: questions before, a check after, a second listen, unknown words taught first.
+8. **Evening mini-review**.
+9. **Listening check-in** every 2 weeks.
+10. **Hands-free mode**: audio-only review answered out loud.
+11. **Phrases and mini-dialogues**.
+12. **Kana, then kanji** reading track.
+
+Not building: "Hear the difference" (the owner's decision).
 
 ## Audio rules
 
@@ -160,4 +165,5 @@ These apply to the fixture now and to the real content pipeline later.
 | #61 | Mistakes inside lessons, shorter lessons | M8 | Done: the owner's feedback after trying #60: no separate button; every lesson opens by reliving up to 2 recent mistakes and ends by retrieving them again in another sentence. Lessons are shorter: at most 4 new words (was 8), 5 reviews (was 10), 10 sentences before checks (was 15) |
 | #46 | Say it | M8 | Done: scored on-device like Repeat; "I can't speak now" turns Say it into Build it; known words now need one production |
 | — | Conjugated form in the dictionary | M8 | Done: tapping any piece of a conjugated verb or adjective shows the whole word as it appears (見ました), its dictionary form (見る) and what each ending adds (polite, past), worked out on the device from the sentence's tokens |
-| — | Features from the literature | M9 | Proposed: ranked list in docs/research/features-from-the-literature.md, waiting for the owner to pick |
+| — | Features from the literature | M9 | Picked by the owner: all but "Hear the difference"; building in the order above |
+| #64 | Many voices | M9 | In review: reviews and checks prefer another voice; 5 voices (audio rebuilt once) |

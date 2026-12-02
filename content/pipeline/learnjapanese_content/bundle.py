@@ -30,7 +30,8 @@ CREATE TABLE sentence (
     translation_en TEXT NOT NULL,
     translation_es TEXT NOT NULL,
     audio TEXT NOT NULL,
-    audio_slow TEXT NOT NULL
+    audio_slow TEXT NOT NULL,
+    voice TEXT NOT NULL DEFAULT ''     -- who says it (VOICEVOX character), so reviews can change voice
 );
 CREATE TABLE entry (
     id TEXT PRIMARY KEY,               -- JMdict sequence number, or a pipeline id for hand-made entries
@@ -124,6 +125,7 @@ class BundleSentence:
     tokens: list[BundleToken]
     audio: str
     audio_slow: str
+    voice: str = ""    # who says it; empty for episode lines (their voice comes from the speaker)
 
 
 @dataclass(frozen=True)
@@ -158,8 +160,9 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
         db.execute("INSERT INTO word VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                    (w.id, w.path_index, w.display, w.reading, w.meaning_en, w.meaning_es, w.freq_rank, w.freq_share, w.pos))
     for position, s in enumerate(bundle.sentences):
-        db.execute("INSERT INTO sentence VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                   (s.id, position, s.slot, s.japanese, s.translation_en, s.translation_es, s.audio, s.audio_slow))
+        db.execute("INSERT INTO sentence VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                   (s.id, position, s.slot, s.japanese, s.translation_en, s.translation_es, s.audio, s.audio_slow,
+                    s.voice))
         for i, t in enumerate(s.tokens):
             db.execute("INSERT INTO token VALUES (?, ?, ?, ?, ?, ?)",
                        (s.id, i, t.surface, t.reading, t.word_id, t.entry_id))
@@ -189,9 +192,10 @@ def read_bundle(path: Path) -> Bundle:
             tokens.setdefault(sid, []).append(BundleToken(surface, reading, word_id, entry_id))
         sentences = [
             BundleSentence(id=sid, slot=slot, japanese=ja, translation_en=en, translation_es=es,
-                           tokens=tokens.get(sid, []), audio=audio, audio_slow=slow)
-            for sid, slot, ja, en, es, audio, slow in db.execute(
-                "SELECT id, slot, japanese, translation_en, translation_es, audio, audio_slow FROM sentence ORDER BY position")
+                           tokens=tokens.get(sid, []), audio=audio, audio_slow=slow, voice=voice)
+            for sid, slot, ja, en, es, audio, slow, voice in db.execute(
+                "SELECT id, slot, japanese, translation_en, translation_es, audio, audio_slow, voice FROM sentence "
+                "ORDER BY position")
         ]
         entries = [BundleEntry(*row) for row in db.execute(
             "SELECT id, headword, reading, gloss_en, gloss_es, gloss_es_source, audio FROM entry ORDER BY rowid")]

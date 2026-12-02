@@ -76,6 +76,8 @@ data class Sentence(
     val audio: String,
     /** The same sentence said slowly, word group by word group, with pauses in between. */
     val slowAudio: String,
+    /** Who says it (a voice name); empty when the bundle doesn't say. */
+    val voice: String = "",
 ) {
     val wordIds: Set<WordId> get() = tokens.mapNotNullTo(mutableSetOf()) { it.wordId }
 }

@@ -23,7 +23,10 @@ RATE = 48000
 BITRATE = "16k"
 
 # Natural adult voices whose terms allow a free app with a credit (research, section 3).
-VOICES = [("四国めたん", "ノーマル"), ("玄野武宏", "ノーマル"), ("九州そら", "ノーマル")]
+VOICES = [("四国めたん", "ノーマル"), ("玄野武宏", "ノーマル"), ("九州そら", "ノーマル"),
+          ("冥鳴ひまり", "ノーマル"), ("白上虎太郎", "ふつう")]
+# The voices before more were added (#64): bundles without a sentence voice column used these.
+LEGACY_VOICES = VOICES[:3]
 
 
 @dataclass(frozen=True)
