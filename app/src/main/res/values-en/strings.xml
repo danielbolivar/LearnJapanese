@@ -147,10 +147,6 @@
         <item quantity="one">plus %d word you heard before</item>
         <item quantity="other">plus %d words you heard before</item>
     </plurals>
-    <plurals name="home_review_mistakes">
-        <item quantity="one">Review your mistakes · %d word</item>
-        <item quantity="other">Review your mistakes · %d words</item>
-    </plurals>
     <plurals name="lesson_done_new_words">
         <item quantity="one">%d new word</item>
         <item quantity="other">%d new words</item>
