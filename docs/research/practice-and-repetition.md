@@ -155,7 +155,24 @@ Never one with the same meaning or reading as the right answer. For the meaning 
 
 ### Reviewing mistakes
 
-Added after the owner asked (2026-12-02) for a place to relive mistakes. Changed the same day after the owner tried it: mistakes don't get their own button; every lesson opens with up to 2 of them and ends with their second retrieval. Lessons also got shorter (at most 4 new words instead of 8) because 8 new words at once felt like too many to take in; each new word already costs two retrievals in the lesson (Nakata 2017), and fewer, better-retrieved words beat more words met once (Karpicke & Roediger 2008; Webb 2007). The mistakes review takes the words that went wrong in the last 14 days (until answered right twice) and retrieves each one twice in the same short session: first in the very sentence and exercise that went wrong, then, after the other words, in a different sentence. The answer, text, furigana and translation are shown after every try. Grounds: feedback after an error is what keeps the error from persisting (Butler & Roediger 2008; Pashler et al. 2005), a failed retrieval followed by the answer still helps (Kornell, Hays & Bjork 2009), repeated retrieval rather than restudy builds memory (Karpicke & Roediger 2008), spacing retrievals inside a session helps (Nakata 2017), and a new context makes the meaning more flexible (Bolger et al. 2008). Results feed FSRS like any exercise; spaced repetition still owns the long-term schedule.
+Added 2026-12-02 at the owner's request, and changed the same day after he tried it: mistakes don't get their own button or session, they are mixed into every lesson. A **mistake** is a word that went wrong (an exercise, or a sentence not understood) in the last 14 days and hasn't been answered right twice since. Each lesson opens with up to 2 of them, in the very sentence and exercise that went wrong, and ends with each one again in a different sentence. The answer, text, furigana and translation are shown after every try. Results feed FSRS like any exercise.
+
+### Every lesson rule against the literature
+
+The owner asked (2026-12-02) that every learning rule be checked against the literature. This table is that check: what the app does, what supports it, and where the evidence is weaker than the rule. When a rule changes, its row changes here first.
+
+| Rule in the app | Evidence for it | Caveats |
+|---|---|---|
+| Every review is a retrieval (exercise or meaning check), never re-listening with a self-grade | Retrieval beats restudy (Roediger & Karpicke 2006; Karpicke & Roediger 2008; Rowland 2014; Adesope et al. 2017); self-grades are overconfident (Dunlosky & Rawson 2012) | Multiple choice is the weakest retrieval format (Kang, McDermott & Roediger 2007), so the ladder climbs to Build it and Say it |
+| The right answer is shown after every try, right or wrong; mistakes are never punished | Feedback multiplies the testing effect and is what corrects errors (Pashler et al. 2005; Butler & Roediger 2008); a failed retrieval followed by the answer still helps (Kornell, Hays & Bjork 2009) | None found |
+| Mistakes are mixed into lessons, not a separate session | Interleaving helps when items are confusable (Brunmair & Richter 2019; Nakata & Suzuki 2019); a separate optional session gets skipped exactly when it is needed (owner's experience) | Interleaving's benefit for unrelated vocabulary is smaller than for confusable categories |
+| A mistake is retrieved twice in one lesson: at the start, then at the end in another sentence | Repeated retrieval builds memory (Karpicke & Roediger 2008); retrievals spaced inside a session beat back-to-back ones (Nakata 2017; Karpicke & Bauernschmidt 2011); a new context makes the meaning more flexible (Bolger et al. 2008) | Two retrievals is a practical choice; Nakata (2017) saw gains up to 3 to 5, with diminishing returns |
+| At most 2 mistakes per lesson, the most recent first | Keeps lessons short and success near 85% (Wilson et al. 2019; Bjork & Bjork 2011: difficulty helps only if the learner can succeed) | The number 2 is a design choice, not a finding. Older mistakes are also due in FSRS, so they still come back as reviews |
+| A mistake stays 14 days or until answered right twice | Spaced repetition (FSRS; Ye, Su & Cao 2022) owns the long-term schedule; the mistakes rule only adds early extra retrievals while the error is fresh | 14 days and "twice" are design choices |
+| At most 4 new words per lesson (was 8) | A word needs many spaced encounters (Webb 2007; Uchihara et al. 2019), and each new word costs two retrievals in its lesson; fewer words per lesson means more lessons a day, which spreads encounters out (Cepeda et al. 2006) | Nakata & Webb (2016) found that set size by itself barely matters when spacing is equal, and Kornell (2009) found larger stacks can help because they space items more. So the reason for 4 is mostly load and motivation: the owner felt 8 new words were too many to take in, and a learner who quits learns nothing. Revisit with real accuracy data (~85% target) |
+| Each new word is checked again 3 items after it is taught | Within-session retrieval after a short gap (Nakata 2017; Barcroft 2007) | None found |
+| Reviews pick the exercise by memory strength (recognition first, production later) | Laufer & Goldstein (2004) strength ladder; each direction trains its own knowledge (Webb 2009; Griffin & Harley 1996) | Thresholds on FSRS stability are design choices |
+| A word is known only after it was also produced | Form recall is the strongest level of word knowledge (Laufer & Goldstein 2004); production from meaning beats imitation (Kang, Gollan & Pashler 2013) | Makes "known" slower to reach, by design |
 
 ### What we are not doing, and why
 
@@ -171,8 +188,8 @@ Added after the owner asked (2026-12-02) for a place to relive mistakes. Changed
 - Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests: A meta-analysis of practice testing. *Review of Educational Research*, 87(3), 659-701.
 - Bahrick, H. P., Bahrick, L. E., Bahrick, A. S., & Bahrick, P. E. (1993). Maintenance of foreign language vocabulary and the spacing effect. *Psychological Science*, 4(5), 316-321.
 - Barcroft, J. (2007). Effects of opportunities for word retrieval during second language vocabulary learning. *Language Learning*, 57(1), 35-56.
-- Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. In J. Metcalfe & A. Shimamura (Eds.), *Metacognition: Knowing about knowing* (pp. 185-205). MIT Press.
 - Bjork, E. L., & Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In *Psychology and the real world* (pp. 56-64). Worth.
+- Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. In J. Metcalfe & A. Shimamura (Eds.), *Metacognition: Knowing about knowing* (pp. 185-205). MIT Press.
 - Bolger, D. J., Balass, M., Landen, E., & Perfetti, C. A. (2008). Context variation and definitions in learning the meanings of words. *Discourse Processes*, 45(2), 122-159.
 - Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. *Psychological Bulletin*, 145(11), 1029-1052.
 - Butler, A. C., & Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*, 36(3), 604-616.
@@ -183,8 +200,10 @@ Added after the owner asked (2026-12-02) for a place to relive mistakes. Changed
 - Griffin, G., & Harley, T. A. (1996). List learning of second language vocabulary. *Applied Psycholinguistics*, 17(4), 443-460.
 - Kang, S. H. K., Gollan, T. H., & Pashler, H. (2013). Don't just repeat after me: Retrieval practice is better than imitation for foreign vocabulary learning. *Psychonomic Bulletin & Review*, 20(6), 1259-1265.
 - Kang, S. H. K., McDermott, K. B., & Roediger, H. L. (2007). Test format and corrective feedback modify the effect of testing on long-term retention. *European Journal of Cognitive Psychology*, 19(4-5), 528-558.
+- Karpicke, J. D., & Bauernschmidt, A. (2011). Spaced retrieval: Absolute spacing enhances learning regardless of relative spacing. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 37(5), 1250-1257.
 - Karpicke, J. D., & Roediger, H. L. (2008). The critical importance of retrieval for learning. *Science*, 319(5865), 966-968.
 - Kim, S. K., & Webb, S. (2022). The effects of spaced practice on second language learning: A meta-analysis. *Language Learning*, 72(1), 269-319.
+- Kornell, N. (2009). Optimising learning using flashcards: Spacing is more effective than cramming. *Applied Cognitive Psychology*, 23(9), 1297-1317.
 - Kornell, N., & Bjork, R. A. (2008). Learning concepts and categories: Is spacing the "enemy of induction"? *Psychological Science*, 19(6), 585-592.
 - Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 35(4), 989-998.
 - Krashen, S. D. (1982). *Principles and practice in second language acquisition*. Pergamon.
@@ -195,6 +214,7 @@ Added after the owner asked (2026-12-02) for a place to relive mistakes. Changed
 - Nakata, T. (2015). Effects of expanding and equal spacing on second language vocabulary learning. *Studies in Second Language Acquisition*, 37(4), 677-711.
 - Nakata, T. (2017). Does repeated practice make perfect? The effects of within-session repeated retrieval on second language vocabulary learning. *Studies in Second Language Acquisition*, 39(4), 653-679.
 - Nakata, T., & Suzuki, Y. (2019). Mixing grammar exercises facilitates long-term retention: Effects of blocking, interleaving, and increasing practice. *The Modern Language Journal*, 103(3), 629-647.
+- Nakata, T., & Webb, S. (2016). Does studying vocabulary in smaller sets increase learning? The effects of part and whole learning on second language vocabulary acquisition. *Studies in Second Language Acquisition*, 38(3), 523-552.
 - Nation, I. S. P. (2013). *Learning vocabulary in another language* (2nd ed.). Cambridge University Press.
 - Pashler, H., Cepeda, N. J., Wixted, J. T., & Rohrer, D. (2005). When does feedback facilitate learning of words? *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 31(1), 3-8.
 - Pyc, M. A., & Rawson, K. A. (2009). Testing the retrieval effort hypothesis: Does greater difficulty correctly recalling information lead to higher levels of memory? *Journal of Memory and Language*, 60(4), 437-447.
@@ -212,5 +232,3 @@ Added after the owner asked (2026-12-02) for a place to relive mistakes. Changed
 - Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D. (2019). The eighty five percent rule for optimal learning. *Nature Communications*, 10, 4646.
 - Yanagisawa, A., & Webb, S. (2021). To what extent does the involvement load hypothesis predict incidental L2 vocabulary learning? A meta-analysis. *Language Learning*, 71(2), 487-536.
 - Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *Proceedings of the 28th ACM SIGKDD Conference*, 4381-4390.
-
-Page ranges are from the published versions; the papers' main findings are summarized, not quoted, so check the original before citing a number from this file.
