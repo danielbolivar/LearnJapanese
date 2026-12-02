@@ -541,12 +541,6 @@ class LessonViewModel(
         engine.await().readingItems(language)
     }
 
-    /** Sentences for a hands-free review, due words first. */
-    suspend fun handsFreeSentences(): List<Sentence> = withContext(Dispatchers.IO) {
-        saving?.join()
-        engine.await().handsFreeSentences(now())
-    }
-
     /** An episode played to the end counts as a finished lesson for the streak. */
     fun finishEpisode() {
         val at = now()

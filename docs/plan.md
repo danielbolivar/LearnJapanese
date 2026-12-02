@@ -115,7 +115,7 @@ The one test that matters for every milestone: **does listening to it make me un
 7. **Podcast with a purpose**: questions before, a check after, a second listen, unknown words taught first.
 8. **Evening mini-review**.
 9. **Listening check-in** every 2 weeks.
-10. **Hands-free mode**: audio-only review answered out loud.
+10. ~~**Hands-free mode**~~: built, then removed at the owner's ask (2026-12-02): it would not be used.
 11. **Phrases and mini-dialogues**.
 12. **Kana, then kanji** reading track.
 
@@ -168,4 +168,4 @@ These apply to the fixture now and to the real content pipeline later.
 | — | Meaning of the form, and readings that match the voice | M8 | Done: the sheet says what the whole form means there (見ました: vi, miré; 2400 forms in content/course/conjugated-forms.tsv, the build fails on a missing one) and "Aquí se lee" when a word's reading differs from its entry. Furigana now come from the voice's own analyzer (OpenJTalk); words it misreads are spoken from kana (この人, 日本, 何です). See docs/research/conjugated-forms-and-readings.md |
 | — | Features from the literature | M9 | Picked by the owner: all but "Hear the difference"; building in the order above |
 | #64 | Many voices | M9 | Done: reviews and checks prefer another voice; 5 voices (audio rebuilt once) |
-| — | The rest of M9 | M9 | In review (one PR): native-speed ladder (1.1x/1.2x, capped below natural speed at the owner's ask), welcome back, habit plan, auto-tune to ~85%, podcast questions, evening review, listening check-in, hands-free review, 8 mini dialogues, reading practice (kana, then kanji), pitch lines. The Podcast page is now "More practice" |
+| #65 | The rest of M9 | M9 | Done: native-speed ladder (1.1x/1.2x, capped below natural speed at the owner's ask), welcome back, habit plan, auto-tune to ~85%, podcast questions, evening review, listening check-in, 8 mini dialogues, reading practice (kana, then kanji), pitch lines. The Podcast page is now "More practice" |

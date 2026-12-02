@@ -62,7 +62,6 @@ import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
 import io.github.danielbolivar.learnjapanese.engine.Episode
 import io.github.danielbolivar.learnjapanese.engine.EpisodeQuestion
-import io.github.danielbolivar.learnjapanese.handsfree.HandsFree
 import io.github.danielbolivar.learnjapanese.engine.EpisodeStatus
 import io.github.danielbolivar.learnjapanese.engine.Word
 import io.github.danielbolivar.learnjapanese.podcast.PodcastState
@@ -91,8 +90,6 @@ fun PodcastScreen(
     onOpen: (Episode) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    onHandsFree: () -> Unit = {},
-    handsFreeLoading: Boolean = false,
     onReading: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
@@ -109,7 +106,6 @@ fun PodcastScreen(
             return@Column
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 32.dp)) {
-            item(key = "hands-free") { HandsFreeCard(onHandsFree, handsFreeLoading) }
             item(key = "reading") { ReadingCard(onReading) }
             val (dialogues, stories) = episodes.partition { it.episode.dialogue }
             item(key = "stories") {
@@ -405,111 +401,6 @@ private fun ReadingCard(onStart: () -> Unit) {
         Spacer(Modifier.width(12.dp))
         Box(Modifier.size(40.dp).background(colors.primary, CircleShape), contentAlignment = Alignment.Center) {
             Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = colors.onPrimary)
-        }
-    }
-}
-
-/** Hands-free review, first on the page: audio only, for walks and commutes. */
-@Composable
-private fun HandsFreeCard(onStart: () -> Unit, loading: Boolean) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 72.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.primaryContainer)
-            .clickable(enabled = !loading, role = Role.Button, onClick = onStart)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.hands_free_title), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
-            Text(
-                stringResource(R.string.hands_free_detail),
-                fontSize = 14.sp,
-                color = colors.onPrimaryContainer,
-                modifier = Modifier.padding(top = 2.dp),
-            )
-        }
-        Spacer(Modifier.width(12.dp))
-        if (loading) {
-            CircularProgressIndicator(Modifier.size(32.dp))
-        } else {
-            Box(Modifier.size(40.dp).background(colors.primary, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = colors.onPrimary)
-            }
-        }
-    }
-}
-
-/**
- * Hands-free review playing: the sentence being said, big, its meaning once it has been said, and the controls.
- * The screen can be turned off; playback goes on.
- */
-@Composable
-fun HandsFreeScreen(
-    episode: Episode,
-    state: PodcastState,
-    onToggle: () -> Unit,
-    onNext: () -> Unit,
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = MaterialTheme.colorScheme
-    val language = appLanguage()
-    val index = if (state.episode == episode.id) state.line.coerceIn(0, episode.lines.lastIndex) else 0
-    // The sentence playing starts at the last first-Japanese line; its meaning shows once it has been said.
-    val start = (index downTo 0).firstOrNull { episode.lines[it].speaker == HandsFree.FIRST } ?: 0
-    val japanese = episode.lines.getOrNull(start)
-    val meaningSaid = (start..index).any { episode.lines[it].speaker == HandsFree.MEANING || episode.lines[it].speaker == HandsFree.AGAIN }
-    val sentence = episode.lines.take(start + 1).count { it.speaker == HandsFree.FIRST }
-    val total = episode.lines.count { it.speaker == HandsFree.FIRST }
-    Column(modifier.fillMaxSize().padding(horizontal = 22.dp)) {
-        PageHeader(stringResource(R.string.hands_free_title), onBack)
-        Text(
-            stringResource(R.string.hands_free_how),
-            fontSize = 15.sp,
-            color = colors.onSurfaceVariant,
-            modifier = Modifier.padding(top = 8.dp),
-        )
-        Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-            if (japanese != null) {
-                Furigana(japanese.tokens, highlight = { false }, fontSize = 28.sp)
-                if (meaningSaid) {
-                    Text(
-                        japanese.translations[language].orEmpty(),
-                        fontSize = 18.sp,
-                        color = colors.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 12.dp),
-                    )
-                }
-            }
-            Text(stringResource(R.string.hands_free_progress, sentence, total), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 24.dp))
-        }
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
-        ) {
-            val playing = state.playing && state.episode == episode.id
-            val toggleLabel = stringResource(if (playing) R.string.podcast_pause else R.string.podcast_play)
-            FilledIconButton(
-                onClick = onToggle,
-                modifier = Modifier.size(72.dp).semantics { contentDescription = toggleLabel },
-                colors = IconButtonDefaults.filledIconButtonColors(containerColor = colors.onBackground, contentColor = colors.background),
-            ) {
-                if (playing) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        repeat(2) { Box(Modifier.width(7.dp).height(24.dp).background(colors.background, RoundedCornerShape(2.dp))) }
-                    }
-                } else {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(40.dp))
-                }
-            }
-            IconButton(onClick = onNext, modifier = Modifier.size(56.dp)) {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.podcast_next), modifier = Modifier.size(36.dp))
-            }
         }
     }
 }
