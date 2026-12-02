@@ -240,11 +240,6 @@
     <string name="podcast_listen_again">Listen again</string>
     <string name="podcast_quiz_done">Done</string>
     <string name="podcast_quiz_right_answer">Right answer</string>
-    <string name="hands_free_title">Hands-free review</string>
-    <string name="hands_free_detail">Audio only, for walks. About 5 minutes with words you have heard.</string>
-    <string name="hands_free_how">Listen to the sentence and say out loud what it means. Then you hear its meaning and the Japanese again. You can turn the screen off.</string>
-    <string name="hands_free_progress">Sentence %1$d of %2$d</string>
-    <string name="hands_free_empty">Nothing to review yet. Do a lesson first.</string>
     <string name="dialogue_section">Phrases to say</string>
     <string name="dialogue_section_detail">Short dialogues: the phone says one part and you say the other.</string>
     <string name="dialogue_turns">%1$d lines for you</string>

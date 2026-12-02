@@ -69,11 +69,9 @@ _Avoid_: shield, life.
 
 **Listening check-in**: every two weeks, 10 sentences the learner has never heard, made of words they know, close to native speed. Offered at the end of a lesson, never in the way; it shows how much they really understand, next to the last time.
 
-**Hands-free review**: audio-only practice for walks: a known sentence in Japanese, a pause to say its meaning out loud, its meaning, then the Japanese again. It plays with the screen off and counts for the streak.
-
 **Mini dialogue**: a short everyday dialogue on the More practice page where the phone says one part and the learner says the other out loud, seeing first what to say in their language. Opens like an episode; counts for the streak.
 
-**More practice page**: the page beside lessons with hands-free review, reading practice, stories (podcast episodes) and mini dialogues. It was called the Podcast page before it held more than episodes.
+**More practice page**: the page beside lessons with reading practice, stories (podcast episodes) and mini dialogues. It was called the Podcast page before it held more than episodes.
 
 **Reading practice**: words the learner already knows by ear, shown written: in kana while a word is young, with its kanji once it is strong. Practice only; nothing is graded.
 

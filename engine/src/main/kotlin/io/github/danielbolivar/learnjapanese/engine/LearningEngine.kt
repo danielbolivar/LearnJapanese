@@ -462,25 +462,6 @@ class LearningEngine(
     }
 
     /**
-     * Sentences for hands-free review (audio only, for walks): sentences of due words first, most forgotten first,
-     * then of the words heard most recently, each made only of heard words. Nothing new is taught without a screen.
-     */
-    fun handsFreeSentences(at: Instant, count: Int = HANDS_FREE_SENTENCES): List<Sentence> {
-        val memory = replay()
-        val used = mutableSetOf<SentenceId>()
-        val out = mutableListOf<Sentence>()
-        val due = memory.entries.filter { (_, m) -> m.isDue(at) }.sortedBy { (_, m) -> m.retrievability(at) }
-        val recent = memory.entries.sortedByDescending { (_, m) -> m.lastReviewAt }
-        for ((id, m) in due + recent) {
-            if (out.size == count) break
-            val sentence = reviewSentence(id, memory.keys, used, m) ?: continue
-            out += sentence
-            used += sentence.id
-        }
-        return out
-    }
-
-    /**
      * A reading practice session of words the learner has met: kana while a word is young, kanji once it is strong.
      * Meanings are in [language]. Empty until there are enough words to make options from.
      */
@@ -572,7 +553,6 @@ private class WordState(private val needsProduction: Boolean) {
     var memory: Memory? = null
         private set
     private var lastReview: Instant = Instant.EPOCH
-    val lastReviewAt: Instant get() = lastReview
     private val sentencesUnderstood = mutableSetOf<SentenceId>()
     private val daysUnderstood = mutableSetOf<LocalDate>()
     private var failsInARow = 0
@@ -675,8 +655,6 @@ const val CHECK_IN_EVERY_DAYS = 14L
 const val CHECK_IN_SENTENCES = 10
 const val CHECK_IN_MIN_WORDS = 60
 
-/** How many sentences one hands-free review plays: about 5 minutes. A design choice. */
-const val HANDS_FREE_SENTENCES = 12
 
 /** Words in a reading practice session. A design choice: about two minutes. */
 const val READING_ITEMS = 10
