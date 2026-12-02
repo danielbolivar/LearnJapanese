@@ -45,7 +45,7 @@ _Avoid_: quiz, test, question.
 
 **Mistake**: a word that went wrong recently, in an exercise or a meaning check. It stays a mistake for 14 days, or until the learner gets it right twice. Never shown in red, never counted against the learner.
 
-**Mistakes review**: an optional session, offered on Home when there are mistakes, that relives up to 6 of them: first the same sentence and exercise that went wrong, then, after the others, the word again in a different sentence. It counts as a lesson for the streak.
+**Mistakes review**: the part of every lesson that relives up to 2 recent mistakes: the lesson opens with the same sentence and exercise that went wrong, and ends with the word again in a different sentence. There is no separate session or button.
 
 ## Structure
 

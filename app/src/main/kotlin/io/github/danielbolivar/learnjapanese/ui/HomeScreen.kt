@@ -28,7 +28,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -73,7 +72,6 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenProgress: () -> Unit,
     onOpenPodcast: () -> Unit = {},
-    onReviewMistakes: () -> Unit = {},
     updateReady: Boolean = false,
     onUpdate: () -> Unit = {},
     audioDownload: AudioPacks.Progress? = null,
@@ -101,7 +99,7 @@ fun HomeScreen(
                 preview == null -> Box(Modifier.fillMaxWidth().padding(top = 80.dp), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
                 }
-                else -> Line(state, preview, onContinue, onReviewMistakes)
+                else -> Line(state, preview, onContinue)
             }
         }
 
@@ -155,7 +153,7 @@ private fun Coverage(state: Screen.Home, onOpenProgress: () -> Unit, modifier: M
 }
 
 @Composable
-private fun Line(state: Screen.Home, preview: List<LessonItem>, onContinue: () -> Unit, onReviewMistakes: () -> Unit) {
+private fun Line(state: Screen.Home, preview: List<LessonItem>, onContinue: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val heard = state.progress?.wordsHeard ?: 0
     val newWords = preview.filter { it.kind == ItemKind.New }.map { it.word }
@@ -239,18 +237,6 @@ private fun Line(state: Screen.Home, preview: List<LessonItem>, onContinue: () -
                     Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.action_start), fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                }
-            }
-            if (state.mistakes > 0) {
-                // A quiet second door: practice what went wrong lately. Never a warning, never red.
-                OutlinedButton(onClick = onReviewMistakes, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(20.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        pluralStringResource(R.plurals.home_review_mistakes, state.mistakes, state.mistakes),
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
                 }
             }
         }

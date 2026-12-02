@@ -101,6 +101,21 @@ The one test that matters for every milestone: **does listening to it make me un
 
 **Done when:** after a week of daily use, the owner says words feel learned, and about 85% of exercises are answered right.
 
+### M9. Next features from the literature (proposed; the owner picks)
+
+**Goal:** pick the next features by how much they help the learner understand and speak, and how much more comfortable they make daily use, each backed by papers.
+**Why now:** M8 is done and the owner asked for a wider literature review and new feature ideas. The review ([`docs/research/features-from-the-literature.md`](research/features-from-the-literature.md)) covers listening and speech perception, speaking, reading and kanji, motivation and habit, learning-app design and studies of real language apps (~75 new sources).
+**Proposed, ranked** (nothing is built until the owner chooses):
+1. **Many voices**: each re-encounter of a word in a different voice, plus 2 to 3 more voices (strong evidence).
+2. **Hear the difference**: short minimal-pair drills for Japanese vowel length and double consonants, many voices, instant feedback (strong).
+3. **Native-speed ladder**: sentences of strong words play closer to natural speed (moderate).
+4. **Welcome back**: after missed days, a short lesson and a capped review pile (moderate; high comfort).
+5. **Habit plan**: the reminder asks "when and after what?" and uses that anchor (strong).
+6. **Hands-free mode**: audio-only review answered out loud, for walks (moderate to weak; very high comfort).
+7. **Podcast with a purpose**: questions before, a check after, a second listen, unknown words taught first (moderate).
+8. **Phrases and mini-dialogues**: everyday chunks, then dialogues where the learner says one part (moderate; high for speaking).
+9. Auto-tune to ~85% (already planned in M8), 10. pitch lines, 11. listening check-in, 12. evening mini-review, 13. kana then kanji track.
+
 ## Audio rules
 
 These apply to the fixture now and to the real content pipeline later.
@@ -142,6 +157,8 @@ These apply to the fixture now and to the real content pipeline later.
 | #44 | Meaning pick and Fill the gap by ear | M8 | Done |
 | #45 | Build it | M8 | Done: tiles with plausible extra tiles; the sentence plays only after answering |
 | #60 | Mistakes review | M8 | Done: Home offers "Review your mistakes" when words went wrong in the last 14 days; each is relived in its sentence, then retrieved again in another one, with the answer shown after each (Butler & Roediger 2008, Pashler et al. 2005, Nakata 2017 in the research doc) |
+| #61 | Mistakes inside lessons, shorter lessons | M8 | Done: the owner's feedback after trying #60: no separate button; every lesson opens by reliving up to 2 recent mistakes and ends by retrieving them again in another sentence. Lessons are shorter: at most 4 new words (was 8), 5 reviews (was 10), 10 sentences before checks (was 15) |
 | #46 | Say it | M8 | Done: scored on-device like Repeat; "I can't speak now" turns Say it into Build it; known words now need one production |
 | — | Conjugated form in the dictionary | M8 | Done: tapping any piece of a conjugated verb or adjective shows the whole word as it appears (見ました), its dictionary form (見る) and what each ending adds (polite, past), worked out on the device from the sentence's tokens |
 | — | Meaning of the form, and readings that match the voice | M8 | Done: the sheet says what the whole form means there (見ました: vi, miré; 2400 forms in content/course/conjugated-forms.tsv, the build fails on a missing one) and "Aquí se lee" when a word's reading differs from its entry. Furigana now come from the voice's own analyzer (OpenJTalk); words it misreads are spoken from kana (この人, 日本, 何です). See docs/research/conjugated-forms-and-readings.md |
+| — | Features from the literature | M9 | Proposed: ranked list in docs/research/features-from-the-literature.md, waiting for the owner to pick |

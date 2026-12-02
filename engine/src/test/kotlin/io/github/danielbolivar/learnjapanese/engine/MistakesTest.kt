@@ -27,7 +27,7 @@ class MistakesTest {
     )
 
     private val store = InMemoryLearnerStore()
-    private val engine = LearningEngine(content, store, exerciseKinds = ExerciseKind.entries.toSet())
+    private val engine = LearningEngine(content, store, exerciseKinds = ExerciseKind.entries.toSet(), mistakesPerLesson = 2)
 
     private fun hearAll(at: Instant) {
         listOf("s1", "s2", "s3", "s4", "s5").forEach { engine.recordAnswer(SentenceId(it), Answer.Understood, at) }
@@ -43,7 +43,7 @@ class MistakesTest {
     fun `with no mistakes there is nothing to review`() {
         hearAll(day(1))
         assertEquals(emptyList(), engine.mistakes(day(2)))
-        assertTrue(engine.mistakesLesson(day(2)).items.isEmpty())
+        assertTrue(engine.nextLesson(day(2)).items.none { it.relive })
     }
 
     @Test
@@ -82,27 +82,31 @@ class MistakesTest {
         assertEquals(emptyList(), engine.mistakes(day(2 + MISTAKE_WINDOW_DAYS + 1)))
     }
 
+    /** The relived items open the lesson; the second tries close it. */
+    private fun mistakeItems(at: Instant): Pair<List<LessonItem>, List<LessonItem>> {
+        val items = engine.nextLesson(at).items
+        val relive = items.takeWhile { it.relive }
+        val words = relive.map { it.word.id }.toSet()
+        return relive to items.takeLast(relive.size).also { last -> assertTrue(last.all { it.word.id in words }) }
+    }
+
     @Test
-    fun `the session relives each mistake as it happened, then retrieves it again in another sentence`() {
+    fun `a lesson opens by reliving recent mistakes as they happened and ends by retrieving them again elsewhere`() {
         hearAll(day(1))
         wrong(ExerciseKind.FillGap, "s4", "猫", day(2))
         wrong(ExerciseKind.BuildIt, "s1", "水", day(2, 5))
 
-        val items = engine.mistakesLesson(day(2, 10)).items
+        val (relive, again) = mistakeItems(day(2, 10))
 
-        // Round one: the same sentence and the same exercise that went wrong, most recent first.
-        assertEquals(
-            listOf("s1" to ExerciseKind.BuildIt, "s4" to ExerciseKind.FillGap),
-            items.take(2).map { it.sentence.id.value to it.exercise },
-        )
-        assertTrue(items.take(2).all { it.kind == ItemKind.Review })
-        // Round two: the same words again, spaced out, in a different sentence they can be heard in.
-        assertEquals(listOf("水", "猫"), items.drop(2).map { it.word.lemma })
-        assertTrue(items.drop(2).all { it.kind == ItemKind.Check })
-        assertEquals("s6", items[2].sentence.id.value)
-        assertEquals("s7", items[3].sentence.id.value)
+        // First: the same sentence and the same exercise that went wrong, most recent first.
+        assertEquals(listOf("s1" to ExerciseKind.BuildIt, "s4" to ExerciseKind.FillGap), relive.map { it.sentence.id.value to it.exercise })
+        assertTrue(relive.all { it.kind == ItemKind.Review })
+        // Last: the same words again, in a different sentence they can be heard in.
+        assertEquals(listOf("水", "猫"), again.map { it.word.lemma })
+        assertTrue(again.all { it.kind == ItemKind.Check })
+        assertEquals(listOf("s6", "s7"), again.map { it.sentence.id.value })
         // Recognition mistakes switch kind for variety; production mistakes are produced again.
-        assertEquals(listOf(ExerciseKind.BuildIt, ExerciseKind.MeaningPick), items.drop(2).map { it.exercise })
+        assertEquals(listOf(ExerciseKind.BuildIt, ExerciseKind.MeaningPick), again.map { it.exercise })
     }
 
     @Test
@@ -110,29 +114,31 @@ class MistakesTest {
         engine.recordAnswer(SentenceId("s3"), Answer.Understood, day(1))
         engine.recordAnswer(SentenceId("s6"), Answer.NotUnderstood, day(1, 1))
 
-        val items = engine.mistakesLesson(day(1, 2)).items
+        val (relive, again) = mistakeItems(day(1, 2))
 
-        assertEquals(listOf("s6" to null, "s6" to ExerciseKind.MeaningPick), items.map { it.sentence.id.value to it.exercise })
+        assertEquals(listOf("s6" to null), relive.map { it.sentence.id.value to it.exercise })
+        assertEquals(listOf(ExerciseKind.MeaningPick), again.map { it.exercise })
     }
 
     @Test
-    fun `a session takes at most a handful of words`() {
+    fun `a lesson relives only a couple of mistakes, and a mistaken word isn't also a plain review`() {
         hearAll(day(1))
-        listOf("s1" to "水", "s2" to "お茶", "s3" to "本", "s4" to "猫", "s5" to "犬", "s1" to "これ", "s2" to "は")
+        listOf("s1" to "水", "s2" to "お茶", "s3" to "本", "s4" to "猫", "s5" to "犬")
             .forEachIndexed { i, (s, w) -> wrong(ExerciseKind.MeaningPick, s, w, day(2, i.toLong())) }
 
-        val lesson = engine.mistakesLesson(day(2, 30))
+        val items = engine.nextLesson(day(3)).items
 
-        assertEquals(7, engine.mistakes(day(2, 30)).size)
-        assertEquals(MISTAKES_PER_SESSION, lesson.items.map { it.word.id }.distinct().size)
+        assertEquals(5, engine.mistakes(day(3)).size)
+        assertEquals(2, items.count { it.relive })
+        val relived = items.filter { it.relive }.map { it.word.id }.toSet()
+        assertTrue(items.none { it.kind == ItemKind.Review && !it.relive && it.word.id in relived })
     }
 
     @Test
-    fun `without exercises the session is listening only`() {
-        val listening = LearningEngine(content, store)
-        engine.recordAnswer(SentenceId("s3"), Answer.Understood, day(1))
-        engine.recordAnswer(SentenceId("s6"), Answer.NotUnderstood, day(1, 1))
+    fun `without mistakes in lessons nothing is relived`() {
+        hearAll(day(1))
+        wrong(ExerciseKind.FillGap, "s4", "猫", day(2))
 
-        assertTrue(listening.mistakesLesson(day(1, 2)).items.all { it.exercise == null })
+        assertTrue(LearningEngine(content, store, exerciseKinds = ExerciseKind.entries.toSet()).nextLesson(day(3)).items.none { it.relive })
     }
 }

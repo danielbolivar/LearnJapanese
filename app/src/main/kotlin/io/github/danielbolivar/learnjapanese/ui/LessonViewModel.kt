@@ -50,8 +50,6 @@ sealed interface Screen {
         val today: Today? = null,
         /** Sentences of the next lesson to say out loud at its end. */
         val repeats: List<Sentence> = emptyList(),
-        /** Words that went wrong recently and can be reviewed in a mistakes session. */
-        val mistakes: Int = 0,
     ) : Screen {
         val allDone: Boolean get() = preview?.isEmpty() == true
     }
@@ -149,18 +147,13 @@ class LessonViewModel(
                 val e = engine.await()
                 e.nextLesson(now()) to e.progress()
             }
-            val (today, mistakes) = withContext(Dispatchers.IO) {
-                val e = engine.await()
-                e.today(now(), ZoneId.systemDefault()) to e.mistakes(now()).size
-            }
+            val today = withContext(Dispatchers.IO) { engine.await().today(now(), ZoneId.systemDefault()) }
             if (_screen.value is Screen.Home && progress.wordsHeard == 0 && placementOffer.pending()) {
                 _screen.value = Screen.Welcome
                 return@launch
             }
             if (_screen.value is Screen.Home) {
-                _screen.value = Screen.Home(
-                    preview = lesson.items, progress = progress, today = today, repeats = lesson.repeats, mistakes = mistakes,
-                )
+                _screen.value = Screen.Home(preview = lesson.items, progress = progress, today = today, repeats = lesson.repeats)
             }
         }
     }
@@ -235,24 +228,11 @@ class LessonViewModel(
             }
             if (_screen.value !is Screen.Home) return@launch
             if (lesson.items.isEmpty()) {
-                val (today, mistakes) = withContext(Dispatchers.IO) {
-                    val e = engine.await()
-                    e.today(now(), ZoneId.systemDefault()) to e.mistakes(now()).size
-                }
-                _screen.value = Screen.Home(preview = lesson.items, progress = progress, today = today, mistakes = mistakes)
+                val today = withContext(Dispatchers.IO) { engine.await().today(now(), ZoneId.systemDefault()) }
+                _screen.value = Screen.Home(preview = lesson.items, progress = progress, today = today)
             } else {
                 begin(lesson.items, lesson.repeats)
             }
-        }
-    }
-
-    /** Relives recent mistakes: each word in the sentence where it went wrong, then again in another one. */
-    fun reviewMistakes() {
-        if (_screen.value !is Screen.Home) return
-        viewModelScope.launch {
-            saving?.join()
-            val lesson = withContext(Dispatchers.IO) { engine.await().mistakesLesson(now()) }
-            if (_screen.value is Screen.Home) begin(lesson.items, lesson.repeats)
         }
     }
 
