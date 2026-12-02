@@ -37,8 +37,9 @@ import io.github.danielbolivar.learnjapanese.engine.WordLookup
 import io.github.danielbolivar.learnjapanese.engine.WordStatus
 
 /**
- * The dictionary sheet for a tapped word: the conjugated word it is part of (if any), then the word, its
- * reading, whether the learner knows it, its meaning in the app language, and a button that says it alone.
+ * The dictionary sheet for a tapped word. When the word is conjugated (見ました), the sheet leads with what the
+ * learner heard and what it means in that sentence; the dictionary form it comes from (見る) follows, smaller.
+ * A plain word shows the word, its reading, whether the learner knows it and its meaning.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,8 +49,6 @@ fun DictionarySheet(
     onDismiss: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val entry = lookup.entry
-    val language = appLanguage()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -59,40 +58,84 @@ fun DictionarySheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
         ) {
-            lookup.form?.let { ConjugatedFormCard(it) }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(entry.headword, fontSize = 44.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
-                    if (entry.reading != entry.headword) {
-                        Text(entry.reading, fontSize = 20.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
-                    }
-                    lookup.readingHere?.let { here ->
-                        Text(
-                            stringResource(R.string.dictionary_read_here, here),
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.primary,
-                        )
-                    }
-                }
-                entry.audio?.let { audio ->
-                    FilledIconButton(
-                        onClick = { onPlay(audio) },
-                        colors = IconButtonDefaults.filledIconButtonColors(containerColor = colors.onBackground, contentColor = colors.background),
-                        modifier = Modifier.size(56.dp),
-                    ) {
-                        Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.dictionary_play_word), modifier = Modifier.size(28.dp))
-                    }
-                }
+            val form = lookup.form
+            if (form != null) {
+                HeardForm(form)
+                DictionaryForm(lookup, onPlay)
+            } else {
+                PlainWord(lookup, onPlay)
             }
-            lookup.status?.let { StatusPill(it) }
-            Text(
-                entry.glosses[language] ?: entry.glosses["en"].orEmpty(),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Medium,
-                color = colors.onSurface,
-            )
         }
+    }
+}
+
+/** A word that is not conjugated: big, with its reading, status and meaning. */
+@Composable
+private fun PlainWord(lookup: WordLookup, onPlay: (String) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val entry = lookup.entry
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(entry.headword, fontSize = 44.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
+            if (entry.reading != entry.headword) {
+                Text(entry.reading, fontSize = 20.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+            }
+            lookup.readingHere?.let { here ->
+                Text(stringResource(R.string.dictionary_read_here, here), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.primary)
+            }
+        }
+        entry.audio?.let { PlayButton(it, onPlay, 56) }
+    }
+    lookup.status?.let { StatusPill(it) }
+    Text(
+        entry.glosses[appLanguage()] ?: entry.glosses["en"].orEmpty(),
+        fontSize = 20.sp,
+        fontWeight = FontWeight.Medium,
+        color = colors.onSurface,
+    )
+}
+
+/** The dictionary form a conjugated word comes from, kept small under what the learner heard. */
+@Composable
+private fun DictionaryForm(lookup: WordLookup, onPlay: (String) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val entry = lookup.entry
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.surfaceContainerHigh, RoundedCornerShape(20.dp))
+            .padding(16.dp),
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            val reading = if (entry.reading != entry.headword) " (${entry.reading})" else ""
+            Text(
+                "${stringResource(R.string.dictionary_from)} ${lookup.form?.dictionaryForm ?: entry.headword}$reading",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.onSurfaceVariant,
+            )
+            Text(
+                entry.glosses[appLanguage()] ?: entry.glosses["en"].orEmpty(),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium,
+                color = colors.onSurfaceVariant,
+            )
+            lookup.status?.let { StatusPill(it) }
+        }
+        entry.audio?.let { PlayButton(it, onPlay, 44) }
+    }
+}
+
+@Composable
+private fun PlayButton(audio: String, onPlay: (String) -> Unit, size: Int) {
+    val colors = MaterialTheme.colorScheme
+    FilledIconButton(
+        onClick = { onPlay(audio) },
+        colors = IconButtonDefaults.filledIconButtonColors(containerColor = colors.onBackground, contentColor = colors.background),
+        modifier = Modifier.size(size.dp),
+    ) {
+        Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.dictionary_play_word), modifier = Modifier.size((size / 2).dp))
     }
 }
 
@@ -125,37 +168,26 @@ private fun StatusPill(status: WordStatus) {
     }
 }
 
-/** The word as it appears in the sentence (見ました), the dictionary form it comes from, and what each ending adds. */
+/** What the learner heard (見ました), how it is read, what it means in this sentence and what each ending adds. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ConjugatedFormCard(form: ConjugatedForm) {
+private fun HeardForm(form: ConjugatedForm) {
     val colors = MaterialTheme.colorScheme
-    Column(
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(colors.surfaceContainerHigh, RoundedCornerShape(20.dp))
-            .padding(16.dp),
-    ) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.dictionary_in_sentence), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-        Text(form.surface, fontSize = 32.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
+        Text(form.surface, fontSize = 44.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
         if (form.reading != form.surface) {
-            Text(form.reading, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+            Text(form.reading, fontSize = 20.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
         }
         (form.meanings[appLanguage()] ?: form.meanings["en"])?.let { meaning ->
             Text(
                 stringResource(R.string.dictionary_means_here, meaning),
-                fontSize = 22.sp,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 color = colors.primary,
+                modifier = Modifier.padding(top = 4.dp),
             )
         }
-        Text(
-            "${stringResource(R.string.dictionary_from)} ${form.dictionaryForm}",
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Medium,
-            color = colors.onSurface,
-        )
         if (form.inflections.isNotEmpty()) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
