@@ -232,3 +232,5 @@ The owner asked (2026-12-02) that every learning rule be checked against the lit
 - Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D. (2019). The eighty five percent rule for optimal learning. *Nature Communications*, 10, 4646.
 - Yanagisawa, A., & Webb, S. (2021). To what extent does the involvement load hypothesis predict incidental L2 vocabulary learning? A meta-analysis. *Language Learning*, 71(2), 487-536.
 - Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *Proceedings of the 28th ACM SIGKDD Conference*, 4381-4390.
+
+Page ranges are from the published versions; the papers' main findings are summarized, not quoted, so check the original before citing a number from this file.
