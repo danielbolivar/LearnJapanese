@@ -4,8 +4,24 @@ import android.content.Context
 import java.time.LocalTime
 import java.time.ZonedDateTime
 
-/** The daily reminder: off by default; when on, one gentle notification at [time]. */
-data class Reminder(val enabled: Boolean = false, val time: LocalTime = DEFAULT_TIME) {
+/**
+ * A moment of the learner's day the lesson is tied to ("after breakfast"): an implementation intention, which
+ * makes doing a planned thing much more likely (Gollwitzer & Sheeran 2006). [time] is the suggested reminder time.
+ */
+enum class Anchor(val time: LocalTime) {
+    Breakfast(LocalTime.of(8, 0)),
+    Commute(LocalTime.of(8, 30)),
+    Lunch(LocalTime.of(13, 30)),
+    AfterWork(LocalTime.of(18, 30)),
+    Dinner(LocalTime.of(20, 30)),
+    BeforeBed(LocalTime.of(22, 0)),
+}
+
+/**
+ * The daily reminder: off by default; when on, one gentle notification at [time]. [anchor] is the moment of the
+ * day the learner chose for it, if any; the notification names it.
+ */
+data class Reminder(val enabled: Boolean = false, val time: LocalTime = DEFAULT_TIME, val anchor: Anchor? = null) {
     /** The next moment to remind, strictly after [now]: today at [time] if still ahead, else tomorrow. */
     fun nextAfter(now: ZonedDateTime): ZonedDateTime {
         val today = now.toLocalDate().atTime(time).atZone(now.zone)
@@ -26,6 +42,7 @@ class ReminderSettings(context: Context) {
         return Reminder(
             enabled = prefs.getBoolean(KEY_ENABLED, false),
             time = LocalTime.of((minutes / 60).coerceIn(0, 23), (minutes % 60).coerceIn(0, 59)),
+            anchor = Anchor.entries.firstOrNull { it.name == prefs.getString(KEY_ANCHOR, null) },
         )
     }
 
@@ -33,11 +50,13 @@ class ReminderSettings(context: Context) {
         prefs.edit()
             .putBoolean(KEY_ENABLED, reminder.enabled)
             .putInt(KEY_MINUTES, reminder.time.hour * 60 + reminder.time.minute)
+            .putString(KEY_ANCHOR, reminder.anchor?.name)
             .apply()
     }
 
     private companion object {
         const val KEY_ENABLED = "reminder_enabled"
         const val KEY_MINUTES = "reminder_minutes"
+        const val KEY_ANCHOR = "reminder_anchor"
     }
 }

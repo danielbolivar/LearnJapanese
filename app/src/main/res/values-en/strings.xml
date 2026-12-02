@@ -166,6 +166,17 @@
         <item quantity="other">The file has %d answers. Your current progress on this phone will be replaced by it.</item>
     </plurals>
     <string name="home_welcome_back">Good to see you! Today, a short review to get back into it.</string>
+    <string name="reminder_anchor">When</string>
+    <string name="reminder_anchor_none">Pick a moment</string>
+    <string name="reminder_anchor_title">At what moment of your day?</string>
+    <string name="reminder_anchor_hint">Tying it to something you already do every day makes it much easier to remember.</string>
+    <string name="reminder_text_anchor">%1$s: your Japanese lesson is waiting.</string>
+    <string name="anchor_breakfast">After breakfast</string>
+    <string name="anchor_commute">On the way to work or class</string>
+    <string name="anchor_lunch">After lunch</string>
+    <string name="anchor_after_work">When work is done</string>
+    <string name="anchor_dinner">After dinner</string>
+    <string name="anchor_before_bed">Before bed</string>
     <string name="streak_none">Start a streak today</string>
     <string name="streak_today_done">Today is done</string>
     <string name="streak_today_pending">Today is not done yet</string>

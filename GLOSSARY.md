@@ -64,3 +64,5 @@ _Avoid_: session (when talking about content).
 _Avoid_: shield, life.
 
 **Welcome back**: the first lesson after 2 or more missed days: only reviews, no new words, and a kind word on Home. Never a reproach.
+
+**Habit plan**: the moment of the day the learner ties the lesson to ("after breakfast"), chosen when turning on the daily reminder. The reminder names it.
