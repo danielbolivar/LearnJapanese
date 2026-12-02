@@ -93,6 +93,8 @@ class PodcastPlayer(context: Context) {
 
     fun toggle() = withController { if (it.isPlaying) it.pause() else it.play() }
 
+    fun pause() = withController { it.pause() }
+
     fun seekToLine(index: Int) = withController {
         it.seekTo(index, 0)
         it.play()

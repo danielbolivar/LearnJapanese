@@ -8,7 +8,7 @@ name: Content bundle
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["content/course/**", "content/episodes/**", "content/pipeline/**", ".github/workflows/content-bundle.yml"]
+    paths: ["content/course/**", "content/episodes/**", "content/dialogues/**", "content/pipeline/**", ".github/workflows/content-bundle.yml"]
 
 permissions:
   contents: write

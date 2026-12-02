@@ -1,0 +1,9 @@
+id: d02
+title: {en: "At a café", es: "En un café"}
+lines:
+  - {speaker: A, ja: いらっしゃいませ。何にしますか。, en: "Welcome. What would you like?", es: "Bienvenido. ¿Qué va a pedir?"}
+  - {speaker: B, ja: コーヒーをお願いします。, en: "A coffee, please.", es: "Un café, por favor."}
+  - {speaker: A, ja: 大きいのと小さいの、どちらにしますか。, en: "Large or small?", es: "¿Grande o pequeño?"}
+  - {speaker: B, ja: 小さいのでお願いします。, en: "A small one, please.", es: "Uno pequeño, por favor."}
+  - {speaker: A, ja: ここで飲みますか。, en: "Will you drink it here?", es: "¿Lo toma aquí?"}
+  - {speaker: B, ja: はい、ここで飲みます。, en: "Yes, I'll drink it here.", es: "Sí, me lo tomo aquí."}

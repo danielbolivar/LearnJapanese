@@ -60,6 +60,7 @@ import io.github.danielbolivar.learnjapanese.ui.SourcesScreen
 import io.github.danielbolivar.learnjapanese.ui.PodcastScreen
 import io.github.danielbolivar.learnjapanese.ui.EpisodeQuizScreen
 import io.github.danielbolivar.learnjapanese.ui.EpisodeScreen
+import io.github.danielbolivar.learnjapanese.ui.DialogueScreen
 import io.github.danielbolivar.learnjapanese.ui.HandsFreeScreen
 import io.github.danielbolivar.learnjapanese.handsfree.HandsFree
 import io.github.danielbolivar.learnjapanese.engine.Episode
@@ -167,6 +168,23 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                         onBack = { handsFreeOpen = false },
                         modifier = modifier,
                     )
+                } else if (open != null && open.dialogue) {
+                    val speech = remember { JapaneseSpeech(context) }
+                    var availability by remember { mutableStateOf<SpeechAvailability?>(null) }
+                    LaunchedEffect(Unit) { availability = speech.availability() }
+                    val close = { player.stop(); episodeId = null }
+                    BackHandler(onBack = close)
+                    DialogueScreen(
+                        open,
+                        speech = speech,
+                        availability = availability,
+                        score = model::scoreDialogueLine,
+                        play = { audio, onDone -> player.play(audio, onDone = onDone) },
+                        // Going through a dialogue counts for the streak, like an episode.
+                        onFinished = model::finishEpisode,
+                        onBack = close,
+                        modifier = modifier,
+                    )
                 } else if (open != null && quizEpisodeId == open.id.value && open.questions.isNotEmpty()) {
                     BackHandler { quizEpisodeId = null; episodeId = null }
                     EpisodeQuizScreen(
@@ -206,7 +224,12 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     val language = appLanguage()
                     PodcastScreen(
                         episodes,
-                        onOpen = { player.stop(); episodeId = it.id.value },
+                        onOpen = {
+                            player.stop()
+                            // A dialogue needs quiet: the learner speaks.
+                            if (it.dialogue) podcast.pause()
+                            episodeId = it.id.value
+                        },
                         onBack = { page = Page.None; model.goHome() },
                         modifier = modifier,
                         handsFreeLoading = handsFreeLoading,

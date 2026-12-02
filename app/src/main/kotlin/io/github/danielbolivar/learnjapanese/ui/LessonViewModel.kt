@@ -21,6 +21,7 @@ import io.github.danielbolivar.learnjapanese.engine.WordLookup
 import io.github.danielbolivar.learnjapanese.engine.Word
 import io.github.danielbolivar.learnjapanese.engine.WordId
 import io.github.danielbolivar.learnjapanese.engine.Today
+import io.github.danielbolivar.learnjapanese.engine.EpisodeLine
 import io.github.danielbolivar.learnjapanese.engine.EpisodeStatus
 import io.github.danielbolivar.learnjapanese.engine.ListeningCheck
 import kotlinx.coroutines.Deferred
@@ -528,6 +529,10 @@ class LessonViewModel(
 
     /** Podcast episodes with how much of each the learner can follow, easiest first. */
     suspend fun episodes(): List<EpisodeStatus> = withContext(Dispatchers.IO) { engine.await().episodes() }
+
+    /** How close the learner's turn in a mini dialogue was; [transcripts] are the recognizer's alternatives. */
+    suspend fun scoreDialogueLine(line: EpisodeLine, transcripts: List<String>): RepeatScore =
+        withContext(Dispatchers.Default) { engine.await().scoreDialogueLine(line, transcripts) }
 
     /** Sentences for a hands-free review, due words first. */
     suspend fun handsFreeSentences(): List<Sentence> = withContext(Dispatchers.IO) {

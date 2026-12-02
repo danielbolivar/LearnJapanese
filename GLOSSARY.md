@@ -70,3 +70,5 @@ _Avoid_: shield, life.
 **Listening check-in**: every two weeks, 10 sentences the learner has never heard, made of words they know, close to native speed. Offered at the end of a lesson, never in the way; it shows how much they really understand, next to the last time.
 
 **Hands-free review**: audio-only practice for walks: a known sentence in Japanese, a pause to say its meaning out loud, its meaning, then the Japanese again. It plays with the screen off and counts for the streak.
+
+**Mini dialogue**: a short everyday dialogue on the Podcast page where the phone says one part and the learner says the other out loud, seeing first what to say in their language. Opens like an episode; counts for the streak.

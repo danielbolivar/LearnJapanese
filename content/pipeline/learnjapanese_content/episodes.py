@@ -19,6 +19,9 @@ the right one first:
           - {en: "Yamada", es: "Yamada"}
           - {en: "Tanaka", es: "Tanaka"}
           - {en: "The shop clerk", es: "El dependiente"}
+
+Mini dialogues live in content/dialogues/*.yaml in the same shape, with speakers A and B only and no questions: the
+learner says the B lines out loud (everyday phrases to speak, not only hear).
 """
 
 from __future__ import annotations
@@ -33,6 +36,7 @@ from .course import is_unteachable, tokenize
 from .readings import voice_readings
 
 SPEAKERS = ("A", "B", "N")
+DIALOGUE_SPEAKERS = ("A", "B")
 QUESTIONS_PER_EPISODE = 2
 OPTIONS_PER_QUESTION = 3
 
@@ -54,15 +58,18 @@ class BundleEpisode:
     lines: list[BundleSentence]
     speakers: list[str]
     questions: list[EpisodeQuestion] = field(default_factory=list)
+    # A mini dialogue: the learner says the B lines.
+    dialogue: bool = False
 
 
 def episode_files(episodes_dir: Path) -> list[Path]:
     return sorted(episodes_dir.glob("*.yaml"))
 
 
-def load_episodes(paths: list[Path], words: list[BundleWord]) -> tuple[list[BundleEpisode], list[str], dict[str, str]]:
-    """Episodes ordered easiest first (by the path position where 95% of their words are taught), the
-    problems found, and line id -> text for the voice."""
+def load_episodes(paths: list[Path], words: list[BundleWord], dialogue: bool = False
+                  ) -> tuple[list[BundleEpisode], list[str], dict[str, str]]:
+    """Episodes (or mini dialogues) ordered easiest first (by the path position where 95% of their words are
+    taught), the problems found, and line id -> text for the voice."""
     index = {w.id: w.path_index for w in words}
     episodes: list[tuple[int, BundleEpisode]] = []
     problems: list[str] = []
@@ -75,8 +82,9 @@ def load_episodes(paths: list[Path], words: list[BundleWord]) -> tuple[list[Bund
         for n, line in enumerate(data.get("lines") or [], start=1):
             lid = f"{eid}-{n:02d}"
             speaker = line.get("speaker")
-            if speaker not in SPEAKERS:
-                problems.append(f"{lid}: speaker must be one of {', '.join(SPEAKERS)}")
+            allowed = DIALOGUE_SPEAKERS if dialogue else SPEAKERS
+            if speaker not in allowed:
+                problems.append(f"{lid}: speaker must be one of {', '.join(allowed)}")
             morphemes = tokenize(line["ja"])
             if "tts" in line:
                 speech[lid], said = line["tts"], [m.reading for m in morphemes]
@@ -103,11 +111,16 @@ def load_episodes(paths: list[Path], words: list[BundleWord]) -> tuple[list[Bund
             questions.append(EpisodeQuestion(str(q.get("en", "")), str(q.get("es", "")), options))
             if not (q.get("en") and q.get("es")) or len(options) != OPTIONS_PER_QUESTION or not all(a and b for a, b in options):
                 problems.append(f"{eid}: each question needs en, es and {OPTIONS_PER_QUESTION} options in both languages")
-        if len(questions) != QUESTIONS_PER_EPISODE:
+        if dialogue:
+            if questions:
+                problems.append(f"{eid}: a mini dialogue has no listening questions")
+            if "B" not in speakers:
+                problems.append(f"{eid}: a mini dialogue needs B lines for the learner to say")
+        elif len(questions) != QUESTIONS_PER_EPISODE:
             problems.append(f"{eid}: needs {QUESTIONS_PER_EPISODE} listening questions, has {len(questions)}")
         positions.sort()
         unlock = positions[max(0, int(len(positions) * 0.95) - 1)] if positions else 0
         episodes.append((unlock, BundleEpisode(eid, str(title.get("en", "")), str(title.get("es", "")), lines, speakers,
-                                               questions)))
+                                               questions, dialogue)))
     episodes.sort(key=lambda pair: pair[0])
     return [e for _, e in episodes], problems, speech

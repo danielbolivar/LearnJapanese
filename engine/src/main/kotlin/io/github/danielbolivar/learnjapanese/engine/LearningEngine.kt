@@ -319,6 +319,13 @@ class LearningEngine(
         return meaningCheckFor(sentence, content.sentences(), random)
     }
 
+    /**
+     * How close the learner's turn in a mini dialogue was: [line] is the line they tried to say, scored like
+     * Repeat. Practice only: nothing is recorded.
+     */
+    fun scoreDialogueLine(line: EpisodeLine, transcripts: List<String>): RepeatScore =
+        repeatScorer.score(line.asSentence(line.audio), transcripts)
+
     /** How a Say it attempt went, scored like Repeat. Good and Close count as right. */
     fun scoreSayIt(exercise: Exercise, transcripts: List<String>): RepeatScore =
         repeatScorer.score(exercise.sentence, transcripts)

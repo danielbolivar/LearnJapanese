@@ -109,7 +109,9 @@ class ContentBundle private constructor(
             val questions = texts.entries.sortedBy { it.key.second }.groupBy({ it.key.first }) { (_, t) ->
                 EpisodeQuestion(question = t.first(), options = t.drop(1))
             }
-            return db.rawQuery("SELECT id, title_en, title_es FROM episode ORDER BY position", null).use { c ->
+            // Mini dialogues came later: older bundles have no dialogue column.
+            val dialogue = if (db.hasColumn("episode", "dialogue")) "dialogue" else "0"
+            return db.rawQuery("SELECT id, title_en, title_es, $dialogue FROM episode ORDER BY position", null).use { c ->
                 buildList {
                     while (c.moveToNext()) {
                         val id = c.getString(0)
@@ -119,6 +121,7 @@ class ContentBundle private constructor(
                                 mapOf("en" to c.getString(1), "es" to c.getString(2)),
                                 lines[id].orEmpty(),
                                 questions[id].orEmpty(),
+                                dialogue = c.getInt(3) == 1,
                             ),
                         )
                     }
@@ -165,6 +168,12 @@ class ContentBundle private constructor(
                 }
             }
         }
+
+        private fun SQLiteDatabase.hasColumn(table: String, column: String): Boolean =
+            rawQuery("PRAGMA table_info($table)", null).use { c ->
+                val name = c.getColumnIndexOrThrow("name")
+                generateSequence { if (c.moveToNext()) c.getString(name) else null }.any { it == column }
+            }
 
         private fun SQLiteDatabase.hasTable(name: String): Boolean =
             rawQuery("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", arrayOf(name)).use { it.moveToFirst() }

@@ -78,3 +78,29 @@ def test_listening_questions_survive_the_bundle_round_trip(tmp_path):
     out = build_with_episode(tmp_path, episode)
 
     assert read_bundle(out).episodes[0].questions == [question, question]
+
+
+def test_a_mini_dialogue_survives_the_bundle_round_trip(tmp_path):
+    dialogue = BundleEpisode("d01", "Hi", "Hola", [line("d01-01", "これ", None), line("d01-02", "はい", None)], ["A", "B"],
+                             dialogue=True)
+    out = build_with_episode(tmp_path, dialogue)
+
+    assert read_bundle(out).episodes[0] == dialogue
+
+
+def test_mini_dialogues_need_learner_lines_and_no_questions(tmp_path):
+    words = [word(1, "此れ"), word(2, "は"), word(3, "何")]
+    good = tmp_path / "good.yaml"
+    good.write_text('id: good\ntitle: {en: "Good", es: "Bien"}\nlines:\n'
+                    '  - {speaker: A, ja: これは何？, en: "What is this?", es: "¿Qué es esto?"}\n'
+                    '  - {speaker: B, ja: これは何？, en: "What is this?", es: "¿Qué es esto?"}\n', encoding="utf-8")
+    bad = tmp_path / "bad.yaml"
+    bad.write_text('id: bad\ntitle: {en: "Bad", es: "Mal"}\nlines:\n'
+                   '  - {speaker: N, ja: これは何？, en: "What is this?", es: "¿Qué es esto?"}\n', encoding="utf-8")
+
+    dialogues, problems, _ = load_episodes([good, bad], words, dialogue=True)
+
+    assert all(d.dialogue for d in dialogues)
+    assert not any(p.startswith("good") for p in problems)
+    assert any("bad-01: speaker" in p for p in problems)
+    assert any("bad: a mini dialogue needs B lines" in p for p in problems)

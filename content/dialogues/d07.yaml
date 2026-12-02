@@ -1,0 +1,9 @@
+id: d07
+title: {en: "At a restaurant", es: "En un restaurante"}
+lines:
+  - {speaker: A, ja: 何名様ですか。, en: "How many people?", es: "¿Cuántas personas?"}
+  - {speaker: B, ja: 二人です。, en: "Two.", es: "Dos."}
+  - {speaker: A, ja: こちらへどうぞ。, en: "This way, please.", es: "Por aquí, por favor."}
+  - {speaker: B, ja: すみません、水をお願いします。, en: "Excuse me, water, please.", es: "Disculpe, agua, por favor."}
+  - {speaker: A, ja: はい、ちょっと待ってください。, en: "Sure, just a moment, please.", es: "Claro, un momento, por favor."}
+  - {speaker: B, ja: おいしかったです。ありがとうございました。, en: "It was delicious. Thank you very much.", es: "Estaba delicioso. Muchas gracias."}

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -94,7 +95,6 @@ fun PodcastScreen(
     handsFreeLoading: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
-    val language = appLanguage()
     Column(modifier.fillMaxSize().padding(horizontal = 22.dp)) {
         PageHeader(stringResource(R.string.podcast_title), onBack)
         Text(
@@ -109,52 +109,72 @@ fun PodcastScreen(
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 32.dp)) {
             item(key = "hands-free") { HandsFreeCard(onHandsFree, handsFreeLoading) }
-            itemsIndexed(episodes, key = { _, it -> it.episode.id.value }) { _, status ->
-                val open = status.unlocked
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 72.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(colors.surfaceContainer)
-                        .clickable(enabled = open, role = Role.Button) { onOpen(status.episode) }
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            status.episode.titles[language].orEmpty(),
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (open) colors.onSurface else colors.onSurfaceVariant,
-                        )
-                        Text(
-                            if (open) {
-                                stringResource(R.string.podcast_minutes, status.episode.minutes())
-                            } else {
-                                stringResource(R.string.podcast_locked, (status.coverage * 100).toInt())
-                            },
-                            fontSize = 14.sp,
-                            color = colors.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 2.dp),
-                        )
-                        if (!open) {
-                            LinearProgressIndicator(
-                                progress = { (status.coverage / EpisodeStatus.UNLOCK_COVERAGE).toFloat().coerceIn(0f, 1f) },
-                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                            )
-                        }
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    if (open) {
-                        Box(Modifier.size(40.dp).background(colors.primary, CircleShape), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = colors.onPrimary)
-                        }
-                    } else {
-                        Icon(Icons.Filled.Lock, contentDescription = null, tint = colors.onSurfaceVariant)
+            val (dialogues, stories) = episodes.partition { it.episode.dialogue }
+            items(stories, key = { it.episode.id.value }) { status -> EpisodeRow(status, onOpen) }
+            if (dialogues.isNotEmpty()) {
+                item(key = "dialogues") {
+                    Column(Modifier.padding(top = 18.dp, bottom = 2.dp)) {
+                        Text(stringResource(R.string.dialogue_section), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.dialogue_section_detail), fontSize = 14.sp, color = colors.onSurfaceVariant)
                     }
                 }
+                items(dialogues, key = { it.episode.id.value }) { status -> EpisodeRow(status, onOpen) }
             }
+        }
+    }
+}
+
+/** An episode or mini dialogue on the list: open ones start on a tap, locked ones show how close they are. */
+@Composable
+private fun EpisodeRow(status: EpisodeStatus, onOpen: (Episode) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val language = appLanguage()
+    val open = status.unlocked
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 72.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(colors.surfaceContainer)
+            .clickable(enabled = open, role = Role.Button) { onOpen(status.episode) }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                status.episode.titles[language].orEmpty(),
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (open) colors.onSurface else colors.onSurfaceVariant,
+            )
+            Text(
+                if (open) {
+                    if (status.episode.dialogue) {
+                        stringResource(R.string.dialogue_turns, status.episode.lines.count { it.speaker == Episode.LEARNER })
+                    } else {
+                        stringResource(R.string.podcast_minutes, status.episode.minutes())
+                    }
+                } else {
+                    stringResource(R.string.podcast_locked, (status.coverage * 100).toInt())
+                },
+                fontSize = 14.sp,
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(top = 2.dp),
+            )
+            if (!open) {
+                LinearProgressIndicator(
+                    progress = { (status.coverage / EpisodeStatus.UNLOCK_COVERAGE).toFloat().coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                )
+            }
+        }
+        Spacer(Modifier.width(12.dp))
+        if (open) {
+            Box(Modifier.size(40.dp).background(colors.primary, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = colors.onPrimary)
+            }
+        } else {
+            Icon(Icons.Filled.Lock, contentDescription = null, tint = colors.onSurfaceVariant)
         }
     }
 }

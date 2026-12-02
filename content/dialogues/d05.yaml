@@ -1,0 +1,9 @@
+id: d05
+title: {en: "At a shop", es: "En una tienda"}
+lines:
+  - {speaker: B, ja: すみません、これはいくらですか。, en: "Excuse me, how much is this?", es: "Disculpe, ¿cuánto cuesta esto?"}
+  - {speaker: A, ja: それは千円です。, en: "That's a thousand yen.", es: "Eso cuesta mil yenes."}
+  - {speaker: B, ja: ちょっと高いですね。, en: "It's a bit expensive.", es: "Es un poco caro."}
+  - {speaker: A, ja: こちらは安いですよ。百円です。, en: "This one is cheap. A hundred yen.", es: "Este es barato. Cien yenes."}
+  - {speaker: B, ja: じゃあ、これをください。, en: "Then I'll take this one.", es: "Entonces, deme este."}
+  - {speaker: A, ja: ありがとうございます。, en: "Thank you very much.", es: "Muchas gracias."}

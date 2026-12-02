@@ -67,7 +67,8 @@ CREATE TABLE episode (
     id TEXT PRIMARY KEY,
     position INTEGER NOT NULL UNIQUE,  -- easiest first
     title_en TEXT NOT NULL,
-    title_es TEXT NOT NULL
+    title_es TEXT NOT NULL,
+    dialogue INTEGER NOT NULL DEFAULT 0 -- 1: a mini dialogue whose B lines the learner says
 );
 CREATE TABLE episode_line (
     episode_id TEXT NOT NULL REFERENCES episode(id),
@@ -202,7 +203,8 @@ def write_bundle(bundle: Bundle, out: Path) -> None:
     for c in bundle.credits:
         db.execute("INSERT INTO credit VALUES (?, ?, ?)", (c.subject, c.credit, c.license))
     for position, e in enumerate(bundle.episodes):
-        db.execute("INSERT INTO episode VALUES (?, ?, ?, ?)", (e.id, position, e.title_en, e.title_es))
+        db.execute("INSERT INTO episode VALUES (?, ?, ?, ?, ?)",
+                   (e.id, position, e.title_en, e.title_es, int(e.dialogue)))
         for n, (line, speaker) in enumerate(zip(e.lines, e.speakers)):
             db.execute("INSERT INTO episode_line VALUES (?, ?, ?, ?, ?, ?, ?)",
                        (e.id, n, speaker, line.japanese, line.translation_en, line.translation_es, line.audio))
@@ -253,7 +255,9 @@ def _read_episodes(db: sqlite3.Connection) -> list:
             "SELECT episode_id, line, surface, reading, word_id, entry_id FROM episode_token ORDER BY episode_id, line, position"):
         tokens.setdefault((eid, line), []).append(BundleToken(surface, reading, word_id, entry_id))
     episodes = []
-    for eid, en, es in db.execute("SELECT id, title_en, title_es FROM episode ORDER BY position").fetchall():
+    has_dialogue = any(c[1] == "dialogue" for c in db.execute("PRAGMA table_info(episode)"))
+    select = "SELECT id, title_en, title_es" + (", dialogue" if has_dialogue else ", 0") + " FROM episode ORDER BY position"
+    for eid, en, es, dialogue in db.execute(select).fetchall():
         rows = db.execute("SELECT position, speaker, japanese, translation_en, translation_es, audio FROM episode_line "
                           "WHERE episode_id = ? ORDER BY position", (eid,)).fetchall()
         lines = [BundleSentence(id=f"{eid}-{n + 1:02d}", slot=0, japanese=ja, translation_en=l_en, translation_es=l_es,
@@ -266,5 +270,5 @@ def _read_episodes(db: sqlite3.Connection) -> list:
                                             "WHERE episode_id = ? ORDER BY question, option", (eid,)):
                 texts.setdefault(q, []).append((q_en, q_es))
             questions = [EpisodeQuestion(t[0][0], t[0][1], t[1:]) for _, t in sorted(texts.items())]
-        episodes.append(BundleEpisode(eid, en, es, lines, [r[1] for r in rows], questions))
+        episodes.append(BundleEpisode(eid, en, es, lines, [r[1] for r in rows], questions, bool(dialogue)))
     return episodes

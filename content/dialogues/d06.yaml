@@ -1,0 +1,9 @@
+id: d06
+title: {en: "Making plans", es: "Hacer planes"}
+lines:
+  - {speaker: A, ja: 今度の土曜日、時間ある？, en: "Do you have time this Saturday?", es: "¿Tienes tiempo este sábado?"}
+  - {speaker: B, ja: うん、大丈夫。, en: "Yeah, I'm free.", es: "Sí, estoy libre."}
+  - {speaker: A, ja: 一緒に映画を見に行かない？, en: "Want to go see a movie together?", es: "¿Vamos juntos a ver una película?"}
+  - {speaker: B, ja: いいね。何時にする？, en: "Sounds good. What time?", es: "Me parece bien. ¿A qué hora?"}
+  - {speaker: A, ja: 三時に駅の前はどう？, en: "How about three, in front of the station?", es: "¿Qué tal a las tres frente a la estación?"}
+  - {speaker: B, ja: 分かった。じゃあ、また土曜日に。, en: "Okay. See you Saturday, then.", es: "Vale. Nos vemos el sábado."}

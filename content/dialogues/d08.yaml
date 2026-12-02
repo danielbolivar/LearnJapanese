@@ -1,0 +1,9 @@
+id: d08
+title: {en: "Running late", es: "Llego tarde"}
+lines:
+  - {speaker: A, ja: あ、今どこ？, en: "Hey, where are you now?", es: "Oye, ¿dónde estás?"}
+  - {speaker: B, ja: ごめん、ちょっと遅れる。, en: "Sorry, I'll be a little late.", es: "Perdón, voy a llegar un poco tarde."}
+  - {speaker: A, ja: 大丈夫だよ。あとどのぐらい？, en: "It's fine. How much longer?", es: "No pasa nada. ¿Cuánto te falta?"}
+  - {speaker: B, ja: 十分ぐらいかな。, en: "About ten minutes, I think.", es: "Unos diez minutos, creo."}
+  - {speaker: A, ja: 分かった。店の中で待ってるね。, en: "Okay. I'll wait inside the shop.", es: "Vale. Te espero dentro de la tienda."}
+  - {speaker: B, ja: ありがとう。すぐ行くね。, en: "Thanks. I'll be right there.", es: "Gracias. Ya voy."}
