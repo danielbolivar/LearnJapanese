@@ -47,9 +47,20 @@ data class Today(
     val frozenDates: List<LocalDate>,
     /** The last [HISTORY_DAYS] dates, oldest first, ending with today. */
     val recentDays: List<StreakDay>,
+    /** Dates missed in a row before today since the last lesson; 0 when there was none or it was yesterday. */
+    val daysAway: Int = 0,
 ) {
+    /**
+     * Back after a gap: today's lesson is a short review with no new words, so coming back is easy (Milkman et al.
+     * 2021; Silverman & Barasch 2023).
+     */
+    val welcomeBack: Boolean get() = !doneToday && daysAway >= WELCOME_BACK_AFTER_MISSED
+
     companion object {
         const val HISTORY_DAYS = 28
+
+        /** Missed dates in a row after which the next lesson welcomes the learner back. A design choice. */
+        const val WELCOME_BACK_AFTER_MISSED = 2
     }
 }
 
@@ -101,6 +112,7 @@ internal fun streakOn(today: LocalDate, doneDates: Set<LocalDate>): Today {
         doneToday = doneToday,
         frozenDates = frozen.sorted(),
         recentDays = recentDays,
+        daysAway = latest?.takeIf { !doneToday }?.let { missedBetween(it, today).toInt() } ?: 0,
     )
 }
 

@@ -62,3 +62,5 @@ _Avoid_: session (when talking about content).
 
 **Freeze**: a day without a lesson that doesn't break the streak. It is automatic: never earned, spent or bought. Up to 3 consecutive days without a lesson are frozen; the 4th consecutive day breaks the streak. The streak motivates, it never punishes.
 _Avoid_: shield, life.
+
+**Welcome back**: the first lesson after 2 or more missed days: only reviews, no new words, and a kind word on Home. Never a reproach.

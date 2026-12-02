@@ -175,6 +175,7 @@
         <item quantity="many">El archivo tiene %d respuestas. Reemplazará tu progreso actual en este teléfono.</item>
         <item quantity="other">El archivo tiene %d respuestas. Reemplazará tu progreso actual en este teléfono.</item>
     </plurals>
+    <string name="home_welcome_back">¡Qué bueno verte! Hoy, un repaso corto para retomar.</string>
     <string name="streak_none">Empieza una racha hoy</string>
     <string name="streak_today_done">Hoy ya está hecho</string>
     <string name="streak_today_pending">Hoy todavía no</string>

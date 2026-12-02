@@ -116,10 +116,12 @@ class LearningEngine(
             reviews++
         }
 
-        // Then new words, in frequency order, each in a sentence where it is the only unheard word.
+        // Then new words, in frequency order, each in a sentence where it is the only unheard word. Back after a
+        // gap with reviews waiting, the lesson is only those reviews: short and familiar.
+        val newWordsToday = if (reviews > 0 && today(at, zone).welcomeBack) 0 else maxNewWordsPerLesson
         var newWords = 0
         for (word in content.words().sortedBy { it.rank }) {
-            if (newWords == maxNewWordsPerLesson || items.size >= maxItemsPerLesson) break
+            if (newWords >= newWordsToday || items.size >= maxItemsPerLesson) break
             if (word.id in heard) continue
             val sentence = content.sentences().firstOrNull { it.id !in used && it.teachesOnly(word.id, heard) } ?: continue
             items += LessonItem(sentence, word, ItemKind.New)

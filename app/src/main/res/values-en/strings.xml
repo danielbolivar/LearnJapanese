@@ -165,6 +165,7 @@
         <item quantity="one">The file has %d answer. Your current progress on this phone will be replaced by it.</item>
         <item quantity="other">The file has %d answers. Your current progress on this phone will be replaced by it.</item>
     </plurals>
+    <string name="home_welcome_back">Good to see you! Today, a short review to get back into it.</string>
     <string name="streak_none">Start a streak today</string>
     <string name="streak_today_done">Today is done</string>
     <string name="streak_today_pending">Today is not done yet</string>
