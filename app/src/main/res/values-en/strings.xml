@@ -34,7 +34,7 @@
     <string name="dictionary_status_new">New to you</string>
     <string name="dictionary_status_heard">You have heard it</string>
     <string name="dictionary_status_known">You know it</string>
-    <string name="dictionary_in_sentence">In the sentence</string>
+    <string name="dictionary_in_sentence">What you heard</string>
     <string name="dictionary_read_here">Read here as: %1$s</string>
     <string name="dictionary_means_here">Here it means: \"%1$s\"</string>
     <string name="dictionary_from">comes from</string>

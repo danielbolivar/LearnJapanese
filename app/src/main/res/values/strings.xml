@@ -34,7 +34,7 @@
     <string name="dictionary_status_new">Nueva para ti</string>
     <string name="dictionary_status_heard">Ya la has oído</string>
     <string name="dictionary_status_known">Ya la sabes</string>
-    <string name="dictionary_in_sentence">En la frase</string>
+    <string name="dictionary_in_sentence">Lo que oíste</string>
     <string name="dictionary_read_here">Aquí se lee: %1$s</string>
     <string name="dictionary_means_here">Aquí significa: «%1$s»</string>
     <string name="dictionary_from">viene de</string>
