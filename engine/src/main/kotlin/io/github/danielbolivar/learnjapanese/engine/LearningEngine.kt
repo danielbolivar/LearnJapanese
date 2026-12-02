@@ -118,7 +118,12 @@ class LearningEngine(
 
         // Then new words, in frequency order, each in a sentence where it is the only unheard word. Back after a
         // gap with reviews waiting, the lesson is only those reviews: short and familiar.
-        val newWordsToday = if (reviews > 0 && today(at, zone).welcomeBack) 0 else maxNewWordsPerLesson
+        val tuning = tuning()
+        val newWordsToday = when {
+            reviews > 0 && today(at, zone).welcomeBack -> 0
+            tuning == Tuning.Easier -> maxOf(MIN_NEW_WORDS_WHEN_EASIER, maxNewWordsPerLesson - 1)
+            else -> maxNewWordsPerLesson
+        }
         var newWords = 0
         for (word in content.words().sortedBy { it.rank }) {
             if (newWords >= newWordsToday || items.size >= maxItemsPerLesson) break
@@ -129,7 +134,7 @@ class LearningEngine(
             heard += word.id
             newWords++
         }
-        val lesson = (if (exerciseKinds.isEmpty()) items else withExercises(items, memory, used)) + again
+        val lesson = (if (exerciseKinds.isEmpty()) items else withExercises(items, memory, used, tuning)) + again
         return Lesson(lesson.map { it.copy(pace = paceFor(it, memory)) })
     }
 
@@ -153,9 +158,10 @@ class LearningEngine(
         items: List<LessonItem>,
         memory: Map<WordId, WordState>,
         used: MutableSet<SentenceId>,
+        tuning: Tuning = Tuning.Normal,
     ): List<LessonItem> {
         val reviews = items.filter { it.kind == ItemKind.Review && !it.relive }
-            .map { it.copy(exercise = available(stepFor(memory.getValue(it.word.id)))) }
+            .map { it.copy(exercise = available(stepFor(memory.getValue(it.word.id), tuning))) }
         val news = items.filter { it.kind == ItemKind.New }
         val mixed = items.filterTo(mutableListOf()) { it.relive }
         for (i in 0 until maxOf(reviews.size, news.size)) {
@@ -180,13 +186,31 @@ class LearningEngine(
     }
 
     /** The exercise a word is ready for: the stronger its memory, the closer to producing it. */
-    private fun stepFor(state: WordState): ExerciseKind {
-        val stability = state.memory?.stability ?: 0.0
+    private fun stepFor(state: WordState, tuning: Tuning = Tuning.Normal): ExerciseKind {
+        // Easier: a word needs a stronger memory before each harder step; harder: it climbs sooner.
+        val stability = (state.memory?.stability ?: 0.0) / tuning.thresholdScale
         return when {
             state.failedLast || stability < 1.0 -> ExerciseKind.MeaningPick
             stability < 4.0 -> ExerciseKind.FillGap
             stability < 14.0 -> ExerciseKind.BuildIt
             else -> ExerciseKind.SayIt
+        }
+    }
+
+    /**
+     * How lessons should lean, from the share of recent answers that were right: aiming at about 85% right, where
+     * practice is hard enough to teach and easy enough to succeed (Wilson et al. 2019; Bjork & Bjork 2011).
+     */
+    fun tuning(): Tuning {
+        val recent = (store.answers().map { it.at to (it.answer == Answer.Understood) } +
+            store.exerciseResults().map { it.at to it.right })
+            .sortedBy { it.first }.takeLast(TUNING_WINDOW)
+        if (recent.size < TUNING_MIN_ANSWERS) return Tuning.Normal
+        val right = recent.count { it.second }.toDouble() / recent.size
+        return when {
+            right < TUNING_LOW -> Tuning.Easier
+            right > TUNING_HIGH -> Tuning.Harder
+            else -> Tuning.Normal
         }
     }
 
@@ -546,3 +570,25 @@ object Pace {
         else -> 1f
     }
 }
+
+/**
+ * Which way lessons lean to keep about 85% of answers right. [thresholdScale] multiplies the memory strength a word
+ * needs before each harder exercise.
+ */
+enum class Tuning(val thresholdScale: Double) {
+    /** Under [TUNING_LOW] right: one new word less per lesson, and words stay longer on recognition. */
+    Easier(2.0),
+    Normal(1.0),
+
+    /** Over [TUNING_HIGH] right: words move to Build it and Say it sooner. New words stay as they are. */
+    Harder(0.5),
+}
+
+/** The recent answers [LearningEngine.tuning] looks at, and how many it needs before it leans either way. */
+const val TUNING_WINDOW = 40
+const val TUNING_MIN_ANSWERS = 20
+const val TUNING_LOW = 0.80
+const val TUNING_HIGH = 0.90
+
+/** New words per lesson never drop below this when lessons lean easier. */
+const val MIN_NEW_WORDS_WHEN_EASIER = 2
