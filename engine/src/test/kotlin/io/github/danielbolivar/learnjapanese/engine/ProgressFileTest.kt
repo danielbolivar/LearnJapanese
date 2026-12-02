@@ -68,7 +68,7 @@ class ProgressFileTest {
 
     @Test
     fun `a file from a newer app version says so`() {
-        val error = assertFailsWith<InvalidProgressFile> { ProgressFile.decode("learnjapanese-progress\t4\n") }
+        val error = assertFailsWith<InvalidProgressFile> { ProgressFile.decode("learnjapanese-progress\t5\n") }
         assertTrue(error.newerVersion)
     }
 
@@ -77,5 +77,11 @@ class ProgressFileTest {
         val data = ProgressFile.decode("learnjapanese-progress\t1\nanswer\t1796115600000\ts-hai\tUnderstood\n")
         assertEquals(1, data.answers.size)
         assertEquals(emptyList(), data.finishedLessons)
+    }
+
+    @Test
+    fun `listening check-ins survive export and import`() {
+        val data = ProgressData(emptyList(), listeningChecks = listOf(ListeningCheck(day1, 8, 10)))
+        assertEquals(data, ProgressFile.decode(ProgressFile.encode(data)))
     }
 }

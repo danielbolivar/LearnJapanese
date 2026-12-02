@@ -9,22 +9,24 @@ data class ProgressData(
     val answers: List<AnswerRecord>,
     val finishedLessons: List<FinishedLesson> = emptyList(),
     val exerciseResults: List<ExerciseResult> = emptyList(),
+    val listeningChecks: List<ListeningCheck> = emptyList(),
 )
 
 /**
  * The learner's progress as a plain text file, for export and import: a header line, then one
  * tab-separated line per answer and per finished lesson. Word memory is rebuilt from the answers, so
- * it is not in the file. Version 1 files (answers only) and 2 (no exercises) still import.
+ * it is not in the file. Version 1 files (answers only), 2 (no exercises) and 3 (no check-ins) still import.
  *
  * ```
  * learnjapanese-progress	3
  * answer	1796115600000	kore-wa	Understood
  * lesson	1796115900000	2026-12-01
  * exercise	1796115700000	kore-wa	これ	FillGap	right
+ * check	1796116000000	8	10
  * ```
  */
 object ProgressFile {
-    const val VERSION = 3
+    const val VERSION = 4
     private const val MAGIC = "learnjapanese-progress"
 
     fun encode(data: ProgressData): String = buildString {
@@ -39,6 +41,9 @@ object ProgressFile {
             append("exercise\t").append(e.at.toEpochMilli()).append('\t').append(e.sentenceId.value).append('\t')
                 .append(e.wordId.value).append('\t').append(e.kind.name).append('\t').append(if (e.right) "right" else "wrong").append('\n')
         }
+        for (c in data.listeningChecks) {
+            append("check\t").append(c.at.toEpochMilli()).append('\t').append(c.right).append('\t').append(c.total).append('\n')
+        }
     }
 
     /** Reads a file written by [encode]. Rejects anything else whole, so a bad file never half-replaces progress. */
@@ -52,6 +57,7 @@ object ProgressFile {
         val answers = mutableListOf<AnswerRecord>()
         val lessons = mutableListOf<FinishedLesson>()
         val exercises = mutableListOf<ExerciseResult>()
+        val checks = mutableListOf<ListeningCheck>()
         lines.drop(1).forEachIndexed { i, line ->
             val f = line.split('\t')
             val lineNumber = i + 2
@@ -83,10 +89,19 @@ object ProgressFile {
                     }
                     exercises += ExerciseResult(kind, SentenceId(f[2]), WordId(f[3]), right, at)
                 }
-                else -> throw InvalidProgressFile("line $lineNumber is not an answer, a lesson or an exercise")
+                f[0] == "check" && f.size == 4 && version >= 4 -> {
+                    at ?: throw InvalidProgressFile("line $lineNumber has a bad time")
+                    val right = f[2].toIntOrNull()
+                    val total = f[3].toIntOrNull()
+                    if (right == null || total == null || right < 0 || total < right) {
+                        throw InvalidProgressFile("line $lineNumber has a bad check-in")
+                    }
+                    checks += ListeningCheck(at, right, total)
+                }
+                else -> throw InvalidProgressFile("line $lineNumber is not an answer, a lesson, an exercise or a check-in")
             }
         }
-        return ProgressData(answers, lessons, exercises)
+        return ProgressData(answers, lessons, exercises, checks)
     }
 }
 

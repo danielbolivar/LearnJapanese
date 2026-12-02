@@ -66,3 +66,5 @@ _Avoid_: shield, life.
 **Welcome back**: the first lesson after 2 or more missed days: only reviews, no new words, and a kind word on Home. Never a reproach.
 
 **Habit plan**: the moment of the day the learner ties the lesson to ("after breakfast"), chosen when turning on the daily reminder. The reminder names it.
+
+**Listening check-in**: every two weeks, 10 sentences the learner has never heard, made of words they know, close to native speed. Offered at the end of a lesson, never in the way; it shows how much they really understand, next to the last time.

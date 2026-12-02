@@ -10,6 +10,11 @@ data class AnswerRecord(
     val at: Instant,
 )
 
+/** A listening check-in: [right] of [total] unseen sentences understood at near-native speed. */
+data class ListeningCheck(val at: Instant, val right: Int, val total: Int) {
+    val share: Double get() = if (total == 0) 0.0 else right.toDouble() / total
+}
+
 /** Port to the learner's history stored on the device. The answer log is the source of truth. */
 interface LearnerStore {
     fun answers(): List<AnswerRecord>
@@ -22,4 +27,8 @@ interface LearnerStore {
     /** Every exercise result, in the order they were recorded. */
     fun exerciseResults(): List<ExerciseResult>
     fun appendExerciseResult(result: ExerciseResult)
+
+    /** Every listening check-in, oldest first. */
+    fun listeningChecks(): List<ListeningCheck> = emptyList()
+    fun appendListeningCheck(check: ListeningCheck) {}
 }

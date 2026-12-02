@@ -192,6 +192,12 @@
     <string name="evening_channel">Repaso de la noche</string>
     <string name="evening_title">¿Un repaso corto antes de dormir?</string>
     <string name="evening_text">Unos minutos ahora ayudan a que lo de hoy se quede.</string>
+    <string name="check_in_offer_title">Chequeo de escucha</string>
+    <string name="check_in_offer_text">10 frases que nunca has oído, casi a velocidad nativa. Unos 2 minutos, cada dos semanas, para ver cuánto entiendes de verdad.</string>
+    <string name="check_in_start">Hacer el chequeo</string>
+    <string name="check_in_result">Entendiste %1$d de %2$d frases nuevas</string>
+    <string name="check_in_first">Es tu primer chequeo. El próximo, en dos semanas, mostrará cuánto avanzaste.</string>
+    <string name="check_in_compare">La vez anterior: %1$d%%. Hoy: %2$d%%.</string>
     <string name="streak_none">Empieza una racha hoy</string>
     <string name="streak_today_done">Hoy ya está hecho</string>
     <string name="streak_today_pending">Hoy todavía no</string>

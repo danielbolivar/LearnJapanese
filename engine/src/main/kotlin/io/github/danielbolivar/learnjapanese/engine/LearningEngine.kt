@@ -36,6 +36,8 @@ data class LessonItem(
 data class Lesson(
     val items: List<LessonItem>,
     val repeats: List<Sentence> = items.filter { it.kind != ItemKind.Check }.takeLast(REPEATS_PER_LESSON).map { it.sentence },
+    /** A listening check-in ([LearningEngine.listeningCheck]) rather than a lesson. */
+    val checkIn: Boolean = false,
 ) {
     val newWords: List<Word> get() = items.filter { it.kind == ItemKind.New }.map { it.word }
     val reviews: Int get() = items.count { it.kind == ItemKind.Review }
@@ -423,6 +425,43 @@ class LearningEngine(
         }
     }
 
+    /**
+     * Whether a listening check-in is due: the learner has heard at least [CHECK_IN_MIN_WORDS] words, there are
+     * enough unseen sentences for one, and the last was [CHECK_IN_EVERY_DAYS] days ago or more.
+     */
+    fun listeningCheckDue(at: Instant): Boolean {
+        val last = store.listeningChecks().maxOfOrNull { it.at }
+        if (last != null && Duration.between(last, at).toDays() < CHECK_IN_EVERY_DAYS) return false
+        val heard = replay().keys
+        return heard.size >= CHECK_IN_MIN_WORDS && unseenSentences(heard).size >= CHECK_IN_SENTENCES
+    }
+
+    /**
+     * A listening check-in: [CHECK_IN_SENTENCES] sentences the learner has never answered, made only of words
+     * they have heard, played near native speed, each with the usual meaning check. It shows real listening
+     * growth rather than a feeling of it (Bjork, Dunlosky & Kornell 2013); its answers also count as reviews.
+     */
+    fun listeningCheck(at: Instant, random: Random = Random.Default): Lesson {
+        val memory = replay()
+        val chosen = unseenSentences(memory.keys).shuffled(random).take(CHECK_IN_SENTENCES)
+        val items = chosen.mapNotNull { sentence ->
+            // The item's word is the sentence's weakest one, only so the item has one; the check grades the sentence.
+            val word = sentence.wordIds.mapNotNull { wordsById[it] }.minByOrNull { memory[it.id]?.memory?.stability ?: 0.0 }
+                ?: return@mapNotNull null
+            LessonItem(sentence, word, ItemKind.Review, pace = Pace.STEP_2)
+        }
+        return Lesson(items, repeats = emptyList(), checkIn = true)
+    }
+
+    fun recordListeningCheck(check: ListeningCheck) = store.appendListeningCheck(check)
+
+    fun listeningChecks(): List<ListeningCheck> = store.listeningChecks().sortedBy { it.at }
+
+    private fun unseenSentences(heard: Set<WordId>): List<Sentence> {
+        val seen = store.answers().mapTo(mutableSetOf()) { it.sentenceId } + store.exerciseResults().map { it.sentenceId }
+        return content.sentences().filter { it.id !in seen && it.wordIds.isNotEmpty() && heard.containsAll(it.wordIds) }
+    }
+
     /** Listening to an episode to the end counts as finishing a lesson for the streak. */
     fun finishEpisode(at: Instant, zone: java.time.ZoneId) = finishLesson(at, zone)
 
@@ -595,3 +634,8 @@ const val TUNING_HIGH = 0.90
 
 /** New words per lesson never drop below this when lessons lean easier. */
 const val MIN_NEW_WORDS_WHEN_EASIER = 2
+
+/** A listening check-in: how often, how long, and how many words the learner needs first. Design choices. */
+const val CHECK_IN_EVERY_DAYS = 14L
+const val CHECK_IN_SENTENCES = 10
+const val CHECK_IN_MIN_WORDS = 60
