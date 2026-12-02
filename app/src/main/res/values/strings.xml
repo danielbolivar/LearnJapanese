@@ -153,6 +153,11 @@
         <item quantity="many">y %d palabras que ya escuchaste</item>
         <item quantity="other">y %d palabras que ya escuchaste</item>
     </plurals>
+    <plurals name="home_review_mistakes">
+        <item quantity="one">Repasar tus errores · %d palabra</item>
+        <item quantity="many">Repasar tus errores · %d palabras</item>
+        <item quantity="other">Repasar tus errores · %d palabras</item>
+    </plurals>
     <plurals name="lesson_done_new_words">
         <item quantity="one">%d palabra nueva</item>
         <item quantity="many">%d palabras nuevas</item>

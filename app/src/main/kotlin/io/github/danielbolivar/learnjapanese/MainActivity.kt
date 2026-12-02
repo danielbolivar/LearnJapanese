@@ -228,6 +228,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onOpenSettings = { page = Page.Settings },
                     onOpenPodcast = { page = Page.Podcast },
                     onOpenProgress = model::openProgress,
+                    onReviewMistakes = model::reviewMistakes,
                     updateReady = confirmation != null || downloadedUpdate,
                     audioDownload = audioDownload,
                     onUpdate = {

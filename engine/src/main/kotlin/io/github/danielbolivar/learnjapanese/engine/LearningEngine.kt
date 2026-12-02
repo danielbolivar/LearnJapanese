@@ -165,6 +165,47 @@ class LearningEngine(
     private fun available(wanted: ExerciseKind): ExerciseKind =
         exerciseKinds.filter { it <= wanted }.maxOrNull() ?: exerciseKinds.min()
 
+    /**
+     * Words that went wrong in the last [MISTAKE_WINDOW_DAYS] days and haven't been answered right
+     * [MISTAKE_CLEARED_AFTER] times since, the most recent mistake first. Older ones are left to spaced repetition.
+     */
+    fun mistakes(at: Instant): List<Word> = pendingMistakes(replay(), at).mapNotNull { (id, _) -> wordsById[id] }
+
+    private fun pendingMistakes(memory: Map<WordId, WordState>, at: Instant): List<Pair<WordId, Mistake>> =
+        memory.mapNotNull { (id, state) -> state.mistake?.let { id to it } }
+            .filter { (_, m) -> daysBetween(m.at, at) <= MISTAKE_WINDOW_DAYS }
+            .sortedByDescending { (_, m) -> m.at }
+
+    /**
+     * A session to relive recent [mistakes] (up to [MISTAKES_PER_SESSION] words), in two rounds, so each word is
+     * retrieved twice with the answer shown after each try (retrieval with feedback, spaced within the session):
+     * first the same sentence and exercise that went wrong ([ItemKind.Review]), then, after the other words, the
+     * word again in a different sentence the learner can follow ([ItemKind.Check]). Recognition mistakes switch
+     * exercise in the second round; production mistakes are produced again.
+     */
+    fun mistakesLesson(at: Instant): Lesson {
+        val memory = replay()
+        val pending = pendingMistakes(memory, at).take(MISTAKES_PER_SESSION)
+        val used = mutableSetOf<SentenceId>()
+        val relive = pending.mapNotNull { (id, mistake) ->
+            val word = wordsById[id] ?: return@mapNotNull null
+            val sentence = sentencesById[mistake.sentence] ?: return@mapNotNull null
+            used += sentence.id
+            LessonItem(sentence, word, ItemKind.Review, mistake.kind?.takeIf { exerciseKinds.isNotEmpty() }?.let(::available))
+        }
+        val again = relive.zip(pending.map { it.second }) { item, mistake ->
+            val sentence = reviewSentence(item.word.id, memory.keys, used, memory.getValue(item.word.id)) ?: item.sentence
+            used += sentence.id
+            val kind = when (mistake.kind) {
+                null, ExerciseKind.FillGap -> ExerciseKind.MeaningPick
+                ExerciseKind.MeaningPick -> ExerciseKind.FillGap
+                else -> mistake.kind
+            }
+            LessonItem(sentence, item.word, ItemKind.Check, if (exerciseKinds.isEmpty()) null else available(kind))
+        }
+        return Lesson(relive + again)
+    }
+
     /** A fresh placement test over the path (see [PlacementTest]); pass its result to [applyPlacement]. */
     fun placementTest(): PlacementTest {
         val path = content.words().sortedBy { it.rank }
@@ -348,7 +389,7 @@ class LearningEngine(
                 if (event.wordId !in wordsById || event.sentenceId !in sentencesById) continue
                 val day = event.at.atZone(zone).toLocalDate()
                 states.getOrPut(event.wordId) { WordState(knownNeedsProduction) }
-                    .review(if (event.right) Grade.Good else Grade.Again, event.sentenceId, day, event.at, produced = event.kind.productive)
+                    .review(if (event.right) Grade.Good else Grade.Again, event.sentenceId, day, event.at, kind = event.kind)
                 continue
             }
             val record = event as AnswerRecord
@@ -374,6 +415,18 @@ class LearningEngine(
     }
 }
 
+/** Where and how a word last went wrong: [kind] is the exercise, null for a sentence not understood. */
+internal data class Mistake(val sentence: SentenceId, val kind: ExerciseKind?, val at: Instant)
+
+/** How many words a mistakes session relives. */
+const val MISTAKES_PER_SESSION = 6
+
+/** How long a mistake stays in the mistakes review; after that, spaced repetition alone brings the word back. */
+const val MISTAKE_WINDOW_DAYS = 14L
+
+/** Right answers since a mistake that take a word out of the mistakes review. */
+const val MISTAKE_CLEARED_AFTER = 2
+
 /** What the engine remembers about one word while replaying the answer log. */
 private class WordState(private val needsProduction: Boolean) {
     var memory: Memory? = null
@@ -388,12 +441,20 @@ private class WordState(private val needsProduction: Boolean) {
     var known = false
         private set
 
-    fun review(grade: Grade, sentence: SentenceId, day: LocalDate, at: Instant, produced: Boolean = false) {
+    /** The last time this word went wrong, if it hasn't been answered right [MISTAKE_CLEARED_AFTER] times since. */
+    var mistake: Mistake? = null
+        private set
+    private var rightSinceMistake = 0
+
+    /** [kind] is the exercise that reviewed the word; null for hearing a sentence and its meaning check. */
+    fun review(grade: Grade, sentence: SentenceId, day: LocalDate, at: Instant, kind: ExerciseKind? = null) {
+        val produced = kind?.productive == true
         val current = memory
         memory = if (current == null) Fsrs.first(grade) else Fsrs.review(current, grade, daysBetween(lastReview, at))
         lastReview = at
         timesHeard[sentence] = (timesHeard[sentence] ?: 0) + 1
         if (grade == Grade.Good) {
+            if (mistake != null && ++rightSinceMistake >= MISTAKE_CLEARED_AFTER) mistake = null
             failsInARow = 0
             if (produced) producedRight = true
             sentencesUnderstood += sentence
@@ -404,6 +465,8 @@ private class WordState(private val needsProduction: Boolean) {
                 known = true
             }
         } else {
+            mistake = Mistake(sentence, kind, at)
+            rightSinceMistake = 0
             failsInARow++
             if (failsInARow >= 2) known = false
         }
