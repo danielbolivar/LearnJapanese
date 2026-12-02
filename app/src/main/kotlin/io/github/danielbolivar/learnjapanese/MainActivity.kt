@@ -20,7 +20,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -39,6 +42,9 @@ import io.github.danielbolivar.learnjapanese.ui.LearnJapaneseTheme
 import io.github.danielbolivar.learnjapanese.ui.LessonDoneScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonScreen
 import io.github.danielbolivar.learnjapanese.ui.LessonViewModel
+import io.github.danielbolivar.learnjapanese.ui.untilNextLocalDay
+import java.time.ZonedDateTime
+import kotlinx.coroutines.delay
 import io.github.danielbolivar.learnjapanese.ui.PlacementOffer
 import io.github.danielbolivar.learnjapanese.ui.PlacementScreen
 import io.github.danielbolivar.learnjapanese.ui.WelcomeScreen
@@ -106,6 +112,16 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
     val player = remember { SentencePlayer(context) }
     DisposableEffect(player) { onDispose { player.release() } }
     val screen by model.screen.collectAsStateWithLifecycle()
+    // The streak is counted by the phone's local calendar date: look again on return and right after midnight.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                model.refreshToday()
+                delay(untilNextLocalDay(ZonedDateTime.now()).toMillis())
+            }
+        }
+    }
     val lookup by model.lookup.collectAsStateWithLifecycle()
     // Settings pages sit on top of whatever the lesson flow shows; saved so a language change keeps them open.
     var page by rememberSaveable { mutableStateOf(Page.None) }

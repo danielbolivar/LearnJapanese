@@ -29,6 +29,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.Instant
@@ -462,6 +463,25 @@ class LessonViewModel(
     fun goHome() {
         _lookup.value = null
         loadHome()
+    }
+
+    /**
+     * Looks at the streak again for the phone's current local date: the app came back to the front, the
+     * date changed while it was open, or the time zone changed. Only Home and Progress show it live.
+     */
+    fun refreshToday() {
+        if ((_screen.value as? Screen.Home)?.today == null && (_screen.value as? Screen.ProgressPage)?.today == null) return
+        viewModelScope.launch {
+            saving?.join()
+            val today = withContext(Dispatchers.IO) { engine.await().today(now(), ZoneId.systemDefault()) }
+            _screen.update { screen ->
+                when {
+                    screen is Screen.Home && screen.today != null -> screen.copy(today = today)
+                    screen is Screen.ProgressPage && screen.today != null -> screen.copy(today = today)
+                    else -> screen
+                }
+            }
+        }
     }
 
     /** Podcast episodes with how much of each the learner can follow, easiest first. */
