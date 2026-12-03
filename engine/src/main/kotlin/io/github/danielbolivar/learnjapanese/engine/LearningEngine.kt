@@ -27,6 +27,8 @@ data class LessonItem(
     val relive: Boolean = false,
     /** Playback speed for [sentence]'s audio: 1 as recorded (slower than natural), more as its words grow strong. */
     val pace: Float = 1f,
+    /** Grammar to explain in a short note before [sentence] plays: the first time the learner meets it. */
+    val notes: List<GrammarPoint> = emptyList(),
 )
 
 /**
@@ -93,6 +95,7 @@ class LearningEngine(
     private val readingPractice by lazy { ReadingPractice(content, dictionary) }
     private val conjugations = Conjugations(content, dictionary)
     private val exerciseMaker = ExerciseMaker(content)
+    private val grammarNotes = GrammarNotes(conjugations)
 
     fun nextLesson(at: Instant): Lesson {
         val memory = replay()
@@ -138,7 +141,7 @@ class LearningEngine(
             newWords++
         }
         val lesson = (if (exerciseKinds.isEmpty()) items else withExercises(items, memory, used, tuning)) + again
-        return Lesson(lesson.map { it.copy(pace = paceFor(it, memory)) })
+        return Lesson(withNotes(lesson.map { it.copy(pace = paceFor(it, memory)) }))
     }
 
     /**
@@ -335,6 +338,16 @@ class LearningEngine(
         store.appendExerciseResult(result)
     }
 
+    /** Grammar notes go before the first sentences that use grammar the learner hasn't read about yet. */
+    private fun withNotes(items: List<LessonItem>): List<LessonItem> =
+        grammarNotes.assign(items, store.grammarNotesRead().mapTo(mutableSetOf()) { it.point })
+
+    /** The learner read the grammar notes [points]; they won't open a sentence again (they stay a tap away). */
+    fun recordGrammarNotes(points: List<GrammarPoint>, at: Instant) {
+        val read = store.grammarNotesRead().mapTo(mutableSetOf()) { it.point }
+        points.filter { it !in read }.forEach { store.appendGrammarNoteRead(GrammarNoteRead(it, at)) }
+    }
+
     /** The dictionary entry of a tapped token and where the learner stands with it; null for punctuation. */
     fun lookUp(token: Token): WordLookup? {
         val entry = dictionary.entryFor(token) ?: return null
@@ -351,7 +364,11 @@ class LearningEngine(
         val readingHere = token.reading.takeIf {
             token.surface == found.entry.headword && it.isNotBlank() && it != found.entry.reading
         }
-        return found.copy(form = conjugations.formAt(tokens, index), readingHere = readingHere)
+        val form = conjugations.formAt(tokens, index)
+        // The grammar behind the tapped word, so its note can be read again: its endings, or the particle itself.
+        val grammar = form?.inflections?.map(GrammarPoint::of)
+            ?: listOfNotNull(token.wordId?.let(GrammarPoint::ofWord))
+        return found.copy(form = form, readingHere = readingHere, grammar = grammar)
     }
 
     /** Known by the known-word rule ([knownWords]), heard in an answered sentence, or new. */
@@ -396,7 +413,7 @@ class LearningEngine(
             used += sentence.id
             heard += word.id
         }
-        return Lesson(items.sortedBy { if (it.kind == ItemKind.Review) 0 else 1 })
+        return Lesson(withNotes(items.sortedBy { if (it.kind == ItemKind.Review) 0 else 1 }))
     }
 
     /**

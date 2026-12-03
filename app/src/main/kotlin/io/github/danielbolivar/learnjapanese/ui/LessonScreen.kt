@@ -82,6 +82,7 @@ fun LessonScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     onLookUp: (List<Token>, Int) -> Unit = { _, _ -> },
+    onNotesRead: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val language = appLanguage()
@@ -96,6 +97,18 @@ fun LessonScreen(
                 description = stringResource(R.string.lesson_progress, state.index + 1, state.items.size),
                 modifier = Modifier.weight(1f).padding(start = 8.dp),
             )
+        }
+
+        // New grammar in this sentence: a short explanation first, then the sentence plays.
+        if (state.noteOpen) {
+            GrammarNotes(
+                state.item.notes,
+                modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
+            )
+            Button(onClick = onNotesRead, modifier = Modifier.fillMaxWidth().height(64.dp)) {
+                Text(stringResource(R.string.grammar_note_got_it), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            }
+            return@Column
         }
 
         Column(

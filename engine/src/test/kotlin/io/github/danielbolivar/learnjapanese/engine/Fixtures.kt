@@ -63,4 +63,10 @@ class InMemoryLearnerStore : LearnerStore {
     override fun appendExerciseResult(result: ExerciseResult) {
         exercises += result
     }
+
+    private val notes = mutableListOf<GrammarNoteRead>()
+    override fun grammarNotesRead(): List<GrammarNoteRead> = notes.toList()
+    override fun appendGrammarNoteRead(note: GrammarNoteRead) {
+        notes += note
+    }
 }

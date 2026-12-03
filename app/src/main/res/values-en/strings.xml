@@ -269,4 +269,80 @@
     <string name="podcast_next">Next line</string>
     <string name="podcast_play">Play</string>
     <string name="podcast_pause">Pause</string>
+    <!-- Grammar notes: short explanations shown before the first sentence that uses each point. -->
+    <string name="grammar_note_label">Before you listen</string>
+    <string name="grammar_note_got_it">Got it</string>
+    <string name="dictionary_grammar">How it works</string>
+    <string name="note_word_order_title">How a Japanese sentence is built</string>
+    <string name="note_word_order_body">The verb comes last: 私はパンを食べます is \"I bread eat\". After each word comes a particle (は, を, に…) that says what role it plays. And endings stick to the end of the verb to change its sense: polite, past, negative… Listen to the end of the sentence: that is where the action is.</string>
+    <string name="note_copula_title">です / だ: \"is\"</string>
+    <string name="note_copula_body">After a noun, です means \"is, am, are\": 学生です = I am a student. It doesn\'t change with the person. だ is the same, but casual: 学生だ.</string>
+    <string name="note_topic_title">は: what we\'re talking about</string>
+    <string name="note_topic_body">は (said \"wa\") marks the topic: 私は学生です = as for me, I\'m a student. Everything after it says something about that topic.</string>
+    <string name="note_subject_title">が: who or what, exactly</string>
+    <string name="note_subject_body">が marks the subject, especially something new or in focus: 猫がいます = there is a cat. は gives the topic; が points at who or what exactly.</string>
+    <string name="note_object_title">を: what the action is done to</string>
+    <string name="note_object_body">を (said \"o\") goes after what is eaten, seen, bought…: 水を飲みます = I drink water. What comes before を is the object of the final verb.</string>
+    <string name="note_target_title">に: to where, when, to whom</string>
+    <string name="note_target_body">に marks a destination, a time, or who something goes to: 日本に行きます = I go to Japan; 七時に = at seven; 友達に = to a friend.</string>
+    <string name="note_place_title">で: where it happens, with what</string>
+    <string name="note_place_body">で marks where an action happens, or the means: 家で食べます = I eat at home; バスで行きます = I go by bus.</string>
+    <string name="note_possessive_title">の: of, \'s</string>
+    <string name="note_possessive_body">の joins two nouns like \"\'s\": 私の本 = my book. The owner or kind comes first, then the thing: 日本の車 = a Japanese car.</string>
+    <string name="note_also_title">も: also</string>
+    <string name="note_also_body">も takes the place of は or が and means \"also\": 私も = me too. With a negative verb, \"either\": 私も行きません = I\'m not going either.</string>
+    <string name="note_and_title">と: and, with</string>
+    <string name="note_and_body">と joins nouns: パンと水 = bread and water. It also says who with: 友達と行きます = I go with a friend. After a sentence, it quotes what is said or thought.</string>
+    <string name="note_question_title">か at the end: a question</string>
+    <string name="note_question_body">か at the end turns a sentence into a question, like a question mark: 学生ですか = are you a student? Word order stays the same.</string>
+    <string name="note_from_until_title">から and まで: from and until</string>
+    <string name="note_from_until_body">から = from, まで = until or as far as (place or time): 九時から五時まで = from nine to five. After a sentence, から also means \"because\".</string>
+    <string name="note_direction_title">へ: toward</string>
+    <string name="note_direction_body">へ (said \"e\") marks a direction: 東京へ行きます = I\'m heading to Tokyo. It\'s almost the same as に.</string>
+    <string name="note_sentence_end_title">ね and よ at the end</string>
+    <string name="note_sentence_end_body">They don\'t change what is said, only the tone: ね looks for agreement (\"right?\"): いいですね = nice, isn\'t it? よ tells the listener something new (\"you know\"): いいですよ = it\'s fine, really.</string>
+    <string name="note_polite_title">〜ます: speaking politely</string>
+    <string name="note_polite_body">ます sticks to the verb\'s stem to speak politely: 食べる → 食べます (I eat). The meaning stays; only the tone changes. With adjectives and nouns, です does this.</string>
+    <string name="note_past_title">〜た / 〜ました: past</string>
+    <string name="note_past_body">た puts a verb in the past: 食べる → 食べた (I ate). Politely: 食べました. With an い adjective: 高い → 高かった (it was expensive).</string>
+    <string name="note_negative_title">〜ない / 〜ません: not</string>
+    <string name="note_negative_body">ない makes a verb negative: 食べる → 食べない (I don\'t eat). Politely: 食べません. With an い adjective: 高くない (not expensive). The \"not\" comes at the end, so listen to the end.</string>
+    <string name="note_te_form_title">〜て: links to what follows</string>
+    <string name="note_te_form_body">The て form links actions in order: 起きて、食べます = I get up and eat. It is also the base of many endings: てください, ている…</string>
+    <string name="note_want_title">〜たい: want to</string>
+    <string name="note_want_body">たい sticks to the verb\'s stem: 食べる → 食べたい (I want to eat). It changes like an い adjective: 食べたくない = I don\'t want to eat.</string>
+    <string name="note_ongoing_title">〜ている: going on</string>
+    <string name="note_ongoing_body">て + いる = an action going on, or a lasting state: 食べている = I\'m eating; 結婚している = I\'m married. In speech it shortens: 食べてる.</string>
+    <string name="note_request_title">〜てください: please</string>
+    <string name="note_request_body">て + ください asks for something politely: 見てください = please look. What is asked for is the verb before it.</string>
+    <string name="note_conditional_title">〜ば / 〜たら: if</string>
+    <string name="note_conditional_body">They set a condition: 行けば = if I go; 食べたら = if I eat, once I eat. What follows happens if that is true.</string>
+    <string name="note_try_title">〜てみる: try doing</string>
+    <string name="note_try_body">て + みる = do something to see how it goes: 食べてみる = try eating it; 聞いてみる = ask and see.</string>
+    <string name="note_favor_title">〜てくれる / 〜てもらう: a favor</string>
+    <string name="note_favor_body">They say who the action is for: 教えてくれる = they teach me; 教えてもらう = I get them to teach me; 教えてあげる = I teach them.</string>
+    <string name="note_completion_title">〜てしまう: completely, or by accident</string>
+    <string name="note_completion_body">て + しまう = do completely, or something that happened by mistake: 食べてしまった = I ate it all, or I ate it without meaning to. In speech: 食べちゃった.</string>
+    <string name="note_in_advance_title">〜ておく: in advance</string>
+    <string name="note_in_advance_body">て + おく = do something now for later: 買っておく = buy it ahead of time. In speech: 買っとく.</string>
+    <string name="note_left_done_title">〜てある: has been done</string>
+    <string name="note_left_done_body">て + ある = someone did it and it stays so: 書いてある = it is written; 窓が開けてある = the window has been left open.</string>
+    <string name="note_toward_here_title">〜てくる: toward here, or starting</string>
+    <string name="note_toward_here_body">て + くる = the action comes toward the speaker, or starts to happen: 買ってくる = go buy and come back; 寒くなってきた = it\'s getting cold.</string>
+    <string name="note_onward_title">〜ていく: away, or onward</string>
+    <string name="note_onward_body">て + いく = the action moves away or goes on: 持っていく = take it along; 増えていく = keep increasing.</string>
+    <string name="note_while_title">〜ながら: while</string>
+    <string name="note_while_body">ながら sticks to the verb\'s stem: 歩きながら話す = talk while walking. The main action is the last one.</string>
+    <string name="note_listing_title">〜たり: things like</string>
+    <string name="note_listing_body">たり names a few actions as examples, not all of them: 読んだり書いたりする = I do things like reading and writing.</string>
+    <string name="note_passive_or_potential_title">〜れる / 〜られる: can, or passive</string>
+    <string name="note_passive_or_potential_body">It depends on the sentence: 食べられる = I can eat it, or it gets eaten; 言われた = I was told. Sometimes it just makes the verb more respectful.</string>
+    <string name="note_causative_title">〜せる / 〜させる: make someone do</string>
+    <string name="note_causative_body">They make or let someone do something: 食べさせる = make someone eat, or let them eat.</string>
+    <string name="note_hearsay_title">らしい: it seems, I hear</string>
+    <string name="note_hearsay_body">らしい at the end says it\'s heard or inferred, not certain: 雨らしい = it seems it\'s raining, I hear it\'s raining.</string>
+    <string name="note_should_title">べき: should</string>
+    <string name="note_should_body">べき after a verb = it\'s the right thing to do: 行くべき = you should go.</string>
+    <string name="note_respectful_title">Respectful endings</string>
+    <string name="note_respectful_body">てらっしゃる, and はる in Kansai, speak respectfully about what someone else does. The verb\'s meaning stays the same.</string>
 </resources>
