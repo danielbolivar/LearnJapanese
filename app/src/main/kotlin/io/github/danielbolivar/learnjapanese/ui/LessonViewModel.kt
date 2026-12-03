@@ -2,6 +2,7 @@ package io.github.danielbolivar.learnjapanese.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.danielbolivar.learnjapanese.engine.ConjugatedForm
 import io.github.danielbolivar.learnjapanese.engine.Answer
 import io.github.danielbolivar.learnjapanese.engine.LearningEngine
 import io.github.danielbolivar.learnjapanese.engine.LessonItem
@@ -74,6 +75,8 @@ sealed interface Screen {
         val produced: Boolean? = null,
         /** What the phone heard in a Say it. */
         val heard: String? = null,
+        /** The item's word as it is conjugated in the sentence (見ました for 見る); null when plain or loading. */
+        val form: ConjugatedForm? = null,
     ) : Screen {
         val item: LessonItem get() = items[index]
 
@@ -307,12 +310,13 @@ class LessonViewModel(
                 saving?.join()
                 if (kind != null) e.exercise(kind, item.sentence.id, item.word.id) else e.meaningCheck(item.sentence.id)
             }
+            val form = withContext(Dispatchers.Default) { e.formOf(item.sentence, item.word.id) }
             val current = _screen.value as? Screen.Lesson ?: return@launch
             if (current.items !== lesson.items || current.index != lesson.index) return@launch
             _screen.value = when (loaded) {
-                is Exercise -> current.copy(exercise = loaded)
-                is MeaningCheck -> current.copy(check = loaded)
-                else -> current
+                is Exercise -> current.copy(exercise = loaded, form = form)
+                is MeaningCheck -> current.copy(check = loaded, form = form)
+                else -> current.copy(form = form)
             }
         }
     }
@@ -407,7 +411,7 @@ class LessonViewModel(
         _lookup.value = null
         val next = lesson.index + 1
         if (next < lesson.items.size) {
-            show(lesson.copy(index = next, revealed = false, check = null, picked = null, exercise = null, pickedWord = null, produced = null, heard = null))
+            show(lesson.copy(index = next, revealed = false, check = null, picked = null, exercise = null, pickedWord = null, produced = null, heard = null, form = null))
         } else {
             // The lesson counts as finished once every sentence is answered: Repeat is never a gate,
             // so leaving during it keeps the day done.

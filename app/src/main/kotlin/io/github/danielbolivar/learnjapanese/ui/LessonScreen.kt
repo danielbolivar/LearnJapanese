@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.danielbolivar.learnjapanese.R
+import io.github.danielbolivar.learnjapanese.engine.ConjugatedForm
 import io.github.danielbolivar.learnjapanese.engine.Sentence
 import io.github.danielbolivar.learnjapanese.engine.Exercise
 import io.github.danielbolivar.learnjapanese.engine.ExerciseKind
@@ -109,12 +110,12 @@ fun LessonScreen(
                             ProducedBody(exercise, state.right, state.heard, onReplay, onSlow, onLookUp)
                         exercise.kind == ExerciseKind.BuildIt -> BuildItBody(exercise, onBuild)
                         exercise.kind == ExerciseKind.SayIt -> SayItBody(exercise, speech, speechAvailability, onSaid, onCantSpeak)
-                        else -> ExerciseBody(exercise, state.revealed, state.pickedWord, onReplay, onSlow, onPickWord, onLookUp)
+                        else -> ExerciseBody(exercise, state.form, state.revealed, state.pickedWord, onReplay, onSlow, onPickWord, onLookUp)
                     }
                 }
             } else if (state.revealed) {
                 CheckFeedback(right = state.right, translation = state.item.sentence.translations[language].orEmpty())
-                Revealed(state.item, onLookUp)
+                Revealed(state.item, state.form, onLookUp)
             } else {
                 Text(stringResource(R.string.check_prompt), fontSize = 22.sp, fontWeight = FontWeight.Bold)
             }
@@ -171,6 +172,7 @@ fun LessonScreen(
 @Composable
 private fun ExerciseBody(
     exercise: Exercise,
+    form: ConjugatedForm?,
     answered: Boolean,
     picked: Word?,
     onReplay: () -> Unit,
@@ -185,12 +187,14 @@ private fun ExerciseBody(
         val right = picked?.id == target.id
         CheckFeedback(
             right = right,
-            translation = "${target.lemma} (${target.reading}) · ${target.meanings[language].orEmpty()}",
+            translation = form?.let { heardAs(it, target, language) }
+                ?: "${target.lemma} (${target.reading}) · ${target.meanings[language].orEmpty()}",
             wrongTitle = stringResource(R.string.exercise_wrong_title),
         )
         Furigana(exercise.sentence.tokens, highlight = { it.wordId == target.id }, onTap = { onLookUp(exercise.sentence.tokens, it) })
         PitchLine(exercise.sentence)
         Text(exercise.sentence.translations[language].orEmpty(), fontSize = 19.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+        form?.let { HowItIsMade(it, target) }
         PlayRow(onReplay, onSlow)
         return
     }
@@ -202,7 +206,15 @@ private fun ExerciseBody(
         }
         else -> {
             PlayRow(onReplay, onSlow)
-            Text(stringResource(R.string.exercise_meaning_prompt, target.reading), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Text(
+                if (form != null) {
+                    stringResource(R.string.exercise_meaning_prompt_form, form.reading, form.dictionaryReading.ifEmpty { target.reading })
+                } else {
+                    stringResource(R.string.exercise_meaning_prompt, target.reading)
+                },
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+            )
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -332,7 +344,7 @@ internal fun Stations(count: Int, current: Int, description: String, modifier: M
 }
 
 @Composable
-private fun Revealed(item: LessonItem, onLookUp: (List<Token>, Int) -> Unit) {
+private fun Revealed(item: LessonItem, form: ConjugatedForm?, onLookUp: (List<Token>, Int) -> Unit) {
     val language = appLanguage()
     val colors = MaterialTheme.colorScheme
     Furigana(item.sentence.tokens, highlight = { it.wordId == item.word.id }, onTap = { onLookUp(item.sentence.tokens, it) })
@@ -348,7 +360,8 @@ private fun Revealed(item: LessonItem, onLookUp: (List<Token>, Int) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().background(colors.surfaceContainer, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
-        Text(item.word.lemma, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
+        // What was heard (見ました), not the dictionary form, when the word is conjugated in this sentence.
+        Text(form?.surface ?: item.word.lemma, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer)
         Column(Modifier.padding(start = 14.dp)) {
             Text(
                 stringResource(if (item.kind == ItemKind.New) R.string.lesson_new_word else R.string.lesson_heard_before).uppercase(),
@@ -358,10 +371,46 @@ private fun Revealed(item: LessonItem, onLookUp: (List<Token>, Int) -> Unit) {
                 color = colors.onSurfaceVariant,
             )
             Text(
-                "${item.word.reading} · ${item.word.meanings[language].orEmpty()}",
+                form?.let { heardAs(it, item.word, language, withSurface = false) }
+                    ?: "${item.word.reading} · ${item.word.meanings[language].orEmpty()}",
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
             )
+        }
+    }
+    form?.let { HowItIsMade(it, item.word) }
+}
+
+/** "見ました (みました) · vi, miré": the conjugated word as heard and what it means there. */
+private fun heardAs(form: ConjugatedForm, word: Word, language: String, withSurface: Boolean = true): String {
+    val meaning = form.meanings[language] ?: form.meanings["en"] ?: word.meanings[language].orEmpty()
+    return if (withSurface) "${form.surface} (${form.reading}) · $meaning" else "${form.reading} · $meaning"
+}
+
+/**
+ * A short lesson on how the heard word is made: the dictionary form and what it means, then each ending and
+ * what it changes (docs/research/conjugated-forms-and-readings.md: explicit instruction on inflections that
+ * learners otherwise don't notice).
+ */
+@Composable
+private fun HowItIsMade(form: ConjugatedForm, word: Word) {
+    if (form.inflections.isEmpty()) return
+    val language = appLanguage()
+    val colors = MaterialTheme.colorScheme
+    val rootMeaning = form.dictionaryMeanings[language] ?: form.dictionaryMeanings["en"] ?: word.meanings[language].orEmpty()
+    val reading = form.dictionaryReading.takeIf { it.isNotEmpty() && it != form.dictionaryForm }?.let { " ($it)" }.orEmpty()
+    Column(
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth().background(colors.surfaceContainerHigh, RoundedCornerShape(20.dp)).padding(16.dp),
+    ) {
+        Text(stringResource(R.string.form_lesson_title, form.surface), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
+        Text(stringResource(R.string.form_lesson_intro), fontSize = 14.sp, color = colors.onSurfaceVariant)
+        Text("${form.dictionaryForm}$reading · $rootMeaning", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
+        form.inflections.forEach { inflection ->
+            Text("＋ " + stringResource(inflection.explanation()), fontSize = 15.sp, color = colors.onSurface)
+        }
+        (form.meanings[language] ?: form.meanings["en"])?.let { meaning ->
+            Text(stringResource(R.string.form_lesson_result, form.surface, meaning), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.primary)
         }
     }
 }

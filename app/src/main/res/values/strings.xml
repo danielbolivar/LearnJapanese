@@ -281,4 +281,30 @@
     <string name="podcast_next">Frase siguiente</string>
     <string name="podcast_play">Reproducir</string>
     <string name="podcast_pause">Pausa</string>
+    <string name="explain_te_form">〜て／〜で: une con lo que sigue («y…», «…ando»); no dice cuándo pasa.</string>
+    <string name="explain_past">〜た／〜だ: ya pasó.</string>
+    <string name="explain_polite">〜ます／〜です: lo hace cortés, como hablar de usted; no cambia el significado.</string>
+    <string name="explain_negative">〜ない／〜ません: lo niega («no…»).</string>
+    <string name="explain_want">〜たい: querer hacerlo.</string>
+    <string name="explain_ongoing">〜ている／〜てる: está pasando ahora, o es un estado que dura.</string>
+    <string name="explain_request">〜てください: lo pide con amabilidad («por favor, …»).</string>
+    <string name="explain_try">〜てみる: probar a hacerlo, a ver qué pasa.</string>
+    <string name="explain_favor">〜てくれる／〜てもらう／〜てあげる: hacerlo por alguien, como un favor.</string>
+    <string name="explain_completion">〜てしまう／〜ちゃう: hacerlo del todo, o sin querer, a veces con pena.</string>
+    <string name="explain_in_advance">〜ておく／〜とく: hacerlo antes, para tenerlo listo.</string>
+    <string name="explain_left_done">〜てある: alguien lo hizo y así quedó.</string>
+    <string name="explain_toward_here">〜てくる: hacia aquí, o algo que empieza a pasar.</string>
+    <string name="explain_onward_from_here">〜ていく: hacia allá, o algo que sigue de aquí en adelante.</string>
+    <string name="explain_conditional">〜ば／〜たら: «si…» o «cuando…».</string>
+    <string name="explain_while">〜ながら: mientras hace otra cosa.</string>
+    <string name="explain_listing">〜たり: cosas como esa, entre otras.</string>
+    <string name="explain_passive_or_potential">〜れる／〜られる: poder hacerlo, o que se lo hagan a uno.</string>
+    <string name="explain_causative">〜せる／〜させる: hacer o dejar que otro lo haga.</string>
+    <string name="explain_hearsay">らしい: parece que, dicen que.</string>
+    <string name="explain_should">べき: se debería.</string>
+    <string name="explain_respectful">〜てらっしゃる／〜はる: con respeto hacia quien lo hace.</string>
+    <string name="form_lesson_title">Cómo se forma %1$s</string>
+    <string name="form_lesson_intro">En japonés, verbos y adjetivos no cambian según quién lo hace: se les pegan terminaciones al final, y cada una cambia el sentido.</string>
+    <string name="form_lesson_result">= %1$s: «%2$s»</string>
+    <string name="exercise_meaning_prompt_form">Oíste %1$s, que viene de %2$s. ¿Qué significa %2$s?</string>
 </resources>

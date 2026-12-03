@@ -35,3 +35,18 @@ readings, after the owner found both gaps in daily use (December 2026).
    dictionary sheet adds "Aquí se lee" when a word's reading in the sentence differs from its entry
    (人 → じん in 日本人). Hearing one reading while reading another would teach the wrong form-sound link, the
    opposite of what audio-first learning needs.
+
+## Follow-up: the lesson card and a short lesson on endings (December 2026)
+
+The owner still saw the root in lessons: the card under a revealed sentence and the Meaning pick named the
+dictionary form (見る · ver) when the sentence said 見ました. Now:
+
+3. The lesson card shows the word as heard (見ました: みました · vi, miré). A Meaning pick on a conjugated word
+   says "Oíste みました, que viene de みる" before asking what みる means, since FSRS still tracks the word.
+4. A "Cómo se forma" card after the reveal teaches the form: one line on how Japanese verbs and adjectives
+   work (endings change the meaning; the person doesn't), the dictionary form and its meaning, one line per
+   ending on what it changes, and the result. This is brief explicit instruction inside a meaning-focused
+   task: explicit instruction beats implicit exposure on average (Norris & Ortega 2000, *Language Learning*
+   50(3); Spada & Tomita 2010, *Language Learning* 60(2)), and focus on form keeps it inside communication
+   (Long 1991). The rows are in the table in `practice-and-repetition.md`.
+5. Tapping an ending (まし) now says what the verb means under "viene de", not what the ending's own entry says.
