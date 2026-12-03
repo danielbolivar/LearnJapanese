@@ -31,4 +31,8 @@ interface LearnerStore {
     /** Every listening check-in, oldest first. */
     fun listeningChecks(): List<ListeningCheck> = emptyList()
     fun appendListeningCheck(check: ListeningCheck) {}
+
+    /** Every grammar note the learner has read, oldest first. */
+    fun grammarNotesRead(): List<GrammarNoteRead> = emptyList()
+    fun appendGrammarNoteRead(note: GrammarNoteRead) {}
 }

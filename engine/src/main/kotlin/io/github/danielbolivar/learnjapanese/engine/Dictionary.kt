@@ -23,6 +23,8 @@ data class WordLookup(
     val form: ConjugatedForm? = null,
     /** How the token is read in its sentence, when that differs from the entry's reading (人: じん in 日本人). */
     val readingHere: String? = null,
+    /** Grammar notes about this word (its endings, or the particle itself) that can be opened from the sheet. */
+    val grammar: List<GrammarPoint> = emptyList(),
 )
 
 /** Finds the dictionary entry of a token. */

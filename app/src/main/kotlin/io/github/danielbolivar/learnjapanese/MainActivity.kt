@@ -310,8 +310,9 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                 val produce = s.item.exercise?.productive == true
                 // Each sentence plays on its own, before any text is shown; Build it and Say it play it only
                 // once answered, since hearing it first would give the answer away.
-                LaunchedEffect(s.item.sentence.id, s.index, s.revealed) {
-                    if (s.revealed == produce) player.play(s.item.sentence.audio, pace = s.item.pace)
+                LaunchedEffect(s.item.sentence.id, s.index, s.revealed, s.noteOpen) {
+                    // A grammar note comes first: the sentence plays once it is read.
+                    if (!s.noteOpen && s.revealed == produce) player.play(s.item.sentence.audio, pace = s.item.pace)
                 }
                 val speech = remember { JapaneseSpeech(context) }
                 var availability by remember { mutableStateOf<SpeechAvailability?>(null) }
@@ -332,6 +333,7 @@ private fun App(model: LessonViewModel, choice: ThemeChoice, onThemeChange: (The
                     onClose = { player.stop(); model.goHome() },
                     modifier = modifier,
                     onLookUp = model::lookUp,
+                    onNotesRead = model::readNotes,
                 )
                 lookup?.let { found ->
                     DictionarySheet(found, onPlay = { player.play(it) }, onDismiss = model::closeLookup)

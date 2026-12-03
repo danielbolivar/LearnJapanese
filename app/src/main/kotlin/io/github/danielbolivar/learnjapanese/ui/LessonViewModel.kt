@@ -75,6 +75,8 @@ sealed interface Screen {
         val produced: Boolean? = null,
         /** What the phone heard in a Say it. */
         val heard: String? = null,
+        /** The item's grammar notes are showing; the sentence plays once they are read. */
+        val noteOpen: Boolean = false,
         /** The item's word as it is conjugated in the sentence (見ました for 見る); null when plain or loading. */
         val form: ConjugatedForm? = null,
     ) : Screen {
@@ -300,8 +302,8 @@ class LessonViewModel(
     }
 
     /** Shows a sentence of the lesson and loads its exercise, or its meaning check. */
-    private fun show(lesson: Screen.Lesson) {
-        _screen.value = lesson
+    private fun show(lesson: Screen.Lesson, notes: Boolean = true) {
+        _screen.value = lesson.copy(noteOpen = notes && lesson.item.notes.isNotEmpty())
         val item = lesson.item
         viewModelScope.launch {
             val kind = item.exercise
@@ -319,6 +321,20 @@ class LessonViewModel(
                 else -> current.copy(form = form)
             }
         }
+    }
+
+    /** The learner read the grammar notes before the sentence: they are saved as read, and the sentence plays. */
+    fun readNotes() {
+        val lesson = _screen.value as? Screen.Lesson ?: return
+        if (!lesson.noteOpen) return
+        val points = lesson.item.notes
+        val at = now()
+        val previous = saving
+        saving = viewModelScope.launch(Dispatchers.IO) {
+            previous?.join()
+            engine.await().recordGrammarNotes(points, at)
+        }
+        _screen.value = lesson.copy(noteOpen = false)
     }
 
     /** The learner picked [word] in the item's exercise, or said they don't know (null). Graded and saved. */
@@ -379,7 +395,7 @@ class LessonViewModel(
         if (items == lesson.items) return
         val current = items[lesson.index].exercise != lesson.item.exercise
         val updated = lesson.copy(items = items)
-        if (current && !lesson.revealed) show(updated.copy(exercise = null)) else _screen.value = updated
+        if (current && !lesson.revealed) show(updated.copy(exercise = null), notes = false) else _screen.value = updated
     }
 
     /**

@@ -10,23 +10,25 @@ data class ProgressData(
     val finishedLessons: List<FinishedLesson> = emptyList(),
     val exerciseResults: List<ExerciseResult> = emptyList(),
     val listeningChecks: List<ListeningCheck> = emptyList(),
+    val grammarNotes: List<GrammarNoteRead> = emptyList(),
 )
 
 /**
  * The learner's progress as a plain text file, for export and import: a header line, then one
  * tab-separated line per answer and per finished lesson. Word memory is rebuilt from the answers, so
- * it is not in the file. Version 1 files (answers only), 2 (no exercises) and 3 (no check-ins) still import.
+ * it is not in the file. Version 1 files (answers only), 2 (no exercises), 3 (no check-ins) and 4 (no grammar notes) still import.
  *
  * ```
- * learnjapanese-progress	3
+ * learnjapanese-progress	5
  * answer	1796115600000	kore-wa	Understood
  * lesson	1796115900000	2026-12-01
  * exercise	1796115700000	kore-wa	これ	FillGap	right
  * check	1796116000000	8	10
+ * note	1796116100000	Polite
  * ```
  */
 object ProgressFile {
-    const val VERSION = 4
+    const val VERSION = 5
     private const val MAGIC = "learnjapanese-progress"
 
     fun encode(data: ProgressData): String = buildString {
@@ -44,6 +46,9 @@ object ProgressFile {
         for (c in data.listeningChecks) {
             append("check\t").append(c.at.toEpochMilli()).append('\t').append(c.right).append('\t').append(c.total).append('\n')
         }
+        for (n in data.grammarNotes) {
+            append("note\t").append(n.at.toEpochMilli()).append('\t').append(n.point.name).append('\n')
+        }
     }
 
     /** Reads a file written by [encode]. Rejects anything else whole, so a bad file never half-replaces progress. */
@@ -58,6 +63,7 @@ object ProgressFile {
         val lessons = mutableListOf<FinishedLesson>()
         val exercises = mutableListOf<ExerciseResult>()
         val checks = mutableListOf<ListeningCheck>()
+        val notes = mutableListOf<GrammarNoteRead>()
         lines.drop(1).forEachIndexed { i, line ->
             val f = line.split('\t')
             val lineNumber = i + 2
@@ -98,10 +104,15 @@ object ProgressFile {
                     }
                     checks += ListeningCheck(at, right, total)
                 }
-                else -> throw InvalidProgressFile("line $lineNumber is not an answer, a lesson, an exercise or a check-in")
+                f[0] == "note" && f.size == 3 && version >= 5 -> {
+                    at ?: throw InvalidProgressFile("line $lineNumber has a bad time")
+                    // A note this version doesn't know is skipped, not an error: it would simply show again.
+                    GrammarPoint.entries.firstOrNull { it.name == f[2] }?.let { notes += GrammarNoteRead(it, at) }
+                }
+                else -> throw InvalidProgressFile("line $lineNumber is not an answer, a lesson, an exercise, a check-in or a note")
             }
         }
-        return ProgressData(answers, lessons, exercises, checks)
+        return ProgressData(answers, lessons, exercises, checks, notes)
     }
 }
 

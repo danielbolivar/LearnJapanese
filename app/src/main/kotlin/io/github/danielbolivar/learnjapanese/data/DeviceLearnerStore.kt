@@ -9,6 +9,8 @@ import io.github.danielbolivar.learnjapanese.engine.AnswerRecord
 import io.github.danielbolivar.learnjapanese.engine.ExerciseKind
 import io.github.danielbolivar.learnjapanese.engine.ExerciseResult
 import io.github.danielbolivar.learnjapanese.engine.FinishedLesson
+import io.github.danielbolivar.learnjapanese.engine.GrammarNoteRead
+import io.github.danielbolivar.learnjapanese.engine.GrammarPoint
 import io.github.danielbolivar.learnjapanese.engine.LearnerStore
 import io.github.danielbolivar.learnjapanese.engine.ListeningCheck
 import io.github.danielbolivar.learnjapanese.engine.ProgressData
@@ -17,9 +19,9 @@ import io.github.danielbolivar.learnjapanese.engine.WordId
 import java.time.Instant
 import java.time.LocalDate
 
-/** The learner's answer log, exercise results, finished lessons and listening check-ins, stored only on this phone (learner.db). Blocking: call off the main thread. */
+/** The learner's answer log, exercise results, finished lessons, listening check-ins and grammar notes read, stored only on this phone (learner.db). Blocking: call off the main thread. */
 class DeviceLearnerStore(context: Context) : LearnerStore {
-    private val helper = object : SQLiteOpenHelper(context, "learner.db", null, 4) {
+    private val helper = object : SQLiteOpenHelper(context, "learner.db", null, 5) {
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL(
                 "CREATE TABLE answer (" +
@@ -31,12 +33,24 @@ class DeviceLearnerStore(context: Context) : LearnerStore {
             createFinishedLessonTable(db)
             createExerciseTable(db)
             createCheckInTable(db)
+            createGrammarNoteTable(db)
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
             if (oldVersion < 2) createFinishedLessonTable(db)
             if (oldVersion < 3) createExerciseTable(db)
             if (oldVersion < 4) createCheckInTable(db)
+            if (oldVersion < 5) createGrammarNoteTable(db)
+        }
+
+        /** One row per grammar note read: `point` is a GrammarPoint name. */
+        private fun createGrammarNoteTable(db: SQLiteDatabase) {
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS grammar_note (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "point TEXT NOT NULL, " +
+                    "at_epoch_ms INTEGER NOT NULL)",
+            )
         }
 
         /** One row per listening check-in: `right` of `total` unseen sentences understood. */
@@ -96,10 +110,12 @@ class DeviceLearnerStore(context: Context) : LearnerStore {
             db.delete("finished_lesson", null, null)
             db.delete("exercise", null, null)
             db.delete("check_in", null, null)
+            db.delete("grammar_note", null, null)
             data.answers.forEach { db.insertOrThrow("answer", null, it.toValues()) }
             data.finishedLessons.forEach { db.insertOrThrow("finished_lesson", null, it.toValues()) }
             data.exerciseResults.forEach { db.insertOrThrow("exercise", null, it.toValues()) }
             data.listeningChecks.forEach { db.insertOrThrow("check_in", null, it.toValues()) }
+            data.grammarNotes.forEach { db.insertOrThrow("grammar_note", null, it.toValues()) }
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()
@@ -167,5 +183,24 @@ class DeviceLearnerStore(context: Context) : LearnerStore {
         put("at_epoch_ms", at.toEpochMilli())
         put("right_count", right)
         put("total", total)
+    }
+
+    override fun grammarNotesRead(): List<GrammarNoteRead> =
+        helper.readableDatabase.rawQuery("SELECT point, at_epoch_ms FROM grammar_note ORDER BY id", null).use { c ->
+            buildList {
+                while (c.moveToNext()) {
+                    val point = GrammarPoint.entries.firstOrNull { it.name == c.getString(0) } ?: continue
+                    add(GrammarNoteRead(point, Instant.ofEpochMilli(c.getLong(1))))
+                }
+            }
+        }
+
+    override fun appendGrammarNoteRead(note: GrammarNoteRead) {
+        helper.writableDatabase.insertOrThrow("grammar_note", null, note.toValues())
+    }
+
+    private fun GrammarNoteRead.toValues() = ContentValues().apply {
+        put("point", point.name)
+        put("at_epoch_ms", at.toEpochMilli())
     }
 }

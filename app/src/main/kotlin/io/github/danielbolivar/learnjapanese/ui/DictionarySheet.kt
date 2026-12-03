@@ -65,6 +65,7 @@ fun DictionarySheet(
             } else {
                 PlainWord(lookup, onPlay)
             }
+            GrammarRows(lookup.grammar)
         }
     }
 }

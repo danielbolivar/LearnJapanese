@@ -94,6 +94,16 @@ internal class Conjugations(content: ContentSource, private val dictionary: Dict
         )
     }
 
+    /**
+     * Every conjugated word of a sentence: the token indexes it covers and what its endings add, so a sentence's
+     * grammar can be explained before it is heard ([GrammarNotes]).
+     */
+    fun formsIn(tokens: List<Token>): List<Pair<IntRange, List<Inflection>>> =
+        spans(tokens).map { span ->
+            val pieces = tokens.subList(span.first, span.last + 1)
+            span to inflections(pieces.drop(pieces.indexOfFirst { isHead(it) } + 1))
+        }
+
     /** The conjugated word whose verb or adjective is the token at [index]; null when it is not one, or plain. */
     fun formOfHead(tokens: List<Token>, index: Int): ConjugatedForm? =
         if (index in tokens.indices && isHead(tokens[index])) formAt(tokens, index) else null
