@@ -50,7 +50,10 @@ class ConjugationTest {
 
         assertEquals("見る", lookup.entry.headword)
         assertEquals(
-            ConjugatedForm("見ました", "みました", "見る", listOf(Inflection.Polite, Inflection.Past), mapOf("es" to "vi, miré", "en" to "saw")),
+            ConjugatedForm(
+                "見ました", "みました", "見る", listOf(Inflection.Polite, Inflection.Past), mapOf("es" to "vi, miré", "en" to "saw"),
+                dictionaryMeanings = mapOf("en" to "to see"), dictionaryReading = "みる",
+            ),
             lookup.form,
         )
     }
@@ -60,6 +63,23 @@ class ConjugationTest {
         val tokens = listOf(mi, t("まし", "まし", "ます"), t("た", "た", "た"))
 
         assertEquals("見ました", engine.lookUp(tokens, 2)!!.form!!.surface)
+    }
+
+    @Test
+    fun `tapping an ending still says what the verb means, not the ending`() {
+        val tokens = listOf(mi, t("まし", "まし", "ます"), t("た", "た", "た"))
+
+        assertEquals(mapOf("en" to "to see"), engine.lookUp(tokens, 1)!!.form!!.dictionaryMeanings)
+    }
+
+    @Test
+    fun `a lesson word is shown as it was heard when it is conjugated`() {
+        fun sentence(vararg tokens: Token) = Sentence(SentenceId("s"), tokens.joinToString("") { it.surface }, tokens.toList(), emptyMap(), "a", "b")
+
+        assertEquals("見ました", engine.formOf(sentence(t("これ", "これ", "これ"), mi, t("まし", "まし", "ます"), t("た", "た", "た")), WordId("見る"))!!.surface)
+        assertNull(engine.formOf(sentence(t("見る", "みる", "見る", "mi")), WordId("見る")))
+        // An ending taught as a word is not shown as the verb it ends.
+        assertNull(engine.formOf(sentence(mi, t("まし", "まし", "ます"), t("た", "た", "た")), WordId("ます")))
     }
 
     @Test

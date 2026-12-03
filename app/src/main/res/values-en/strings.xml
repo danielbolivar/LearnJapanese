@@ -345,4 +345,30 @@
     <string name="note_should_body">べき after a verb = it\'s the right thing to do: 行くべき = you should go.</string>
     <string name="note_respectful_title">Respectful endings</string>
     <string name="note_respectful_body">てらっしゃる, and はる in Kansai, speak respectfully about what someone else does. The verb\'s meaning stays the same.</string>
+    <string name="explain_te_form">〜て／〜で: links to what follows (\"and…\", \"…ing\"); it doesn\'t say when.</string>
+    <string name="explain_past">〜た／〜だ: it already happened.</string>
+    <string name="explain_polite">〜ます／〜です: makes it polite; the meaning stays the same.</string>
+    <string name="explain_negative">〜ない／〜ません: makes it negative (\"not…\").</string>
+    <string name="explain_want">〜たい: want to do it.</string>
+    <string name="explain_ongoing">〜ている／〜てる: happening now, or a state that lasts.</string>
+    <string name="explain_request">〜てください: asks kindly (\"please…\").</string>
+    <string name="explain_try">〜てみる: try doing it and see.</string>
+    <string name="explain_favor">〜てくれる／〜てもらう／〜てあげる: done for someone, as a favor.</string>
+    <string name="explain_completion">〜てしまう／〜ちゃう: done completely, or by accident, often with regret.</string>
+    <string name="explain_in_advance">〜ておく／〜とく: done beforehand, to be ready.</string>
+    <string name="explain_left_done">〜てある: someone did it and it stays that way.</string>
+    <string name="explain_toward_here">〜てくる: toward here, or something starting to happen.</string>
+    <string name="explain_onward_from_here">〜ていく: away from here, or something going on from now.</string>
+    <string name="explain_conditional">〜ば／〜たら: \"if…\" or \"when…\".</string>
+    <string name="explain_while">〜ながら: while doing something else.</string>
+    <string name="explain_listing">〜たり: things like that, among others.</string>
+    <string name="explain_passive_or_potential">〜れる／〜られる: can do it, or have it done to you.</string>
+    <string name="explain_causative">〜せる／〜させる: make or let someone else do it.</string>
+    <string name="explain_hearsay">らしい: it seems, they say.</string>
+    <string name="explain_should">べき: should.</string>
+    <string name="explain_respectful">〜てらっしゃる／〜はる: respectful toward whoever does it.</string>
+    <string name="form_lesson_title">How %1$s is made</string>
+    <string name="form_lesson_intro">In Japanese, verbs and adjectives don\'t change for who does it: endings are added at the end, and each one changes the meaning.</string>
+    <string name="form_lesson_result">= %1$s: \"%2$s\"</string>
+    <string name="exercise_meaning_prompt_form">You heard %1$s, from %2$s. What does %2$s mean?</string>
 </resources>

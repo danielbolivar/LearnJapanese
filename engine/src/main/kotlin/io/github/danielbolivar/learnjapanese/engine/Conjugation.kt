@@ -57,6 +57,10 @@ data class ConjugatedForm(
     val inflections: List<Inflection>,
     /** What the whole form means, per app language code ("vi, miré"); empty when the bundle doesn't say. */
     val meanings: Map<String, String> = emptyMap(),
+    /** What the dictionary form means ("to see"), whichever piece was tapped. */
+    val dictionaryMeanings: Map<String, String> = emptyMap(),
+    /** The dictionary form's reading (みる). */
+    val dictionaryReading: String = "",
 )
 
 /**
@@ -73,8 +77,10 @@ internal class Conjugations(content: ContentSource, private val dictionary: Dict
         val pieces = tokens.subList(span.first, span.last + 1)
         val headIndex = pieces.indexOfFirst { isHead(it) }
         val head = pieces[headIndex]
-        val headForm = dictionary.entryFor(head)?.headword ?: head.surface
-        val dictionaryForm = pieces.take(headIndex).joinToString("") { it.surface } + headForm
+        val headEntry = dictionary.entryFor(head)
+        val headForm = headEntry?.headword ?: head.surface
+        val before = pieces.take(headIndex)
+        val dictionaryForm = before.joinToString("") { it.surface } + headForm
         val surface = pieces.joinToString("") { it.surface }
         if (pieces.size == 1 && surface == dictionaryForm) return null
         return ConjugatedForm(
@@ -83,6 +89,8 @@ internal class Conjugations(content: ContentSource, private val dictionary: Dict
             dictionaryForm = dictionaryForm,
             inflections = inflections(pieces.drop(headIndex + 1)),
             meanings = meanings[surface to id(head)].orEmpty(),
+            dictionaryMeanings = headEntry?.glosses.orEmpty(),
+            dictionaryReading = before.joinToString("") { it.reading } + (headEntry?.reading ?: head.reading),
         )
     }
 
@@ -95,6 +103,10 @@ internal class Conjugations(content: ContentSource, private val dictionary: Dict
             val pieces = tokens.subList(span.first, span.last + 1)
             span to inflections(pieces.drop(pieces.indexOfFirst { isHead(it) } + 1))
         }
+
+    /** The conjugated word whose verb or adjective is the token at [index]; null when it is not one, or plain. */
+    fun formOfHead(tokens: List<Token>, index: Int): ConjugatedForm? =
+        if (index in tokens.indices && isHead(tokens[index])) formAt(tokens, index) else null
 
     /** Index ranges of the conjugated words in a sentence. */
     private fun spans(tokens: List<Token>): List<IntRange> {
