@@ -354,6 +354,13 @@ class LearningEngine(
         return found.copy(form = conjugations.formAt(tokens, index), readingHere = readingHere)
     }
 
+    /**
+     * How [word] is said in [sentence] when it is conjugated there (見る heard as 見ました, "vi, miré"), so a
+     * lesson can show what was heard rather than the dictionary form; null when it appears in its plain form.
+     */
+    fun formOf(sentence: Sentence, word: WordId): ConjugatedForm? =
+        conjugations.formOfHead(sentence.tokens, sentence.tokens.indexOfFirst { it.wordId == word })
+
     /** Known by the known-word rule ([knownWords]), heard in an answered sentence, or new. */
     fun wordStatus(id: WordId): WordStatus {
         val memory = replay()[id] ?: return WordStatus.New

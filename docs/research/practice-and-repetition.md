@@ -185,13 +185,15 @@ The owner asked (2026-12-02) that every learning rule be checked against the lit
 | Turning on the reminder asks for a moment of the day ("after breakfast"); the notification names it, at a time that fits it | Implementation intentions ("when X, I do Y") have a medium-to-large effect on reaching goals across 94 studies (Gollwitzer & Sheeran 2006); habits form by repetition in a stable context (Lally et al. 2010; Wood & Neal 2007) | The six moments and their suggested times are design choices. Notifications lift engagement for a few hours and wear off when mechanical (Bidargaddi et al. 2018), so there is still only one a day, and only if today is not done |
 | Back after 2 or more missed days, the next lesson is only due reviews (at most 5) and recent mistakes, with no new words, and Home says it is good to see the learner | Broken streaks make people disengage more than the lost days justify (Silverman & Barasch 2023); easing and rewarding a return after a missed session was among the best nudges in a 61,000-person megastudy (Milkman et al. 2021); one missed day barely slows habit formation (Lally et al. 2010) | "2 days" and "no new words" are design choices. FSRS still owns the schedule; the pile of due words simply comes back over the next lessons, most forgotten first |
 | A review sentence plays faster as its weakest word grows strong: 1.1x from 7 days of stability, 1.2x from 30 days; never 1.25x (natural speed for audio recorded at 0.8x). New words, checks, relived mistakes and words that just went wrong stay at 1x | Faster speech lowers L2 comprehension (Griffiths 1992), and listeners adapt to faster speech with exposure, carrying over to new sentences (Dupoux & Green 1997; Adank & Janse 2009) | Steps and thresholds are design choices; the cap below natural speed is the owner's rule so sentences stay clear. The Slow button and Repeat are unchanged |
+| A lesson word that is conjugated in its sentence is shown as heard (見ました: みました · vi, miré), not as its dictionary form; the dictionary form follows, smaller. A Meaning pick on such a word says "you heard みました, from みる" before asking what みる means | Learners attend to content words and skip endings that repeat their meaning (VanPatten 2004; N. Ellis 2006), so showing only the root lets the ending stay unnoticed; a gloss of the word as used in the sentence avoids wrong-sense guesses (Hulstijn, Hollander & Greidanus 1996) | None found for showing the form; the root is still taught, since FSRS tracks words, not forms |
+| After the reveal, a short "How it is made" card for a conjugated word: the dictionary form and its meaning, one line per ending on what it changes, and the result (見る + polite + past = vi). One line says that endings, not the person, change Japanese verbs | Explicit instruction beats implicit exposure on average (Norris & Ortega 2000; Spada & Tomita 2010; Goo et al. 2015); a brief focus on form inside a meaning-focused task is how to give it without leaving communication (Long 1991; Doughty & Williams 1998); low-salience inflections need attention drawn to them to be learned (N. Ellis 2006; Schmidt 1990) | Explicit-instruction studies often measure with tests that favor explicit knowledge (Norris & Ortega 2000), so the gain for fast listening is less certain. Showing it after the sentence is heard (not before) and on every conjugated word are design choices |
 
 ### What we are not doing, and why
 
 - **Multiple-choice only.** Recognition is the weakest level of knowledge (Laufer & Goldstein 2004); the ladder must reach production.
 - **Typing Japanese.** Slow and error-prone on a phone and tests the keyboard more than memory; tiles and speech cover production.
 - **Hearts, lives, energy or penalties for mistakes.** Errors followed by feedback help learning (Kornell et al. 2009); punishing them makes learners avoid hard items.
-- **Grammar drills or explanations.** Out of scope for v1; sentences carry the grammar, Build it practices word order implicitly.
+- **Grammar drills or long explanations.** Sentences carry the grammar and Build it practices word order. The only explanation is the short "How it is made" card on a conjugated word, inside the sentence it was heard in.
 - **Isolated word flashcards.** Words are always practiced inside a sentence with audio, for context and for listening.
 
 ## References
@@ -207,8 +209,11 @@ The owner asked (2026-12-02) that every learning rule be checked against the lit
 - Butler, A. C., & Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*, 36(3), 604-616.
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354-380.
 - Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. *Psychological Science*, 19(11), 1095-1102.
+- Doughty, C., & Williams, J. (Eds.). (1998). *Focus on form in classroom second language acquisition*. Cambridge University Press.
 - Dunlosky, J., & Rawson, K. A. (2012). Overconfidence produces underachievement: Inaccurate self evaluations undermine students' learning and retention. *Learning and Instruction*, 22(4), 271-280.
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4-58.
+- Ellis, N. C. (2006). Selective attention and transfer phenomena in L2 acquisition: Contingency, cue competition, salience, interference, overshadowing, blocking, and perceptual learning. *Applied Linguistics*, 27(2), 164-194.
+- Goo, J., Granena, G., Yilmaz, Y., & Novella, M. (2015). Implicit and explicit instruction in L2 learning: Norris & Ortega (2000) revisited and updated. In P. Rebuschat (Ed.), *Implicit and explicit learning of languages* (pp. 443-482). John Benjamins.
 - Griffin, G., & Harley, T. A. (1996). List learning of second language vocabulary. *Applied Psycholinguistics*, 17(4), 443-460.
 - Kang, S. H. K., Gollan, T. H., & Pashler, H. (2013). Don't just repeat after me: Retrieval practice is better than imitation for foreign vocabulary learning. *Psychonomic Bulletin & Review*, 20(6), 1259-1265.
 - Kang, S. H. K., McDermott, K. B., & Roediger, H. L. (2007). Test format and corrective feedback modify the effect of testing on long-term retention. *European Journal of Cognitive Psychology*, 19(4-5), 528-558.
@@ -222,27 +227,31 @@ The owner asked (2026-12-02) that every learning rule be checked against the lit
 - Laufer, B., & Girsai, N. (2008). Form-focused instruction in second language vocabulary learning: A case for contrastive analysis and translation. *Applied Linguistics*, 29(4), 694-716.
 - Laufer, B., & Goldstein, Z. (2004). Testing vocabulary knowledge: Size, strength, and computer adaptiveness. *Language Learning*, 54(3), 399-436.
 - Laufer, B., & Hulstijn, J. (2001). Incidental vocabulary acquisition in a second language: The construct of task-induced involvement. *Applied Linguistics*, 22(1), 1-26.
+- Long, M. H. (1991). Focus on form: A design feature in language teaching methodology. In K. de Bot, R. Ginsberg, & C. Kramsch (Eds.), *Foreign language research in cross-cultural perspective* (pp. 39-52). John Benjamins.
 - Matthews, J., & Cheng, J. (2015). Recognition of high frequency words from speech as a predictor of L2 listening comprehension. *System*, 52, 1-13.
 - Nakata, T. (2015). Effects of expanding and equal spacing on second language vocabulary learning. *Studies in Second Language Acquisition*, 37(4), 677-711.
 - Nakata, T. (2017). Does repeated practice make perfect? The effects of within-session repeated retrieval on second language vocabulary learning. *Studies in Second Language Acquisition*, 39(4), 653-679.
 - Nakata, T., & Suzuki, Y. (2019). Mixing grammar exercises facilitates long-term retention: Effects of blocking, interleaving, and increasing practice. *The Modern Language Journal*, 103(3), 629-647.
 - Nakata, T., & Webb, S. (2016). Does studying vocabulary in smaller sets increase learning? The effects of part and whole learning on second language vocabulary acquisition. *Studies in Second Language Acquisition*, 38(3), 523-552.
 - Nation, I. S. P. (2013). *Learning vocabulary in another language* (2nd ed.). Cambridge University Press.
+- Norris, J. M., & Ortega, L. (2000). Effectiveness of L2 instruction: A research synthesis and quantitative meta-analysis. *Language Learning*, 50(3), 417-528.
 - Pashler, H., Cepeda, N. J., Wixted, J. T., & Rohrer, D. (2005). When does feedback facilitate learning of words? *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 31(1), 3-8.
 - Pyc, M. A., & Rawson, K. A. (2009). Testing the retrieval effort hypothesis: Does greater difficulty correctly recalling information lead to higher levels of memory? *Journal of Memory and Language*, 60(4), 437-447.
 - Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science*, 17(3), 249-255.
 - Rowland, C. A. (2014). The effect of testing versus restudy on retention: A meta-analytic review of the testing effect. *Psychological Bulletin*, 140(6), 1432-1463.
+- Schmidt, R. W. (1990). The role of consciousness in second language learning. *Applied Linguistics*, 11(2), 129-158.
 - Schneider, V. I., Healy, A. F., & Bourne, L. E. (2002). What is learned under difficult conditions is hard to forget: Contextual interference effects in foreign vocabulary acquisition, retention, and transfer. *Journal of Memory and Language*, 46(2), 419-440.
 - Shintani, N., Li, S., & Ellis, R. (2013). Comprehension-based versus production-based grammar instruction: A meta-analysis of comparative studies. *Language Learning*, 63(2), 296-329.
 - Slamecka, N. J., & Graf, P. (1978). The generation effect: Delineation of a phenomenon. *Journal of Experimental Psychology: Human Learning and Memory*, 4(6), 592-604.
+- Spada, N., & Tomita, Y. (2010). Interactions between type of instruction and type of language feature: A meta-analysis. *Language Learning*, 60(2), 263-308.
 - Swain, M. (1985). Communicative competence: Some roles of comprehensible input and comprehensible output in its development. In S. Gass & C. Madden (Eds.), *Input in second language acquisition* (pp. 235-253). Newbury House.
 - Uchihara, T., Webb, S., & Yanagisawa, A. (2019). The effects of repetition on incidental vocabulary learning: A meta-analysis of correlational studies. *Language Learning*, 69(3), 559-599.
 - van Zeeland, H., & Schmitt, N. (2013). Lexical coverage in L1 and L2 listening comprehension: The same or different from reading comprehension? *Applied Linguistics*, 34(4), 457-479.
+- VanPatten, B. (Ed.). (2004). *Processing instruction: Theory, research, and commentary*. Lawrence Erlbaum.
 - Webb, S. (2007). The effects of repetition on vocabulary knowledge. *Applied Linguistics*, 28(1), 46-65.
 - Webb, S. (2009). The effects of receptive and productive learning of word pairs on vocabulary knowledge. *RELC Journal*, 40(3), 360-376.
 - Webb, S., Yanagisawa, A., & Uchihara, T. (2020). How effective are intentional vocabulary-learning activities? A meta-analysis. *The Modern Language Journal*, 104(4), 715-738.
 - Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D. (2019). The eighty five percent rule for optimal learning. *Nature Communications*, 10, 4646.
 - Yanagisawa, A., & Webb, S. (2021). To what extent does the involvement load hypothesis predict incidental L2 vocabulary learning? A meta-analysis. *Language Learning*, 71(2), 487-536.
 - Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *Proceedings of the 28th ACM SIGKDD Conference*, 4381-4390.
-
 Page ranges are from the published versions; the papers' main findings are summarized, not quoted, so check the original before citing a number from this file.

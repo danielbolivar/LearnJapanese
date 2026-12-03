@@ -108,15 +108,20 @@ private fun DictionaryForm(lookup: WordLookup, onPlay: (String) -> Unit) {
             .padding(16.dp),
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            val reading = if (entry.reading != entry.headword) " (${entry.reading})" else ""
+            // The verb or adjective the form comes from, even when an ending (まし) was tapped.
+            val form = lookup.form
+            val root = form?.dictionaryForm ?: entry.headword
+            val rootReading = form?.dictionaryReading?.ifEmpty { null } ?: entry.reading
+            val glosses = form?.dictionaryMeanings?.ifEmpty { null } ?: entry.glosses
+            val reading = if (rootReading != root) " ($rootReading)" else ""
             Text(
-                "${stringResource(R.string.dictionary_from)} ${lookup.form?.dictionaryForm ?: entry.headword}$reading",
+                "${stringResource(R.string.dictionary_from)} $root$reading",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 color = colors.onSurfaceVariant,
             )
             Text(
-                entry.glosses[appLanguage()] ?: entry.glosses["en"].orEmpty(),
+                glosses[appLanguage()] ?: glosses["en"].orEmpty(),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
                 color = colors.onSurfaceVariant,
@@ -233,4 +238,30 @@ private fun Inflection.label(): Int = when (this) {
     Inflection.Hearsay -> R.string.inflection_hearsay
     Inflection.Should -> R.string.inflection_should
     Inflection.Respectful -> R.string.inflection_respectful
+}
+
+/** One sentence on what an ending changes in the word, for the short lesson on how a heard word is made. */
+internal fun Inflection.explanation(): Int = when (this) {
+    Inflection.TeForm -> R.string.explain_te_form
+    Inflection.Past -> R.string.explain_past
+    Inflection.Polite -> R.string.explain_polite
+    Inflection.Negative -> R.string.explain_negative
+    Inflection.Want -> R.string.explain_want
+    Inflection.Ongoing -> R.string.explain_ongoing
+    Inflection.Request -> R.string.explain_request
+    Inflection.Try -> R.string.explain_try
+    Inflection.Favor -> R.string.explain_favor
+    Inflection.Completion -> R.string.explain_completion
+    Inflection.InAdvance -> R.string.explain_in_advance
+    Inflection.LeftDone -> R.string.explain_left_done
+    Inflection.TowardHere -> R.string.explain_toward_here
+    Inflection.OnwardFromHere -> R.string.explain_onward_from_here
+    Inflection.Conditional -> R.string.explain_conditional
+    Inflection.While -> R.string.explain_while
+    Inflection.Listing -> R.string.explain_listing
+    Inflection.PassiveOrPotential -> R.string.explain_passive_or_potential
+    Inflection.Causative -> R.string.explain_causative
+    Inflection.Hearsay -> R.string.explain_hearsay
+    Inflection.Should -> R.string.explain_should
+    Inflection.Respectful -> R.string.explain_respectful
 }
